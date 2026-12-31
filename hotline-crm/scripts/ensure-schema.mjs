@@ -57,6 +57,5 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error("[CRM-INIT] Error:", err);
-  process.exit(1);
+  console.error("[CRM-INIT] Non-fatal init error, proceeding to start server:", err);
 });

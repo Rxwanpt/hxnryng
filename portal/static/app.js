@@ -1,255 +1,321 @@
 (function () {
   "use strict";
 
+  // Nhân sự và Tuyển dụng chạy chung một tiến trình FastAPI ở cổng :8103
+  const MODULES = [
+    {
+      service: "hotline-crm",
+      port: 8101,
+      path: "/",
+      category: "service",
+      groupLabel: "CSKH & Hotline",
+      icon: "ico-phone",
+      title: "CRM & Hotline Khách hàng",
+      desc: "Tra cứu hồ sơ xe, lịch sử bảo dưỡng và ghi nhận cuộc gọi chăm sóc sau dịch vụ. Có sẵn thống kê phản hồi theo tuyến và địa bàn.",
+      tags: ["Hồ sơ khách hàng", "Nhật ký cuộc gọi", "Phản hồi sau DV", "Phân tích tuyến"],
+    },
+    {
+      service: "xuong-dich-vu",
+      port: 8102,
+      path: "/dashboard",
+      category: "service",
+      groupLabel: "Kỹ thuật xưởng",
+      icon: "ico-wrench",
+      title: "Xưởng Dịch vụ & Tay nghề",
+      desc: "Quản lý bậc thợ, tổ chức thi trắc nghiệm tay nghề, chấm KPI hàng tháng và tính thưởng năng suất cho kỹ thuật viên.",
+      tags: ["Thi tay nghề", "KPI xưởng", "Thưởng doanh số"],
+    },
+    {
+      service: "nhan-su-kpi",
+      port: 8103,
+      path: "/",
+      category: "hr",
+      groupLabel: "Nhân sự",
+      icon: "ico-users",
+      title: "Quản trị Nhân sự & KPI",
+      desc: "Theo dõi hồ sơ nhân viên, hợp đồng lao động, chấm công, duyệt đơn từ và tổng hợp bảng lương - KPI theo kỳ.",
+      tags: ["Hồ sơ & HĐLĐ", "Chấm công", "Đơn từ", "Bảng lương"],
+    },
+    {
+      service: "nhan-su-kpi",
+      port: 8103,
+      path: "/tuyen-dung/",
+      category: "hr",
+      groupLabel: "Tuyển dụng",
+      icon: "ico-briefcase",
+      title: "Hệ thống Tuyển dụng",
+      desc: "Quản lý đợt tuyển, lưu CV ứng viên và phiếu chấm phỏng vấn theo bộ câu hỏi chuẩn.",
+      tags: ["Ứng viên & CV", "Chấm phỏng vấn"],
+    },
+    {
+      service: "quan-ly-kho",
+      port: 8104,
+      path: "/",
+      category: "warehouse",
+      groupLabel: "Kho vật tư",
+      icon: "ico-box",
+      title: "Quản lý Kho - Nhập / Xuất / Tồn",
+      desc: "Lập phiếu nhập xuất, chuyển kho, kiểm kê định kỳ và tự tính giá vốn bình quân. Cảnh báo mã vật tư chạm ngưỡng tồn tối thiểu.",
+      tags: ["Phiếu nhập/xuất", "Kiểm kê", "Báo cáo NXT"],
+    },
+  ];
+
   const statusMap = {};
   const publicUrlMap = {};
   let portalMode = "local";
 
-  function showToast(message, isError = false) {
+  const gridEl = document.getElementById("hub-grid");
+  const filtersEl = document.getElementById("hub-filters");
+  const btnRefresh = document.getElementById("btn-refresh-status");
+  const btnStartAll = document.getElementById("btn-start-all");
+
+  function escHtml(str) {
+    return String(str).replace(/[&<>"']/g, (ch) => (
+      { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]
+    ));
+  }
+
+  function showToast(msg, isError = false) {
     const stack = document.getElementById("toast-stack");
-    if (!stack) return;
-    const item = document.createElement("div");
-    item.className = "toast" + (isError ? " error" : "");
-    item.textContent = message;
-    stack.appendChild(item);
-    setTimeout(() => item.remove(), 3800);
+    const el = document.createElement("div");
+    el.className = isError ? "toast error" : "toast";
+    el.textContent = msg;
+    stack.appendChild(el);
+    setTimeout(() => el.remove(), 3500);
+  }
+
+  function formatPortLabel(hostOrPort, path) {
+    return path === "/tuyen-dung/" ? `${hostOrPort}/tuyen-dung` : hostOrPort;
+  }
+
+  function renderGrid() {
+    gridEl.innerHTML = MODULES.map((m) => {
+      const tagsHtml = m.tags.map((t) => `<span>${escHtml(t)}</span>`).join("");
+      const portText = formatPortLabel(`:${m.port}`, m.path);
+      return `
+        <article class="module-card" data-service="${m.service}" data-port="${m.port}" data-path="${m.path}" data-category="${m.category}" tabindex="0">
+          <div class="card-top">
+            <div class="card-icon">
+              <svg width="22" height="22"><use href="#${m.icon}"/></svg>
+            </div>
+            <div class="card-badges">
+              <span class="cat-badge">${escHtml(m.groupLabel)}</span>
+              <span class="svc-badge" data-status-badge="${m.service}">
+                <span class="dot"></span>
+                <span class="label">Kiểm tra...</span>
+              </span>
+            </div>
+          </div>
+          <h2 class="card-title">${escHtml(m.title)}</h2>
+          <p class="card-desc">${escHtml(m.desc)}</p>
+          <div class="card-tags">${tagsHtml}</div>
+          <div class="card-footer">
+            <span class="card-port">${escHtml(portText)}</span>
+            <div class="card-actions">
+              <button type="button" class="icon-btn-newtab" data-newtab="true" title="Mở trong tab mới">
+                <svg width="14" height="14"><use href="#ico-ext"/></svg>
+              </button>
+              <span class="card-cta">
+                <span class="cta-text">Truy cập</span>
+                <svg class="cta-arrow" width="15" height="15"><use href="#ico-arrow"/></svg>
+              </span>
+            </div>
+          </div>
+        </article>`;
+    }).join("");
   }
 
   function updateClock() {
     const now = new Date();
-    const dateEl = document.getElementById("hub-date");
-    const timeEl = document.getElementById("hub-time");
-    if (dateEl) {
-      dateEl.textContent = now.toLocaleDateString("vi-VN", {
-        weekday: "long",
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      });
-    }
-    if (timeEl) {
-      timeEl.textContent = now.toLocaleTimeString("vi-VN", {
-        hour: "2-digit",
-        minute: "2-digit",
-      });
-    }
+    document.getElementById("hub-date").textContent = now.toLocaleDateString("vi-VN", {
+      weekday: "long",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+    document.getElementById("hub-time").textContent = now.toLocaleTimeString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+    });
   }
 
   function buildTargetUrl(serviceId, port, path) {
     const pubBase = publicUrlMap[serviceId];
     if (pubBase) {
-      const cleanPath = path && path !== "/" ? path : "/";
-      return pubBase.replace(/\/+$/, "") + cleanPath;
+      const suffix = path && path !== "/" ? path : "/";
+      return pubBase.replace(/\/+$/, "") + suffix;
     }
-    const proto = window.location.protocol || "http:";
-    const host = window.location.hostname || "127.0.0.1";
-    return `${proto}//${host}:${port}${path || "/"}`;
+    return `${window.location.protocol}//${window.location.hostname}:${port}${path || "/"}`;
+  }
+
+  function getBadgeLabel(svc, online) {
+    if (svc.remote_cloud) return "Sẵn sàng";
+    if (online) return "Đang chạy";
+    return portalMode === "cloud" ? "Tạm ngưng" : "Chưa bật";
   }
 
   function renderStatuses(data) {
-    const services = (data && data.services) || data || {};
-    if (data && data.mode) {
+    const services = data.services || {};
+    if (data.mode) {
       portalMode = data.mode;
-      const btnStartAll = document.getElementById("btn-start-all");
-      if (btnStartAll) {
-        btnStartAll.style.display = portalMode === "cloud" ? "none" : "inline-flex";
-      }
-      const footerPorts = document.querySelector(".hub-footer-ports");
-      if (footerPorts && portalMode === "cloud") {
-        footerPorts.textContent = "Kết nối bảo mật HTTPS · Hệ sinh thái Quản trị";
+      btnStartAll.style.display = portalMode === "cloud" ? "none" : "inline-flex";
+      if (portalMode === "cloud") {
+        const footerPorts = document.querySelector(".hub-footer-ports");
+        if (footerPorts) footerPorts.textContent = "Kết nối HTTPS | Chế độ trực tuyến";
       }
     }
 
-    let onlineCount = 0;
     const keys = Object.keys(services);
-    keys.forEach((k) => {
-      const svc = services[k] || {};
+    let onlineCount = 0;
+
+    keys.forEach((id) => {
+      const svc = services[id] || {};
       const online = Boolean(svc.online);
-      statusMap[k] = online;
-      if (svc.public_url) {
-        publicUrlMap[k] = svc.public_url;
-      }
+      statusMap[id] = online;
+      if (svc.public_url) publicUrlMap[id] = svc.public_url;
       if (online) onlineCount++;
 
-      document.querySelectorAll(`[data-status-badge="${k}"]`).forEach((badge) => {
+      document.querySelectorAll(`[data-status-badge="${id}"]`).forEach((badge) => {
         badge.classList.remove("online", "offline", "starting");
         badge.classList.add(online ? "online" : "offline");
-        const label = badge.querySelector(".label");
-        if (label) {
-          label.textContent = svc.remote_cloud
-            ? "Sẵn sàng"
-            : online
-              ? "Đang hoạt động"
-              : portalMode === "cloud"
-                ? "Đang bảo trì"
-                : "Sẵn sàng bật";
-        }
+        badge.querySelector(".label").textContent = getBadgeLabel(svc, online);
       });
 
       if (svc.display_host) {
-        document.querySelectorAll(`.module-card[data-service="${k}"]`).forEach((card) => {
-          const portEl = card.querySelector(".card-port");
-          if (portEl) {
-            const p = card.dataset.path || "/";
-            portEl.textContent = p === "/tuyen-dung/" ? `${svc.display_host}/tuyen-dung` : svc.display_host;
-          }
+        document.querySelectorAll(`.module-card[data-service="${id}"]`).forEach((card) => {
+          card.querySelector(".card-port").textContent = formatPortLabel(
+            svc.display_host,
+            card.dataset.path
+          );
         });
       }
     });
 
     const pill = document.getElementById("overall-status-pill");
     const text = document.getElementById("overall-status-text");
-    if (pill && text) {
-      pill.classList.remove("all-online", "partial-online");
-      if (keys.length > 0 && onlineCount === keys.length) {
-        pill.classList.add("all-online");
-        text.textContent =
-          portalMode === "cloud"
-            ? `Cả ${keys.length} phân hệ trực tuyến sẵn sàng`
-            : `Cả ${keys.length} máy chủ đang hoạt động`;
-      } else if (onlineCount > 0) {
-        pill.classList.add("partial-online");
-        text.textContent = `${onlineCount}/${keys.length} máy chủ đang chạy`;
-      } else {
-        text.textContent = portalMode === "cloud" ? "Đang kiểm tra kết nối..." : "Các phân hệ sẵn sàng khởi động";
-      }
+    pill.classList.remove("all-online", "partial-online");
+
+    if (keys.length > 0 && onlineCount === keys.length) {
+      pill.classList.add("all-online");
+      text.textContent =
+        portalMode === "cloud"
+          ? `${keys.length}/${keys.length} dịch vụ trực tuyến`
+          : `Đang chạy đủ ${keys.length} máy chủ`;
+    } else if (onlineCount > 0) {
+      pill.classList.add("partial-online");
+      text.textContent = `${onlineCount}/${keys.length} máy chủ đang chạy`;
+    } else {
+      text.textContent = portalMode === "cloud" ? "Đang kiểm tra kết nối..." : "Chưa bật máy chủ con";
     }
   }
 
   async function refreshStatus() {
     try {
       const res = await fetch("/api/hub/status", { cache: "no-store" });
-      if (!res.ok) return;
-      const data = await res.json();
-      renderStatuses(data);
-    } catch {
-      // ignore transient error
+      if (res.ok) renderStatuses(await res.json());
+    } catch (_) {}
+  }
+
+  function navigateTo(url, newTab) {
+    if (newTab) {
+      window.open(url, "_blank", "noopener");
+    } else {
+      window.location.href = url;
     }
   }
 
-  async function openModule(card, openInNewTab) {
-    const serviceId = card.dataset.service;
-    const port = card.dataset.port;
-    const path = card.dataset.path || "/";
-    const url = buildTargetUrl(serviceId, port, path);
+  async function openModule(card, newTab) {
+    const { service, port, path = "/" } = card.dataset;
+    const url = buildTargetUrl(service, port, path);
 
-    if (portalMode === "cloud" || statusMap[serviceId]) {
-      if (openInNewTab) {
-        window.open(url, "_blank", "noopener");
-      } else {
-        window.location.href = url;
-      }
+    if (portalMode === "cloud" || statusMap[service]) {
+      navigateTo(url, newTab);
       return;
     }
 
-    // Local mode: auto-start service if offline
+    // Chạy local: nếu service đang tắt thì gọi API bật lên rồi mới chuyển trang
     const ctaText = card.querySelector(".cta-text");
-    const oldText = ctaText ? ctaText.textContent : "Truy cập";
     card.classList.add("is-loading");
-    if (ctaText) ctaText.textContent = "Đang bật...";
+    ctaText.textContent = "Đang bật...";
 
-    document.querySelectorAll(`[data-status-badge="${serviceId}"]`).forEach((badge) => {
+    document.querySelectorAll(`[data-status-badge="${service}"]`).forEach((badge) => {
       badge.classList.remove("online", "offline");
       badge.classList.add("starting");
-      const label = badge.querySelector(".label");
-      if (label) label.textContent = "Đang khởi động...";
+      badge.querySelector(".label").textContent = "Đang bật...";
     });
 
     try {
-      const res = await fetch(`/api/hub/start/${encodeURIComponent(serviceId)}`, {
-        method: "POST",
-      });
+      const res = await fetch(`/api/hub/start/${encodeURIComponent(service)}`, { method: "POST" });
       const data = await res.json();
       await refreshStatus();
       if (data.online) {
-        if (openInNewTab) {
-          window.open(url, "_blank", "noopener");
-        } else {
-          window.location.href = url;
-        }
+        navigateTo(buildTargetUrl(service, port, path), newTab);
       } else {
-        showToast("Không khởi động được phân hệ này. Vui lòng xem log tại portal/logs.", true);
+        showToast("Không bật được service, kiểm tra log trong portal/logs.", true);
       }
-    } catch {
-      showToast("Lỗi kết nối khi khởi động phân hệ.", true);
+    } catch (_) {
+      showToast("Không gọi được API khởi động service.", true);
     } finally {
       card.classList.remove("is-loading");
-      if (ctaText) ctaText.textContent = oldText;
+      ctaText.textContent = "Truy cập";
     }
   }
 
-  function setupEvents() {
-    document.querySelectorAll(".module-card").forEach((card) => {
-      card.addEventListener("click", (e) => {
-        const newTabBtn = e.target.closest("[data-newtab='true']");
-        if (newTabBtn) {
-          e.stopPropagation();
-          openModule(card, true);
-          return;
-        }
-        openModule(card, false);
-      });
+  gridEl.addEventListener("click", (e) => {
+    const card = e.target.closest(".module-card");
+    if (!card) return;
+    const isNewTab = Boolean(e.target.closest("[data-newtab]"));
+    openModule(card, isNewTab);
+  });
 
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openModule(card, false);
-        }
-      });
+  gridEl.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest(".module-card");
+    if (!card || e.target.closest("button")) return;
+    e.preventDefault();
+    openModule(card, false);
+  });
+
+  filtersEl.addEventListener("click", (e) => {
+    const btn = e.target.closest(".filter-chip");
+    if (!btn) return;
+    filtersEl.querySelectorAll(".filter-chip").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+
+    const cat = btn.dataset.filter;
+    gridEl.querySelectorAll(".module-card").forEach((card) => {
+      card.classList.toggle("hidden-card", cat !== "all" && card.dataset.category !== cat);
     });
+  });
 
-    const filters = document.getElementById("hub-filters");
-    if (filters) {
-      filters.addEventListener("click", (e) => {
-        const btn = e.target.closest(".filter-chip");
-        if (!btn) return;
-        filters.querySelectorAll(".filter-chip").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const cat = btn.dataset.filter;
-        document.querySelectorAll(".module-card").forEach((card) => {
-          const match = cat === "all" || card.dataset.category === cat;
-          card.classList.toggle("hidden-card", !match);
-        });
-      });
+  btnRefresh.addEventListener("click", async () => {
+    btnRefresh.disabled = true;
+    await refreshStatus();
+    btnRefresh.disabled = false;
+    showToast("Đã làm mới trạng thái.");
+  });
+
+  btnStartAll.addEventListener("click", async () => {
+    btnStartAll.disabled = true;
+    const labelEl = btnStartAll.querySelector("span");
+    const prevText = labelEl.textContent;
+    labelEl.textContent = "Đang bật...";
+    try {
+      const res = await fetch("/api/hub/start-all", { method: "POST" });
+      const data = await res.json();
+      await refreshStatus();
+      if (data && data.services) showToast("Đã bật toàn bộ phân hệ.");
+    } catch (_) {
+      showToast("Lỗi khi bật các phân hệ.", true);
+    } finally {
+      labelEl.textContent = prevText;
+      btnStartAll.disabled = false;
     }
+  });
 
-    const btnRefresh = document.getElementById("btn-refresh-status");
-    if (btnRefresh) {
-      btnRefresh.addEventListener("click", async () => {
-        btnRefresh.disabled = true;
-        await refreshStatus();
-        btnRefresh.disabled = false;
-        showToast("Đã cập nhật trạng thái các phân hệ.");
-      });
-    }
-
-    const btnStartAll = document.getElementById("btn-start-all");
-    if (btnStartAll) {
-      btnStartAll.addEventListener("click", async () => {
-        btnStartAll.disabled = true;
-        const span = btnStartAll.querySelector("span");
-        const old = span ? span.textContent : "";
-        if (span) span.textContent = "Đang khởi động...";
-        try {
-          const res = await fetch("/api/hub/start-all", { method: "POST" });
-          const data = await res.json();
-          await refreshStatus();
-          if (data && data.services) {
-            showToast("Đã bật sẵn toàn bộ các phân hệ!");
-          }
-        } catch {
-          showToast("Có lỗi khi bật toàn bộ hệ thống.", true);
-        } finally {
-          if (span) span.textContent = old;
-          btnStartAll.disabled = false;
-        }
-      });
-    }
-  }
-
+  renderGrid();
   updateClock();
-  setInterval(updateClock, 15000);
-  setupEvents();
   refreshStatus();
+  setInterval(updateClock, 15000);
   setInterval(refreshStatus, 8000);
 })();

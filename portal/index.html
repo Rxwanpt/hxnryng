@@ -3,55 +3,105 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Màn hình chính — Hệ thống Quản trị</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E2B7B'/%3E%3Crect x='14' y='14' width='15' height='15' rx='3' fill='%23FFFFFF'/%3E%3Crect x='35' y='14' width='15' height='15' rx='3' fill='%23C7D1F0'/%3E%3Crect x='14' y='35' width='15' height='15' rx='3' fill='%23C7D1F0'/%3E%3Crect x='35' y='35' width='15' height='15' rx='3' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+  <title>Màn hình chính - Cổng điều hành nội bộ</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=20261230_1" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261231" />
 </head>
 <body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="ico-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+      <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+    </symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+      <path d="M3 3v5h5"/>
+      <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+      <path d="M16 16h5v5"/>
+    </symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="6 3 20 12 6 21 6 3"/>
+    </symbol>
+    <symbol id="ico-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M12 16v-4"/>
+      <path d="M12 8h.01"/>
+    </symbol>
+    <symbol id="ico-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+    </symbol>
+    <symbol id="ico-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+    </symbol>
+    <symbol id="ico-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="ico-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+    </symbol>
+    <symbol id="ico-box" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+      <path d="m3.3 7 8.7 5 8.7-5"/>
+      <path d="M12 22V12"/>
+    </symbol>
+    <symbol id="ico-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+      <polyline points="15 3 21 3 21 9"/>
+      <line x1="10" y1="14" x2="21" y2="3"/>
+    </symbol>
+    <symbol id="ico-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/>
+      <polyline points="12 5 19 12 12 19"/>
+    </symbol>
+  </svg>
+
   <div class="hub-page">
-    <!-- Top Header -->
     <header class="hub-header">
       <div class="hub-container hub-header-inner">
         <div class="hub-brand">
-          <div class="hub-logo-box hub-logo-svg" aria-hidden="true">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <div class="hub-logo-box">
+            <svg width="22" height="22"><use href="#ico-grid"/></svg>
           </div>
           <div class="hub-brand-text">
             <div class="hub-brand-name">Hệ thống Quản trị</div>
-            <div class="hub-brand-sub">Cổng Ứng dụng Điều hành</div>
+            <div class="hub-brand-sub">Cổng điều hành nội bộ</div>
           </div>
         </div>
 
         <div class="hub-header-actions">
           <div class="hub-status-pill" id="overall-status-pill">
             <span class="status-dot" id="overall-status-dot"></span>
-            <span id="overall-status-text">Đang kiểm tra hệ thống...</span>
+            <span id="overall-status-text">Đang kiểm tra trạng thái...</span>
           </div>
-          <button type="button" class="btn btn-secondary" id="btn-refresh-status" title="Cập nhật trạng thái">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+          <button type="button" class="btn btn-secondary" id="btn-refresh-status" title="Kiểm tra lại trạng thái">
+            <svg width="15" height="15"><use href="#ico-refresh"/></svg>
             <span>Làm mới</span>
           </button>
           <button type="button" class="btn btn-primary" id="btn-start-all">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+            <svg width="15" height="15"><use href="#ico-play"/></svg>
             <span>Bật tất cả phân hệ</span>
           </button>
         </div>
       </div>
     </header>
 
-    <!-- Main Content -->
     <main class="hub-main">
       <div class="hub-container">
-        <!-- Hero Banner -->
         <section class="hub-hero">
           <div class="hub-hero-left">
-            <div class="hub-eyebrow">NỀN TẢNG QUẢN TRỊ TỔNG THỂ</div>
-            <h1 class="hub-title">Màn hình chính hệ thống</h1>
+            <div class="hub-eyebrow">CỔNG ĐIỀU HÀNH NỘI BỘ</div>
+            <h1 class="hub-title">Màn hình chính</h1>
             <p class="hub-desc">
-              Chọn một phân hệ bên dưới để truy cập nhanh. Mỗi phân hệ có giao diện đồng bộ và quyền bảo mật riêng.
+              Chọn phân hệ bên dưới để làm việc. Các trang nghiệp vụ có mật khẩu đăng nhập riêng theo từng bộ phận.
             </p>
           </div>
           <div class="hub-hero-meta">
@@ -60,207 +110,33 @@
           </div>
         </section>
 
-        <!-- Category Filter Bar -->
         <div class="hub-toolbar">
-          <div class="hub-filters" id="hub-filters" role="tablist">
+          <div class="hub-filters" id="hub-filters">
             <button type="button" class="filter-chip active" data-filter="all">Tất cả <span class="chip-count">5</span></button>
             <button type="button" class="filter-chip" data-filter="service">Khách hàng &amp; Xưởng <span class="chip-count">2</span></button>
             <button type="button" class="filter-chip" data-filter="hr">Nhân sự &amp; Tuyển dụng <span class="chip-count">2</span></button>
             <button type="button" class="filter-chip" data-filter="warehouse">Kho vận <span class="chip-count">1</span></button>
           </div>
           <div class="hub-hint">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-            <span>Trong mỗi web đều có nút <strong>Màn hình chính</strong> để quay lại đây</span>
+            <svg width="14" height="14"><use href="#ico-info"/></svg>
+            <span>Trong từng trang đều có nút <strong>Màn hình chính</strong> để quay về đây</span>
           </div>
         </div>
 
-        <!-- Module Cards Grid -->
-        <section class="hub-grid" id="hub-grid">
-          <!-- Card 1: CRM & Hotline -->
-          <article class="module-card" data-service="hotline-crm" data-port="8101" data-path="/" data-category="service" tabindex="0" role="button">
-            <div class="card-top">
-              <div class="card-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              </div>
-              <div class="card-badges">
-                <span class="cat-badge">Chăm sóc KH</span>
-                <span class="svc-badge" data-status-badge="hotline-crm"><span class="dot"></span><span class="label">Kiểm tra...</span></span>
-              </div>
-            </div>
-            <h2 class="card-title">CRM &amp; Hotline Khách hàng</h2>
-            <p class="card-desc">
-              Quản lý hồ sơ xe &amp; khách hàng, báo cáo phản hồi Hotline sau bảo dưỡng, bản đồ địa bàn tiềm năng và lịch sử chăm sóc.
-            </p>
-            <div class="card-tags">
-              <span>Báo cáo Hotline</span>
-              <span>Địa bàn tiềm năng</span>
-              <span>Phản hồi DV</span>
-            </div>
-            <div class="card-footer">
-              <span class="card-port">:8101</span>
-              <div class="card-actions">
-                <button type="button" class="icon-btn-newtab" data-newtab="true" title="Mở trong tab mới">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </button>
-                <span class="card-cta">
-                  <span class="cta-text">Truy cập</span>
-                  <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 2: Xưởng Dịch vụ & Tay nghề -->
-          <article class="module-card" data-service="xuong-dich-vu" data-port="8102" data-path="/dashboard" data-category="service" tabindex="0" role="button">
-            <div class="card-top">
-              <div class="card-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
-              </div>
-              <div class="card-badges">
-                <span class="cat-badge">Kỹ thuật &amp; Xưởng</span>
-                <span class="svc-badge" data-status-badge="xuong-dich-vu"><span class="dot"></span><span class="label">Kiểm tra...</span></span>
-              </div>
-            </div>
-            <h2 class="card-title">Xưởng Dịch vụ &amp; Tay nghề</h2>
-            <p class="card-desc">
-              Đánh giá tay nghề 5 bậc KTV, thi trắc nghiệm chuyên môn, theo dõi KPI xưởng, bình xét lao động và thưởng vượt doanh số.
-            </p>
-            <div class="card-tags">
-              <span>Thi trắc nghiệm</span>
-              <span>Đánh giá 5 bậc</span>
-              <span>KPI &amp; Thưởng</span>
-            </div>
-            <div class="card-footer">
-              <span class="card-port">:8102</span>
-              <div class="card-actions">
-                <button type="button" class="icon-btn-newtab" data-newtab="true" title="Mở trong tab mới">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </button>
-                <span class="card-cta">
-                  <span class="cta-text">Truy cập</span>
-                  <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 3: Quản trị Nhân sự & KPI -->
-          <article class="module-card" data-service="nhan-su-kpi" data-port="8103" data-path="/" data-category="hr" tabindex="0" role="button">
-            <div class="card-top">
-              <div class="card-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-              </div>
-              <div class="card-badges">
-                <span class="cat-badge">Nhân sự &amp; Lương</span>
-                <span class="svc-badge" data-status-badge="nhan-su-kpi"><span class="dot"></span><span class="label">Kiểm tra...</span></span>
-              </div>
-            </div>
-            <h2 class="card-title">Quản trị Nhân sự &amp; KPI</h2>
-            <p class="card-desc">
-              Hồ sơ nhân sự toàn công ty, hợp đồng lao động, BHXH, chấm công, đơn từ trực tuyến, đánh giá KPI và tính lương thưởng.
-            </p>
-            <div class="card-tags">
-              <span>Hồ sơ &amp; HĐLĐ</span>
-              <span>Chấm công</span>
-              <span>KPI &amp; Lương</span>
-            </div>
-            <div class="card-footer">
-              <span class="card-port">:8103</span>
-              <div class="card-actions">
-                <button type="button" class="icon-btn-newtab" data-newtab="true" title="Mở trong tab mới">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </button>
-                <span class="card-cta">
-                  <span class="cta-text">Truy cập</span>
-                  <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 4: Hệ thống Tuyển dụng -->
-          <article class="module-card" data-service="nhan-su-kpi" data-port="8103" data-path="/tuyen-dung/" data-category="hr" tabindex="0" role="button">
-            <div class="card-top">
-              <div class="card-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-              </div>
-              <div class="card-badges">
-                <span class="cat-badge">Tuyển dụng</span>
-                <span class="svc-badge" data-status-badge="nhan-su-kpi"><span class="dot"></span><span class="label">Kiểm tra...</span></span>
-              </div>
-            </div>
-            <h2 class="card-title">Hệ thống Tuyển dụng</h2>
-            <p class="card-desc">
-              Quy trình tuyển dụng 6 bước chuẩn hóa, ngân hàng câu hỏi STAR, bộ đề đánh giá năng lực và quản lý phiếu chấm ứng viên.
-            </p>
-            <div class="card-tags">
-              <span>Quy trình 6 bước</span>
-              <span>Ngân hàng STAR</span>
-              <span>Hồ sơ ứng viên</span>
-            </div>
-            <div class="card-footer">
-              <span class="card-port">:8103/tuyen-dung</span>
-              <div class="card-actions">
-                <button type="button" class="icon-btn-newtab" data-newtab="true" title="Mở trong tab mới">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </button>
-                <span class="card-cta">
-                  <span class="cta-text">Truy cập</span>
-                  <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Card 5: Quản lý Kho -->
-          <article class="module-card" data-service="quan-ly-kho" data-port="8104" data-path="/" data-category="warehouse" tabindex="0" role="button">
-            <div class="card-top">
-              <div class="card-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
-              </div>
-              <div class="card-badges">
-                <span class="cat-badge">Kho vận &amp; Vật tư</span>
-                <span class="svc-badge" data-status-badge="quan-ly-kho"><span class="dot"></span><span class="label">Kiểm tra...</span></span>
-              </div>
-            </div>
-            <h2 class="card-title">Quản lý Kho — Nhập · Xuất · Tồn</h2>
-            <p class="card-desc">
-              Lập phiếu nhập/xuất, điều chuyển, kiểm kê, tính giá vốn bình quân gia quyền liên hoàn, cảnh báo tồn tối thiểu và báo cáo N-X-T.
-            </p>
-            <div class="card-tags">
-              <span>Nhập · Xuất · Tồn</span>
-              <span>Chuyển kho &amp; Kiểm kê</span>
-              <span>Báo cáo N-X-T</span>
-            </div>
-            <div class="card-footer">
-              <span class="card-port">:8104</span>
-              <div class="card-actions">
-                <button type="button" class="icon-btn-newtab" data-newtab="true" title="Mở trong tab mới">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                </button>
-                <span class="card-cta">
-                  <span class="cta-text">Truy cập</span>
-                  <svg class="cta-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                </span>
-              </div>
-            </div>
-          </article>
-        </section>
+        <section class="hub-grid" id="hub-grid"></section>
       </div>
     </main>
 
-    <!-- Footer -->
     <footer class="hub-footer">
       <div class="hub-container hub-footer-inner">
-        <span>Hệ sinh thái Quản trị Doanh nghiệp</span>
-        <span class="hub-footer-ports">Cổng trung tâm :8100 · CRM :8101 · Xưởng :8102 · Nhân sự &amp; Tuyển dụng :8103 · Kho :8104</span>
+        <span>Cổng điều hành nội bộ</span>
+        <span class="hub-footer-ports">Portal :8100 | CRM :8101 | Xưởng :8102 | Nhân sự :8103 | Kho :8104</span>
       </div>
     </footer>
   </div>
 
-  <!-- Toast Stack -->
   <div class="toast-stack" id="toast-stack"></div>
 
-  <script src="/static/app.js?v=20261230_3"></script>
+  <script src="/static/app.js?v=20261231"></script>
 </body>
 </html>

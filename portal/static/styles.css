@@ -1,7 +1,6 @@
 :root {
   --primary: #1e2b7b;
   --primary-hover: #16205e;
-  --primary-accent: #2d40a8;
   --primary-soft: #eef1fa;
   --primary-border: #c7d1f0;
 
@@ -18,12 +17,6 @@
   --success: #15803d;
   --success-bg: #f0fdf4;
   --success-border: #bbf7d0;
-  --warning: #b45309;
-  --warning-bg: #fffbeb;
-  --warning-border: #fde68a;
-  --danger: #dc2626;
-  --danger-bg: #fef2f2;
-  --danger-border: #fecaca;
 }
 
 *,
@@ -59,7 +52,6 @@ body {
   padding: 0 24px;
 }
 
-/* Header */
 .hub-header {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
@@ -94,12 +86,6 @@ body {
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 2px 8px rgba(30, 43, 123, 0.24);
-}
-
-.hub-logo-box img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 .hub-brand-name {
@@ -159,7 +145,6 @@ body {
   background: #d97706;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -205,13 +190,11 @@ body {
   color: var(--text);
 }
 
-/* Main */
 .hub-main {
   flex: 1;
   padding: 28px 0 40px;
 }
 
-/* Hero Card */
 .hub-hero {
   background: linear-gradient(135deg, #1e2b7b 0%, #26389c 65%, #16205e 100%);
   color: #ffffff;
@@ -283,7 +266,6 @@ body {
   margin-top: 2px;
 }
 
-/* Toolbar */
 .hub-toolbar {
   display: flex;
   align-items: center;
@@ -355,7 +337,6 @@ body {
   color: var(--primary);
 }
 
-/* Grid */
 .hub-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -572,7 +553,6 @@ body {
   transform: translateX(3px);
 }
 
-/* Footer */
 .hub-footer {
   border-top: 1px solid var(--border);
   background: var(--surface);
@@ -594,7 +574,6 @@ body {
   font-size: 11.5px;
 }
 
-/* Toast */
 .toast-stack {
   position: fixed;
   right: 20px;
