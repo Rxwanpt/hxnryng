@@ -4,7 +4,7 @@
 # ==============================================================================
 
 envVarGroups:
-  - name: quantri-suite-auth
+  - name: hxnryng
     envVars:
       # Mật khẩu mặc định ban đầu cho 3 web con: CRM, Xưởng Dịch vụ và Quản lý Kho
       # (Màn hình chính mở tự do; mỗi web có thể tự đổi mật khẩu riêng ngay trên giao diện và lưu vào Turso DB)
@@ -23,7 +23,7 @@ services:
   # 1. MÀN HÌNH CHÍNH (PORTAL — MỞ TỰ DO KHÔNG CẦN MẬT KHẨU)
   # ----------------------------------------------------------------------------
   - type: web
-    name: quantri-portal
+    name: hxnryng
     runtime: python
     rootDir: portal
     plan: free
