@@ -35,25 +35,13 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: CRM_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-crm
-          property: host
+        value: "https://quantri-crm.onrender.com"
       - key: XUONG_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-xuong
-          property: host
+        value: "https://quantri-xuong.onrender.com"
       - key: NHANSU_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-nhansu
-          property: host
+        value: "https://quantri-nhansu.onrender.com"
       - key: KHO_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-kho
-          property: host
+        value: "https://quantri-kho.onrender.com"
 
   # ----------------------------------------------------------------------------
   # 2. QUẢN LÝ CRM & HOTLINE (Next.js 14 + Prisma + Turso)

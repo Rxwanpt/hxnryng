@@ -95,6 +95,8 @@ def normalize_public_url(raw: str) -> str:
         return ""
     if val.startswith("http://") or val.startswith("https://"):
         return val
+    if "." not in val and ":" not in val and os.environ.get("RENDER", "").lower() == "true":
+        return f"https://{val}.onrender.com"
     return f"https://{val}"
 
 
