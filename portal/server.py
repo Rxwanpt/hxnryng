@@ -6,6 +6,7 @@ mỗi web con tự quản lý màn hình đăng nhập bảo mật riêng.
 
 from __future__ import annotations
 
+import json
 import os
 import signal
 import socket
@@ -21,6 +22,7 @@ from typing import Any, Dict
 from urllib.parse import urlparse
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -93,16 +95,21 @@ _SSL_CTX = _build_ssl_ctx()
 
 def _probe_cloud_service(app_id: str, health_url: str) -> None:
     ok = False
+    storage = ""
     try:
         req = urllib.request.Request(health_url, headers={"User-Agent": "PortalHealth/1.0"})
         with urllib.request.urlopen(req, timeout=35, context=_SSL_CTX) as resp:
             ok = 200 <= resp.status < 400
+            raw = resp.read().decode("utf-8", errors="ignore")
+            if raw.startswith("{"):
+                storage = str(json.loads(raw).get("storage") or "")
     except Exception:
         ok = False
     with _cloud_lock:
         _cloud_cache[app_id] = {
             "online": ok,
             "waking": not ok,
+            "storage": storage,
             "checked_at": time.time(),
             "inflight": False,
         }
@@ -124,6 +131,7 @@ def _trigger_cloud_probes() -> None:
         threading.Thread(target=_probe_cloud_service, args=(app_id, health_url), daemon=True).start()
 
 app = FastAPI(title="Hệ thống Quản trị — Màn hình chính", docs_url=None, redoc_url=None)
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.mount("/static", StaticFiles(directory=str(PORTAL_DIR / "static")), name="static")
 if SHARED_DIR.exists():
     app.mount("/shared", StaticFiles(directory=str(SHARED_DIR)), name="shared")
@@ -302,9 +310,11 @@ def hub_status():
                 cinfo = dict(_cloud_cache[app_id])
             online = bool(cinfo["online"])
             waking = bool(cinfo["waking"])
+            storage = str(cinfo.get("storage") or "")
         else:
             online = local_up
             waking = False
+            storage = "sqlite"
         statuses[app_id] = {
             "id": app_id,
             "name": svc["name"],
@@ -313,6 +323,7 @@ def hub_status():
             "display_host": display_host,
             "online": online,
             "waking": waking,
+            "storage": storage,
             "remote_cloud": remote_cloud,
         }
     return JSONResponse({

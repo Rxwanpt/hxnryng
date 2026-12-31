@@ -11,28 +11,20 @@ function cleanTursoVal(raw, key) {
 
 function resolveLibSqlConfig() {
   const tursoUrl = cleanTursoVal(process.env.TURSO_DATABASE_URL, "TURSO_DATABASE_URL");
-  if (tursoUrl) {
-    const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN") || undefined;
-    return {
-      url: tursoUrl,
-      ...(authToken ? { authToken } : {}),
-      isRemote: true,
-    };
+  const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN");
+  if (tursoUrl && authToken) {
+    return { url: tursoUrl, authToken, isRemote: true };
   }
 
   const envDb = cleanTursoVal(process.env.DATABASE_URL, "DATABASE_URL");
   if (
     envDb &&
+    authToken &&
     (envDb.startsWith("libsql://") ||
       envDb.startsWith("https://") ||
       envDb.startsWith("http://"))
   ) {
-    const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN") || undefined;
-    return {
-      url: envDb,
-      ...(authToken ? { authToken } : {}),
-      isRemote: true,
-    };
+    return { url: envDb, authToken, isRemote: true };
   }
 
   let filePath;

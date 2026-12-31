@@ -19,6 +19,7 @@ from typing import Any, Sequence
 from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -628,6 +629,7 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="Quản Lý Kho", lifespan=lifespan)
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 
 KHO_COOKIE = "dn_kho_session"
@@ -840,6 +842,12 @@ async def api_put_state(request: Request):
         raise HTTPException(status_code=400, detail="JSON không hợp lệ") from exc
     if not isinstance(payload, dict):
         raise HTTPException(status_code=400, detail="Dữ liệu không hợp lệ")
+    if not (
+        isinstance(payload.get("warehouses"), list)
+        and isinstance(payload.get("products"), list)
+        and isinstance(payload.get("documents"), list)
+    ):
+        raise HTTPException(status_code=400, detail="Thiếu cấu trúc danh sách kho / vật tư / chứng từ")
     if payload.get("preBackupPrefix"):
         create_db_backup(str(payload["preBackupPrefix"]))
     updated_at = write_state(payload)

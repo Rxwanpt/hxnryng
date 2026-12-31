@@ -6,6 +6,7 @@ Tương thích sqlite3 Connection cơ bản và hỗ trợ batch nhiều câu SQ
 from __future__ import annotations
 
 import base64
+import gzip
 import http.client
 import json
 import queue
@@ -220,6 +221,8 @@ class TursoConnection:
                 conn.request("POST", self._path, body=body, headers=headers)
                 resp = conn.getresponse()
                 raw = resp.read()
+                if "gzip" in (resp.getheader("Content-Encoding") or "").lower() and raw:
+                    raw = gzip.decompress(raw)
                 if resp.status >= 400:
                     err_text = raw.decode("utf-8", errors="ignore")
                     try:
@@ -252,9 +255,10 @@ class TursoConnection:
             reqs.append({"type": "execute", "stmt": stmt_obj})
         reqs.append({"type": "close"})
 
-        body = json.dumps({"requests": reqs}).encode("utf-8")
+        body = json.dumps({"requests": reqs}, separators=(",", ":")).encode("utf-8")
         headers = {
             "Content-Type": "application/json",
+            "Accept-Encoding": "gzip",
             "Connection": "keep-alive",
         }
         if self.auth_token:

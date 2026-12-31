@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import ExcelJS from "exceljs";
-import { prisma } from "@/lib/prisma";
+import { getCrmReadCache, prisma, setCrmReadCache } from "@/lib/prisma";
 import {
   classifyHotlineRecord,
   extractRecordMonth,
@@ -26,6 +26,13 @@ export async function GET(request: NextRequest) {
       Math.max(6, parseInt(searchParams.get("pageSize") || "10", 10))
     );
     const isExport = searchParams.get("export") === "1";
+    const cacheKey = `hotline-report:${searchParams.toString()}`;
+    if (!isExport) {
+      const cached = getCrmReadCache<Record<string, unknown>>(cacheKey);
+      if (cached) {
+        return NextResponse.json(cached);
+      }
+    }
 
     const now = new Date();
     const threeDaysAgo = new Date(now.getTime() - 3 * 86400 * 1000);
@@ -446,7 +453,7 @@ export async function GET(request: NextRequest) {
       page * pageSize
     );
 
-    return NextResponse.json({
+    const responsePayload = {
       timeMode: params.timeMode,
       yearFilterKey: params.yearFilterKey,
       selectedMonth: params.selectedMonth,
@@ -482,7 +489,11 @@ export async function GET(request: NextRequest) {
         total: totalFiltered,
         totalPages: Math.max(1, Math.ceil(totalFiltered / pageSize)),
       },
-    });
+    };
+    if (!isExport) {
+      setCrmReadCache(cacheKey, responsePayload, 25_000);
+    }
+    return NextResponse.json(responsePayload);
   } catch (error) {
     console.error("GET /api/hotline-report error:", error);
     return NextResponse.json(

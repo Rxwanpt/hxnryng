@@ -10,17 +10,22 @@ function cleanTursoVal(raw: string | undefined, key: string): string {
     .replace(/[\s"']+/g, "");
 }
 
+export function hasTursoCredentials(): boolean {
+  const url = cleanTursoVal(process.env.TURSO_DATABASE_URL, "TURSO_DATABASE_URL");
+  const tok = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN");
+  return Boolean(url && tok);
+}
+
 function resolveLibSqlConfig(): { url: string; authToken?: string } {
   const tursoUrl = cleanTursoVal(process.env.TURSO_DATABASE_URL, "TURSO_DATABASE_URL");
-  if (tursoUrl) {
-    const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN") || undefined;
-    return { url: tursoUrl, ...(authToken ? { authToken } : {}) };
+  const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN");
+  if (tursoUrl && authToken) {
+    return { url: tursoUrl, authToken };
   }
 
   const envDb = cleanTursoVal(process.env.DATABASE_URL, "DATABASE_URL");
-  if (envDb && (envDb.startsWith("libsql://") || envDb.startsWith("https://") || envDb.startsWith("http://"))) {
-    const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN") || undefined;
-    return { url: envDb, ...(authToken ? { authToken } : {}) };
+  if (envDb && authToken && (envDb.startsWith("libsql://") || envDb.startsWith("https://") || envDb.startsWith("http://"))) {
+    return { url: envDb, authToken };
   }
 
   let filePath: string;

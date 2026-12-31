@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { prisma, withCrmReadCache } from "@/lib/prisma";
 import {
   computeLocationTimeMatrix,
   parseMatrixParams,
@@ -10,6 +10,8 @@ export const dynamic = "force-dynamic";
 export async function GET(request: NextRequest) {
   try {
     const { searchParams } = new URL(request.url);
+    const cacheKey = `territories:${searchParams.toString()}`;
+    const payload = await withCrmReadCache(cacheKey, 25_000, async () => {
     const params = parseMatrixParams(searchParams);
 
     const [rawRecords, allCareLogs, allFeedbacks, distinctYears] =
@@ -82,7 +84,7 @@ export async function GET(request: NextRequest) {
 
     const matrix = computeLocationTimeMatrix(records, params);
 
-    return NextResponse.json({
+    return {
       geoLevel: params.geoLevel,
       timeMode: params.timeMode,
       selectedYear: params.selectedYear,
@@ -93,7 +95,10 @@ export async function GET(request: NextRequest) {
         .map((y) => y.year)
         .filter((y): y is number => y !== null && y >= 2021),
       ...matrix,
+    };
     });
+
+    return NextResponse.json(payload);
   } catch (error) {
     console.error("GET /api/analytics/territories error:", error);
     return NextResponse.json(

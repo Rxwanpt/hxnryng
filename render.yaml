@@ -62,7 +62,7 @@ services:
       - key: DATABASE_URL
         value: "file:./dev.db"
       - key: TURSO_DATABASE_URL
-        sync: false
+        value: "libsql://quantri-crm-rxwanpt.aws-ap-southeast-1.turso.io"
       - key: TURSO_AUTH_TOKEN
         sync: false
       - key: NEXT_TELEMETRY_DISABLED
@@ -87,7 +87,7 @@ services:
       - key: DATABASE_URL
         value: "file:./data/xuong_dich_vu.db"
       - key: TURSO_DATABASE_URL
-        sync: false
+        value: "libsql://quantri-xuong-rxwanpt.aws-ap-southeast-1.turso.io"
       - key: TURSO_AUTH_TOKEN
         sync: false
       - key: COOKIE_SECURE
@@ -111,7 +111,7 @@ services:
       - key: PORTAL_PUBLIC_URL
         value: "https://hxnryng.onrender.com"
       - key: TURSO_DATABASE_URL
-        sync: false
+        value: "libsql://quantri-nhansu-rxwanpt.aws-ap-southeast-1.turso.io"
       - key: TURSO_AUTH_TOKEN
         sync: false
 
@@ -132,6 +132,6 @@ services:
       - key: PORTAL_PUBLIC_URL
         value: "https://hxnryng.onrender.com"
       - key: TURSO_DATABASE_URL
-        sync: false
+        value: "libsql://quantri-kho-rxwanpt.aws-ap-southeast-1.turso.io"
       - key: TURSO_AUTH_TOKEN
         sync: false
