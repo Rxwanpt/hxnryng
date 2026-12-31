@@ -3,16 +3,23 @@ import path from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { PrismaLibSQL } from "@prisma/adapter-libsql";
 
+function cleanTursoVal(raw: string | undefined, key: string): string {
+  return (raw ?? "")
+    .trim()
+    .replace(new RegExp(`^${key}\\s*[:=]\\s*`, "i"), "")
+    .replace(/[\s"']+/g, "");
+}
+
 function resolveLibSqlConfig(): { url: string; authToken?: string } {
-  const tursoUrl = process.env.TURSO_DATABASE_URL?.trim();
+  const tursoUrl = cleanTursoVal(process.env.TURSO_DATABASE_URL, "TURSO_DATABASE_URL");
   if (tursoUrl) {
-    const authToken = process.env.TURSO_AUTH_TOKEN?.trim() || undefined;
+    const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN") || undefined;
     return { url: tursoUrl, ...(authToken ? { authToken } : {}) };
   }
 
-  const envDb = process.env.DATABASE_URL?.trim();
+  const envDb = cleanTursoVal(process.env.DATABASE_URL, "DATABASE_URL");
   if (envDb && (envDb.startsWith("libsql://") || envDb.startsWith("https://") || envDb.startsWith("http://"))) {
-    const authToken = process.env.TURSO_AUTH_TOKEN?.trim() || undefined;
+    const authToken = cleanTursoVal(process.env.TURSO_AUTH_TOKEN, "TURSO_AUTH_TOKEN") || undefined;
     return { url: envDb, ...(authToken ? { authToken } : {}) };
   }
 

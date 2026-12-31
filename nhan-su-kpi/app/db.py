@@ -38,10 +38,39 @@ DEFAULT_KPI_BONUSES = {
 }
 
 
+_TURSO_DISABLED = False
+_TURSO_FALLBACK_ERROR = ""
+
+
+def _clean_turso_env(raw: str, key_prefix: str) -> str:
+    val = re.sub(rf"^{key_prefix}\s*[:=]\s*", "", (raw or "").strip(), flags=re.IGNORECASE)
+    return re.sub(r"[\s\"']+", "", val)
+
+
+def get_turso_credentials() -> tuple[str, str]:
+    url = _clean_turso_env(os.environ.get("TURSO_DATABASE_URL", ""), "TURSO_DATABASE_URL")
+    token = _clean_turso_env(os.environ.get("TURSO_AUTH_TOKEN", ""), "TURSO_AUTH_TOKEN")
+    return url, token
+
+
+def disable_turso_fallback(reason: str) -> None:
+    global _TURSO_DISABLED, _TURSO_FALLBACK_ERROR
+    _TURSO_DISABLED = True
+    _TURSO_FALLBACK_ERROR = str(reason)[:300]
+
+
+def get_storage_status() -> Dict[str, Any]:
+    url, token = get_turso_credentials()
+    using_turso = bool(url and token and not _TURSO_DISABLED)
+    out: Dict[str, Any] = {"storage": "turso" if using_turso else "sqlite"}
+    if _TURSO_FALLBACK_ERROR:
+        out["turso_error"] = _TURSO_FALLBACK_ERROR
+    return out
+
+
 def get_conn() -> Any:
-    turso_url = os.environ.get("TURSO_DATABASE_URL", "").strip()
-    turso_token = os.environ.get("TURSO_AUTH_TOKEN", "").strip()
-    if turso_url and turso_token:
+    turso_url, turso_token = get_turso_credentials()
+    if turso_url and turso_token and not _TURSO_DISABLED:
         return TursoConnection(turso_url, turso_token)
 
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)

@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sqlite3
 import sys
 from contextlib import asynccontextmanager, contextmanager
@@ -150,14 +151,23 @@ def get_db_path() -> Path:
     return Path(env_path) if env_path else DEFAULT_DB_PATH
 
 
+_TURSO_DISABLED = False
+_TURSO_ERROR = ""
+
+
+def _clean_turso_val(raw: str, prefix: str) -> str:
+    val = re.sub(rf"^{prefix}\s*[:=]\s*", "", (raw or "").strip(), flags=re.IGNORECASE)
+    return re.sub(r"[\s\"']+", "", val)
+
+
 def get_turso_config() -> tuple[str, str]:
-    url = (os.environ.get("TURSO_DATABASE_URL") or "").strip()
-    token = (os.environ.get("TURSO_AUTH_TOKEN") or "").strip()
+    url = _clean_turso_val(os.environ.get("TURSO_DATABASE_URL") or "", "TURSO_DATABASE_URL")
+    token = _clean_turso_val(os.environ.get("TURSO_AUTH_TOKEN") or "", "TURSO_AUTH_TOKEN")
     return url, token
 
 
 def use_turso(db_path: Path | None = None) -> bool:
-    if db_path is not None:
+    if db_path is not None or _TURSO_DISABLED:
         return False
     url, token = get_turso_config()
     return bool(url and token)
@@ -598,7 +608,17 @@ def write_state(payload: dict[str, Any], db_path: Path | None = None) -> str:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    init_db()
+    global _TURSO_DISABLED, _TURSO_ERROR
+    try:
+        init_db()
+    except Exception as exc:
+        if use_turso():
+            print(f"[KHO-INIT WARNING] Turso init failed ({exc}); falling back to local SQLite.", flush=True)
+            _TURSO_DISABLED = True
+            _TURSO_ERROR = str(exc)[:300]
+            init_db()
+        else:
+            raise
     if not use_turso():
         create_db_backup("boot")
     yield
@@ -801,7 +821,10 @@ def health():
     if use_turso():
         url, _ = get_turso_config()
         return {"status": "ok", "storage": "turso", "db": url}
-    return {"status": "ok", "storage": "sqlite", "db": str(get_db_path())}
+    out: dict[str, Any] = {"status": "ok", "storage": "sqlite", "db": str(get_db_path())}
+    if _TURSO_ERROR:
+        out["turso_error"] = _TURSO_ERROR
+    return out
 
 
 @app.get("/api/state")

@@ -34,12 +34,14 @@ from app.db import (
     calculate_payroll_for_month,
     compute_contract_status,
     derive_code_prefix,
+    disable_turso_fallback,
     ensure_default_company,
     exec_batch,
     generate_unique_code,
     get_company_by_id,
     get_company_by_slug,
     get_conn,
+    get_storage_status,
     init_schema,
     log_audit,
     slugify_company_name,
@@ -167,7 +169,19 @@ async def lifespan(_: FastAPI):
     conn = get_conn()
     try:
         init_schema(conn)
-    finally:
+    except Exception as exc:
+        print(f"[HR-INIT WARNING] Turso init failed ({exc}); falling back to local SQLite.", flush=True)
+        try:
+            conn.close()
+        except Exception:
+            pass
+        disable_turso_fallback(str(exc))
+        fallback_conn = get_conn()
+        try:
+            init_schema(fallback_conn)
+        finally:
+            fallback_conn.close()
+    else:
         conn.close()
     yield
 
@@ -225,9 +239,14 @@ if RECRUITMENT_DIR.exists():
     app.mount("/tuyen-dung", StaticFiles(directory=str(RECRUITMENT_DIR), html=True), name="tuyen-dung")
 
 
-@app.get("/api/health")
+@app.api_route("/api/health", methods=["GET", "HEAD"])
 def health_check():
-    return {"ok": True, "recruitment_mounted": RECRUITMENT_DIR.exists(), "multi_company": True}
+    return {
+        "ok": True,
+        "recruitment_mounted": RECRUITMENT_DIR.exists(),
+        "multi_company": True,
+        **get_storage_status(),
+    }
 
 
 class LoginIn(BaseModel):
@@ -5216,6 +5235,11 @@ def get_reports_overview(request: Request):
 @app.get("/api/portal-url")
 def get_portal_url():
     raw = os.getenv("PORTAL_PUBLIC_URL", "").strip().rstrip("/")
+    if "quantri-portal" in raw or "dongnam-portal" in raw:
+        return {"portal_url": "https://hxnryng.onrender.com"}
     if raw and not (raw.startswith("http://") or raw.startswith("https://")):
-        raw = f"https://{raw}"
+        if "." not in raw and ":" not in raw and os.getenv("RENDER", "").lower() == "true":
+            raw = f"https://{raw}.onrender.com"
+        else:
+            raw = f"https://{raw}"
     return {"portal_url": raw}

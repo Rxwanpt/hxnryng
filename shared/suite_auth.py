@@ -93,6 +93,8 @@ def normalize_public_url(raw: str) -> str:
     val = (raw or "").strip().rstrip("/")
     if not val:
         return ""
+    if "quantri-portal" in val or "dongnam-portal" in val:
+        return "https://hxnryng.onrender.com"
     if val.startswith("http://") or val.startswith("https://"):
         return val
     if "." not in val and ":" not in val and os.environ.get("RENDER", "").lower() == "true":

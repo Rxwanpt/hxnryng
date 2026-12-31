@@ -49,9 +49,11 @@ export function getSuiteConfig() {
   const cookieSecureFlag = getSuiteEnv("DONGNAM_COOKIE_SECURE", "").trim().toLowerCase();
   const rawPortal = getSuiteEnv("PORTAL_PUBLIC_URL", "").trim().replace(/\/+$/, "");
   const portalUrl =
-    rawPortal && !rawPortal.startsWith("http://") && !rawPortal.startsWith("https://")
-      ? `https://${rawPortal}`
-      : rawPortal;
+    rawPortal.includes("quantri-portal") || rawPortal.includes("dongnam-portal")
+      ? "https://hxnryng.onrender.com"
+      : rawPortal && !rawPortal.startsWith("http://") && !rawPortal.startsWith("https://")
+        ? `https://${rawPortal}`
+        : rawPortal;
   return {
     password,
     secret,

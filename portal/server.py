@@ -9,10 +9,13 @@ from __future__ import annotations
 import os
 import signal
 import socket
+import ssl
 import subprocess
 import sys
 import threading
 import time
+import urllib.error
+import urllib.request
 from pathlib import Path
 from typing import Any, Dict
 from urllib.parse import urlparse
@@ -71,6 +74,54 @@ SERVICES: Dict[str, Dict[str, Any]] = {
 }
 
 _start_locks: Dict[str, threading.Lock] = {k: threading.Lock() for k in SERVICES}
+_cloud_cache: Dict[str, Dict[str, Any]] = {
+    k: {"online": False, "waking": True, "checked_at": 0.0, "inflight": False}
+    for k in SERVICES
+}
+_cloud_lock = threading.Lock()
+
+
+def _build_ssl_ctx() -> ssl.SSLContext:
+    for ca in ("/etc/ssl/certs/ca-certificates.crt", "/etc/ssl/cert.pem"):
+        if os.path.isfile(ca):
+            return ssl.create_default_context(cafile=ca)
+    return ssl.create_default_context()
+
+
+_SSL_CTX = _build_ssl_ctx()
+
+
+def _probe_cloud_service(app_id: str, health_url: str) -> None:
+    ok = False
+    try:
+        req = urllib.request.Request(health_url, headers={"User-Agent": "PortalHealth/1.0"})
+        with urllib.request.urlopen(req, timeout=35, context=_SSL_CTX) as resp:
+            ok = 200 <= resp.status < 400
+    except Exception:
+        ok = False
+    with _cloud_lock:
+        _cloud_cache[app_id] = {
+            "online": ok,
+            "waking": not ok,
+            "checked_at": time.time(),
+            "inflight": False,
+        }
+
+
+def _trigger_cloud_probes() -> None:
+    now = time.time()
+    for app_id, svc in SERVICES.items():
+        pub_url = suite_auth.normalize_public_url(suite_auth.get_env_setting(svc["url_env"], ""))
+        if not pub_url:
+            continue
+        with _cloud_lock:
+            entry = _cloud_cache[app_id]
+            ttl = 40.0 if entry["online"] else 6.0
+            if entry["inflight"] or (now - float(entry["checked_at"])) < ttl:
+                continue
+            entry["inflight"] = True
+        health_url = f"{pub_url.rstrip('/')}/api/health"
+        threading.Thread(target=_probe_cloud_service, args=(app_id, health_url), daemon=True).start()
 
 app = FastAPI(title="Hệ thống Quản trị — Màn hình chính", docs_url=None, redoc_url=None)
 app.mount("/static", StaticFiles(directory=str(PORTAL_DIR / "static")), name="static")
@@ -238,12 +289,22 @@ def health():
 def hub_status():
     cloud = is_cloud_mode()
     is_render = os.environ.get("RENDER", "").lower() == "true"
+    if cloud:
+        _trigger_cloud_probes()
     statuses = {}
     for app_id, svc in SERVICES.items():
         pub_url = suite_auth.normalize_public_url(suite_auth.get_env_setting(svc["url_env"], ""))
         display_host = urlparse(pub_url).netloc if pub_url else f":{svc['port']}"
-        local_up = is_port_open(int(svc["port"]))
-        online = True if (pub_url and (is_render or not local_up)) else local_up
+        local_up = False if is_render else is_port_open(int(svc["port"]))
+        remote_cloud = bool(pub_url and (is_render or not local_up))
+        if remote_cloud:
+            with _cloud_lock:
+                cinfo = dict(_cloud_cache[app_id])
+            online = bool(cinfo["online"])
+            waking = bool(cinfo["waking"])
+        else:
+            online = local_up
+            waking = False
         statuses[app_id] = {
             "id": app_id,
             "name": svc["name"],
@@ -251,7 +312,8 @@ def hub_status():
             "public_url": pub_url,
             "display_host": display_host,
             "online": online,
-            "remote_cloud": bool(pub_url and not local_up),
+            "waking": waking,
+            "remote_cloud": remote_cloud,
         }
     return JSONResponse({
         "mode": "cloud" if cloud else "local",

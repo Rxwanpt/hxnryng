@@ -149,9 +149,9 @@
   }
 
   function getBadgeLabel(svc, online) {
-    if (svc.remote_cloud) return "Sẵn sàng";
+    if (svc.remote_cloud) return online ? "Sẵn sàng" : "Đang thức dậy...";
     if (online) return "Đang chạy";
-    return portalMode === "cloud" ? "Tạm ngưng" : "Chưa bật";
+    return "Chưa bật";
   }
 
   function renderStatuses(data) {
@@ -171,13 +171,14 @@
     keys.forEach((id) => {
       const svc = services[id] || {};
       const online = Boolean(svc.online);
+      const waking = Boolean(svc.waking && !online);
       statusMap[id] = online;
       if (svc.public_url) publicUrlMap[id] = svc.public_url;
       if (online) onlineCount++;
 
       document.querySelectorAll(`[data-status-badge="${id}"]`).forEach((badge) => {
         badge.classList.remove("online", "offline", "starting");
-        badge.classList.add(online ? "online" : "offline");
+        badge.classList.add(online ? "online" : waking ? "starting" : "offline");
         badge.querySelector(".label").textContent = getBadgeLabel(svc, online);
       });
 
@@ -224,12 +225,42 @@
     }
   }
 
+  async function waitForCloudWakeup(serviceId, maxWaitMs = 36000) {
+    const deadline = Date.now() + maxWaitMs;
+    while (Date.now() < deadline) {
+      await refreshStatus();
+      if (statusMap[serviceId]) return true;
+      await new Promise((r) => setTimeout(r, 2200));
+    }
+    return Boolean(statusMap[serviceId]);
+  }
+
   async function openModule(card, newTab) {
     const { service, port, path = "/" } = card.dataset;
     const url = buildTargetUrl(service, port, path);
 
-    if (portalMode === "cloud" || statusMap[service]) {
+    if (statusMap[service]) {
       navigateTo(url, newTab);
+      return;
+    }
+
+    // Cloud Free đang ngủ: đợi máy chủ con phản hồi 200 rồi mới chuyển trang để tránh màn 502 của Render
+    if (portalMode === "cloud") {
+      const ctaText = card.querySelector(".cta-text");
+      card.classList.add("is-loading");
+      ctaText.textContent = "Đang bật...";
+      showToast("Máy chủ đang thức dậy, vui lòng đợi vài giây...");
+      try {
+        const ready = await waitForCloudWakeup(service);
+        if (ready) {
+          navigateTo(buildTargetUrl(service, port, path), newTab);
+        } else {
+          showToast("Phân hệ đang cập nhật hoặc khởi động lâu hơn dự kiến, thử lại sau ít giây.", true);
+        }
+      } finally {
+        card.classList.remove("is-loading");
+        ctaText.textContent = "Truy cập";
+      }
       return;
     }
 
