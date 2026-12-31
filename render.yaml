@@ -4,7 +4,7 @@
 # ==============================================================================
 
 envVarGroups:
-  - name: hxnryng
+  - name: hxnryng-auth
     envVars:
       # Mật khẩu mặc định ban đầu cho 3 web con: CRM, Xưởng Dịch vụ và Quản lý Kho
       # (Màn hình chính mở tự do; mỗi web có thể tự đổi mật khẩu riêng ngay trên giao diện và lưu vào Turso DB)
@@ -17,6 +17,8 @@ envVarGroups:
         value: "true"
       - key: DONGNAM_SESSION_HOURS
         value: "24"
+      - key: PORTAL_PUBLIC_URL
+        value: "https://hxnryng.onrender.com"
 
 services:
   # ----------------------------------------------------------------------------
@@ -66,12 +68,7 @@ services:
     startCommand: node scripts/ensure-schema.mjs && NODE_OPTIONS=--max-old-space-size=384 ./node_modules/.bin/next start -H 0.0.0.0 -p $PORT
     healthCheckPath: /api/health
     envVars:
-      - fromGroup: quantri-suite-auth
-      - key: PORTAL_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-portal
-          property: host
+      - fromGroup: hxnryng-auth
       - key: DATABASE_URL
         value: "file:./dev.db"
       - key: TURSO_DATABASE_URL
@@ -94,12 +91,7 @@ services:
     startCommand: node scripts/ensure-seeded.mjs && NODE_OPTIONS=--max-old-space-size=384 ./node_modules/.bin/next start -H 0.0.0.0 -p $PORT
     healthCheckPath: /api/health
     envVars:
-      - fromGroup: quantri-suite-auth
-      - key: PORTAL_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-portal
-          property: host
+      - fromGroup: hxnryng-auth
       - key: DATABASE_URL
         value: "file:./data/xuong_dich_vu.db"
       - key: TURSO_DATABASE_URL
@@ -125,10 +117,7 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: PORTAL_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-portal
-          property: host
+        value: "https://hxnryng.onrender.com"
       - key: TURSO_DATABASE_URL
         sync: false
       - key: TURSO_AUTH_TOKEN
@@ -147,12 +136,7 @@ services:
     startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
     envVars:
-      - fromGroup: quantri-suite-auth
-      - key: PORTAL_PUBLIC_URL
-        fromService:
-          type: web
-          name: quantri-portal
-          property: host
+      - fromGroup: hxnryng-auth
       - key: TURSO_DATABASE_URL
         sync: false
       - key: TURSO_AUTH_TOKEN
