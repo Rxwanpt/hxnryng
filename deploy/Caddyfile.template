@@ -1,0 +1,39 @@
+# ==============================================================================
+# AUTO ĐÔNG NAM — CADDY REVERSE PROXY (TỰ ĐỘNG CẤP HTTPS LET'S ENCRYPT MIỄN PHÍ)
+# Thay __DOMAIN__ bằng tên miền công ty (ví dụ: autodongnam.vn)
+# ==============================================================================
+
+(dn_headers) {
+    encode zstd gzip
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options SAMEORIGIN
+        Referrer-Policy strict-origin-when-cross-origin
+        -Server
+    }
+}
+
+hethong.__DOMAIN__ {
+    import dn_headers
+    reverse_proxy 127.0.0.1:8100
+}
+
+crm.__DOMAIN__ {
+    import dn_headers
+    reverse_proxy 127.0.0.1:8101
+}
+
+xuong.__DOMAIN__ {
+    import dn_headers
+    reverse_proxy 127.0.0.1:8102
+}
+
+nhansu.__DOMAIN__ {
+    import dn_headers
+    reverse_proxy 127.0.0.1:8103
+}
+
+kho.__DOMAIN__ {
+    import dn_headers
+    reverse_proxy 127.0.0.1:8104
+}

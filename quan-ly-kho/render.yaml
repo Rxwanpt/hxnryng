@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: he-thong-quan-ly-kho
+    runtime: python
+    plan: free
+    buildCommand: if command -v npm >/dev/null 2>&1; then npm install && npm run build; fi && pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false

@@ -1,0 +1,47 @@
+/* ============================================================================
+   UNIFIED ENTERPRISE DESIGN SYSTEM TOKENS
+   Shared across: Portal, CRM Hotline, Xưởng Dịch vụ, Nhân sự & Tuyển dụng, Kho
+   ============================================================================ */
+
+:root {
+  /* Primary Brand Navy */
+  --dn-primary: #1e2b7b;
+  --dn-primary-hover: #16205e;
+  --dn-primary-accent: #2d40a8;
+  --dn-primary-soft: #eef1fa;
+  --dn-primary-subtle: #f5f7fd;
+  --dn-primary-border: #c7d1f0;
+
+  /* Neutral Enterprise Canvas & Surfaces */
+  --dn-bg: #f5f7fb;
+  --dn-surface: #ffffff;
+  --dn-surface-subtle: #f1f5f9;
+  --dn-border: #e2e8f0;
+  --dn-border-strong: #cbd5e1;
+
+  /* Typography */
+  --dn-text: #0f172a;
+  --dn-text-secondary: #475569;
+  --dn-text-muted: #64748b;
+  --dn-font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Semantic Status */
+  --dn-success: #15803d;
+  --dn-success-bg: #f0fdf4;
+  --dn-success-border: #bbf7d0;
+  --dn-warning: #b45309;
+  --dn-warning-bg: #fffbeb;
+  --dn-warning-border: #fde68a;
+  --dn-danger: #dc2626;
+  --dn-danger-bg: #fef2f2;
+  --dn-danger-border: #fecaca;
+
+  /* Geometry & Elevation */
+  --dn-sidebar-width: 240px;
+  --dn-topbar-height: 58px;
+  --dn-radius-sm: 8px;
+  --dn-radius: 12px;
+  --dn-radius-lg: 16px;
+  --dn-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --dn-shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+}

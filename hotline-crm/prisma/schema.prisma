@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model VehicleCustomer {
+  id                  Int      @id @default(autoincrement())
+  year                Int?
+  contract_no         String?
+  contract_date       String?
+  invoice_no          String?
+  invoice_date        String?
+  delivery_date       String?
+  order_status        String?
+  sales_staff         String?
+
+  customer_name       String
+  address             String?
+  district            String?
+  province            String?
+  phones_raw          String?
+  primary_phone       String?
+  zalo_name           String?
+  driver_phone        String?
+
+  brand               String?
+  vehicle_model       String?
+  body_type           String?
+  vin_chassis         String?
+  quantity            Int      @default(1)
+  license_plate       String?
+  latest_km           Int?
+
+  route_code          String?
+  operation_notes     String?
+  general_notes       String?
+
+  care_status         String   @default("DANG_CHAM")
+  zalo_status         String?
+  service_status      String?
+
+  last_care_date      DateTime?
+  last_care_summary   String?
+  next_followup_date  DateTime?
+  search_index        String
+
+  created_at          DateTime @default(now())
+  updated_at          DateTime @updatedAt
+
+  care_logs              CareLog[]
+  post_service_feedbacks PostServiceFeedback[]
+
+  @@index([care_status])
+  @@index([year])
+  @@index([brand])
+  @@index([route_code])
+  @@index([province])
+  @@index([order_status])
+  @@index([latest_km])
+  @@index([next_followup_date])
+  @@index([last_care_date])
+  @@map("vehicles_customers")
+}
+
+model CareLog {
+  id                  Int       @id @default(autoincrement())
+  vehicle_customer_id Int
+  care_round          Int       @default(1)
+  care_date           DateTime  @default(now())
+  care_date_raw       String?
+  next_followup_date  DateTime?
+  maintenance_items   String?
+  care_content        String
+  staff_name          String    @default("CSKH Hương")
+  has_issue           Boolean   @default(false)
+  created_at          DateTime  @default(now())
+
+  vehicle_customer       VehicleCustomer       @relation(fields: [vehicle_customer_id], references: [id], onDelete: Cascade)
+  post_service_feedbacks PostServiceFeedback[]
+
+  @@index([vehicle_customer_id, care_round])
+  @@index([care_date])
+  @@index([next_followup_date])
+  @@map("care_logs")
+}
+
+model PostServiceFeedback {
+  id                  Int       @id @default(autoincrement())
+  vehicle_customer_id Int
+  care_log_id         Int?
+  reported_date       DateTime  @default(now())
+  workshop_branch     String    @default("Chưa xác định")
+  issue_summary       String
+  severity            String    @default("TRUNG_BINH")
+  ticket_status       String    @default("MOI_GHI_NHAN")
+  resolution_note     String?
+  resolved_at         DateTime?
+  created_at          DateTime  @default(now())
+  updated_at          DateTime  @updatedAt
+
+  vehicle_customer VehicleCustomer @relation(fields: [vehicle_customer_id], references: [id], onDelete: Cascade)
+  care_log         CareLog?        @relation(fields: [care_log_id], references: [id], onDelete: SetNull)
+
+  @@index([ticket_status, reported_date])
+  @@index([workshop_branch])
+  @@index([vehicle_customer_id])
+  @@map("post_service_feedbacks")
+}
+
+model RouteConfig {
+  id             Int      @id @default(autoincrement())
+  route_group    Int
+  route_code     String   @unique
+  province_name  String
+  plate_prefix   String?
+  workshop_point String?
+  districts_json String?
+  notes          String?
+  updated_at     DateTime @updatedAt
+
+  @@index([route_group])
+  @@map("routes_config")
+}

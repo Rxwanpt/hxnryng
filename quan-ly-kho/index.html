@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quản Lý Kho — Nhập · Xuất · Tồn</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3L20 7.5V16.5L12 21L4 16.5V7.5L12 3Z" />
+            <path d="M4 7.5L12 12L20 7.5" />
+            <path d="M12 12V21" />
+            <path d="M8 5.25L16 9.75" />
+          </svg>
+        </div>
+        <div class="brand-meta">
+          <div class="brand-title">Quản lý Kho</div>
+          <div class="brand-sub">Nhập · Xuất · Tồn</div>
+        </div>
+      </div>
+
+      <nav class="nav-scroll">
+        <button class="nav-btn active" data-route="dashboard" type="button">
+          <span data-ico="dashboard"></span>
+          <span>Tổng quan</span>
+          <span class="nav-badge" id="nav-alert-badge" style="display:none">0</span>
+        </button>
+
+        <button class="nav-btn" data-route="PN" type="button">
+          <span data-ico="arrowDownLeft"></span>
+          <span>Phiếu Nhập</span>
+        </button>
+
+        <button class="nav-btn" data-route="PX" type="button">
+          <span data-ico="arrowUpRight"></span>
+          <span>Phiếu Xuất</span>
+        </button>
+
+        <button class="nav-btn" data-route="ops" type="button">
+          <span data-ico="repeat"></span>
+          <span>Chuyển kho &amp; Kiểm kê</span>
+        </button>
+
+        <button class="nav-btn" data-route="reports" type="button">
+          <span data-ico="barChart"></span>
+          <span>Báo cáo N - X - T</span>
+        </button>
+
+        <button class="nav-btn" data-route="catalog" type="button">
+          <span data-ico="package"></span>
+          <span>Hàng hóa &amp; Danh mục</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-settings-btn" id="sb-open-settings" type="button">
+          <span data-ico="settings" data-size="14"></span>
+          <span>Sao lưu &amp; Cài đặt</span>
+        </button>
+        <div class="sidebar-hub-row">
+          <a class="sidebar-hub-link" id="sb-hub-home" href="http://127.0.0.1:8100/" title="Về Màn hình chính">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            <span>Màn hình chính</span>
+          </a>
+          <button class="sidebar-key-btn" id="sb-change-pw" type="button" style="display:none" title="Đổi mật khẩu truy cập">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+          </button>
+          <button class="sidebar-logout-btn" id="sb-suite-logout" type="button" style="display:none" title="Đăng xuất khỏi Quản lý Kho">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+        <div class="sidebar-version">
+          <span>Quản trị Kho nội bộ</span>
+          <span class="version-tag">v1.2.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Mở menu">
+            <span data-ico="menu" data-size="18"></span>
+          </button>
+          <h1 class="page-title" id="topbar-title">Tổng quan &amp; Cảnh báo</h1>
+        </div>
+
+        <div class="topbar-actions">
+          <button class="btn btn-primary btn-sm" id="quick-btn-pn" type="button">
+            <span data-ico="plus" data-size="14"></span> Nhập kho
+          </button>
+          <button class="btn btn-navy btn-sm" id="quick-btn-px" type="button">
+            <span data-ico="plus" data-size="14"></span> Xuất kho
+          </button>
+        </div>
+      </header>
+
+      <main class="content-body" id="view-root">
+        <div class="muted tc empty-cell">Đang tải dữ liệu...</div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title"></h3>
+        <button class="btn btn-xs" id="modal-close-x" type="button" aria-label="Đóng">
+          <span data-ico="x" data-size="15"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-footer" id="modal-footer"></div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toast-stack"></div>
+  <div id="print-root"></div>
+
+  <div class="pw-modal-backdrop hidden" id="pw-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="pw-modal-card">
+      <div class="pw-modal-head">
+        <h3>Đổi mật khẩu — Quản lý Kho</h3>
+        <button type="button" class="pw-modal-x" id="pw-modal-close" aria-label="Đóng">✕</button>
+      </div>
+      <form id="pw-change-form" class="pw-modal-form">
+        <div>
+          <label for="pw-cur">Mật khẩu hiện tại</label>
+          <input id="pw-cur" type="password" required autocomplete="current-password" placeholder="Nhập mật khẩu đang dùng..." />
+        </div>
+        <div>
+          <label for="pw-new">Mật khẩu mới (tối thiểu 4 ký tự)</label>
+          <input id="pw-new" type="password" required minlength="4" autocomplete="new-password" placeholder="Nhập mật khẩu mới..." />
+        </div>
+        <div>
+          <label for="pw-cfm">Nhập lại mật khẩu mới</label>
+          <input id="pw-cfm" type="password" required minlength="4" autocomplete="new-password" placeholder="Xác nhận mật khẩu mới..." />
+        </div>
+        <div id="pw-msg" class="pw-msg hidden"></div>
+        <div class="pw-modal-actions">
+          <button type="button" class="btn btn-sm" id="pw-modal-cancel">Hủy</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="pw-submit-btn">Lưu mật khẩu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var el = document.getElementById('sb-hub-home');
+      var logoutBtn = document.getElementById('sb-suite-logout');
+      var keyBtn = document.getElementById('sb-change-pw');
+      var backdrop = document.getElementById('pw-modal-backdrop');
+      var closeBtn = document.getElementById('pw-modal-close');
+      var cancelBtn = document.getElementById('pw-modal-cancel');
+      var form = document.getElementById('pw-change-form');
+      var msgEl = document.getElementById('pw-msg');
+      var submitBtn = document.getElementById('pw-submit-btn');
+
+      if (el && window.location.hostname) {
+        el.href = window.location.protocol + '//' + window.location.hostname + ':8100/';
+      }
+      fetch('/api/suite-auth/me', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          if (d.portalUrl && el) el.href = d.portalUrl;
+          if (d.lockEnabled) {
+            if (logoutBtn) logoutBtn.style.display = 'inline-flex';
+            if (keyBtn) keyBtn.style.display = 'inline-flex';
+          }
+        })
+        .catch(function () {});
+
+      function openPwModal() {
+        if (!backdrop) return;
+        form.reset();
+        msgEl.className = 'pw-msg hidden';
+        msgEl.textContent = '';
+        backdrop.classList.remove('hidden');
+        document.getElementById('pw-cur').focus();
+      }
+      function closePwModal() {
+        if (backdrop) backdrop.classList.add('hidden');
+      }
+      if (keyBtn) keyBtn.addEventListener('click', openPwModal);
+      if (closeBtn) closeBtn.addEventListener('click', closePwModal);
+      if (cancelBtn) cancelBtn.addEventListener('click', closePwModal);
+      if (backdrop) backdrop.addEventListener('click', function (e) { if (e.target === backdrop) closePwModal(); });
+
+      if (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var cur = document.getElementById('pw-cur').value;
+          var nw = document.getElementById('pw-new').value.trim();
+          var cfm = document.getElementById('pw-cfm').value.trim();
+          msgEl.className = 'pw-msg hidden';
+          if (nw.length < 4) {
+            msgEl.textContent = 'Mật khẩu mới cần tối thiểu 4 ký tự.';
+            msgEl.className = 'pw-msg error';
+            return;
+          }
+          if (nw !== cfm) {
+            msgEl.textContent = 'Mật khẩu nhập lại chưa khớp.';
+            msgEl.className = 'pw-msg error';
+            return;
+          }
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Đang lưu...';
+          try {
+            var res = await fetch('/api/suite-auth/change-password', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ currentPassword: cur, newPassword: nw, confirmPassword: cfm }),
+            });
+            var data = await res.json().catch(function () { return {}; });
+            if (res.ok && data.ok) {
+              msgEl.textContent = data.message || 'Đã đổi mật khẩu thành công.';
+              msgEl.className = 'pw-msg ok';
+              setTimeout(closePwModal, 900);
+            } else {
+              msgEl.textContent = data.error || 'Không đổi được mật khẩu.';
+              msgEl.className = 'pw-msg error';
+            }
+          } catch (_e) {
+            msgEl.textContent = 'Lỗi kết nối máy chủ.';
+            msgEl.className = 'pw-msg error';
+          } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Lưu mật khẩu';
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          fetch('/api/suite-auth/logout', { method: 'POST' })
+            .finally(function () { window.location.replace('/suite-login'); });
+        });
+      }
+    })();
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
