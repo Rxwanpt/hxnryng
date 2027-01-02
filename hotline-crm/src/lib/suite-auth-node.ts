@@ -22,7 +22,6 @@ function readRootEnv(): Record<string, string> {
       out[k] = v;
     }
   } catch {
-    // ignore
   }
   return out;
 }

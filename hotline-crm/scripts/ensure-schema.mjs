@@ -43,7 +43,6 @@ function splitSqlStatements(sqlText) {
 
 async function main() {
   const cfg = resolveLibSqlConfig();
-  console.log(`[CRM-INIT] Connecting to ${cfg.isRemote ? "Turso Cloud" : cfg.url}...`);
   const client = createClient({
     url: cfg.url,
     ...(cfg.authToken ? { authToken: cfg.authToken } : {}),
@@ -53,16 +52,13 @@ async function main() {
     const statements = splitSqlStatements(fs.readFileSync(sqlPath, "utf8"));
     if (statements.length > 0) {
       await client.batch(statements, "write");
-      console.log(`[CRM-INIT] Verified CRM schema (${statements.length} DDL statements).`);
     }
-    const res = await client.execute('SELECT COUNT(*) AS cnt FROM "vehicles_customers"');
-    const count = Number(res.rows[0]?.cnt ?? res.rows[0]?.[0] ?? 0);
-    console.log(`[CRM-INIT] vehicles_customers count = ${count}`);
+    await client.execute('SELECT COUNT(*) AS cnt FROM "vehicles_customers"');
   } finally {
     client.close();
   }
 }
 
 main().catch((err) => {
-  console.error("[CRM-INIT] Non-fatal init error, proceeding to start server:", err);
+  process.stderr.write(`Schema check warning: ${err?.message || err}\n`);
 });

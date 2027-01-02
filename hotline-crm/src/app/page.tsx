@@ -111,24 +111,24 @@ const QUALITY_BAR_STYLES: Record<
   { bar: string; badgeBg: string; badgeText: string }
 > = {
   POSITIVE: {
-    bar: "bg-[#10B981]",
-    badgeBg: "bg-[#ECFDF5]",
-    badgeText: "text-[#047857]",
+    bar: "bg-emerald-500",
+    badgeBg: "bg-emerald-50",
+    badgeText: "text-emerald-700",
   },
   NEUTRAL: {
-    bar: "bg-[#1E2B7B]",
-    badgeBg: "bg-[#EEF1FA]",
-    badgeText: "text-[#16205E]",
+    bar: "bg-brand",
+    badgeBg: "bg-brand-soft",
+    badgeText: "text-brand-hover",
   },
   ISSUE: {
-    bar: "bg-[#EF4444]",
-    badgeBg: "bg-[#FEF2F2]",
-    badgeText: "text-[#B91C1C]",
+    bar: "bg-red-500",
+    badgeBg: "bg-red-50",
+    badgeText: "text-red-700",
   },
   NO_RESPONSE: {
-    bar: "bg-[#F59E0B]",
-    badgeBg: "bg-[#FFFBEB]",
-    badgeText: "text-[#B45309]",
+    bar: "bg-amber-500",
+    badgeBg: "bg-amber-50",
+    badgeText: "text-amber-700",
   },
 };
 
@@ -185,17 +185,17 @@ export default function HotlineReportPage() {
 
   if (loading && !data) {
     return (
-      <div className="p-6 max-w-[1440px] mx-auto space-y-5">
-        <div className="h-8 w-56 bg-[#E2E8F0] rounded-lg animate-pulse" />
-        <div className="h-24 bg-white rounded-xl border border-[#E2E8F0] animate-pulse" />
-        <div className="h-72 bg-white rounded-xl border border-[#E2E8F0] animate-pulse" />
+      <div className="p-6 max-w-content mx-auto space-y-5">
+        <div className="h-8 w-56 bg-line rounded-lg animate-pulse" />
+        <div className="h-24 bg-white rounded-xl border border-line animate-pulse" />
+        <div className="h-72 bg-white rounded-xl border border-line animate-pulse" />
       </div>
     );
   }
 
   if (!data) {
     return (
-      <div className="p-6 text-center text-[#64748B]">
+      <div className="p-6 text-center text-ink-subtle">
         Không thể tải dữ liệu báo cáo.
       </div>
     );
@@ -204,10 +204,9 @@ export default function HotlineReportPage() {
   const { kpis, trendSeries, qualityBreakdown, items, pagination } = data;
 
   return (
-    <div className="p-6 max-w-[1440px] mx-auto space-y-5">
-      {/* 1. CLEAN HEADER */}
+    <div className="p-6 max-w-content mx-auto space-y-5">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <h1 className="text-[22px] font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-title font-semibold tracking-tight text-ink">
           Báo cáo Phản hồi
         </h1>
 
@@ -218,7 +217,7 @@ export default function HotlineReportPage() {
               setYearFilter(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 rounded-lg border border-[#E2E8F0] text-[13px] font-medium text-[#0F172A] bg-white focus:outline-none focus:border-[#1E2B7B] tabular-nums"
+            className="px-3 py-2 rounded-lg border border-line text-body-sm font-medium text-ink bg-white focus:outline-none focus:border-brand tabular-nums"
           >
             <option value="all">Tất cả năm</option>
             {data.availableYears.map((yr) => (
@@ -235,7 +234,7 @@ export default function HotlineReportPage() {
               setMonthFilter(e.target.value);
               setPage(1);
             }}
-            className="px-3 py-2 rounded-lg border border-[#E2E8F0] text-[13px] font-medium text-[#0F172A] bg-white focus:outline-none focus:border-[#1E2B7B] tabular-nums"
+            className="px-3 py-2 rounded-lg border border-line text-body-sm font-medium text-ink bg-white focus:outline-none focus:border-brand tabular-nums"
           >
             <option value="all">Cả năm</option>
             {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
@@ -247,16 +246,16 @@ export default function HotlineReportPage() {
 
           <Link
             href="/territories"
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-medium bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC]"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-body-sm font-medium bg-white border border-line text-ink hover:bg-surface-subtle"
           >
             Biểu đồ khu vực
-            <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
+            <ArrowRight className="w-3.5 h-3.5 text-ink-subtle" />
           </Link>
 
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium bg-[#1E2B7B] text-white hover:bg-[#16205E] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body-sm font-medium bg-brand text-white hover:bg-brand-hover transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             Xuất Excel
@@ -264,22 +263,21 @@ export default function HotlineReportPage() {
         </div>
       </div>
 
-      {/* 2. FOUR CORE HOTLINE KPIS */}
-      <div className="bg-white rounded-xl border border-[#E2E8F0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] tabular-nums">
+      <div className="bg-white rounded-xl border border-line grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line tabular-nums">
         <div className="p-4">
-          <div className="text-[12px] font-medium text-[#64748B]">
+          <div className="text-xs font-medium text-ink-subtle">
             Tỷ lệ phản hồi
           </div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-[25px] leading-7 font-semibold text-[#1E2B7B]">
+            <span className="text-kpi leading-7 font-semibold text-brand">
               {kpis.responseRate}%
             </span>
-            <span className="text-[12.5px] text-[#334155]">
+            <span className="text-caption text-ink-secondary">
               ({kpis.respondedCount.toLocaleString("vi-VN")}/
               {kpis.attemptedCount.toLocaleString("vi-VN")})
             </span>
           </div>
-          <div className="mt-1 text-[12px] text-[#64748B]">
+          <div className="mt-1 text-xs text-ink-subtle">
             Không nghe máy: {kpis.noResponseCount.toLocaleString("vi-VN")} (
             {kpis.noResponseRate}%)
           </div>
@@ -291,20 +289,20 @@ export default function HotlineReportPage() {
             setQualityFilter("POSITIVE");
             setPage(1);
           }}
-          className="p-4 text-left hover:bg-[#F8FAFC] transition-colors"
+          className="p-4 text-left hover:bg-surface-subtle transition-colors"
         >
-          <div className="text-[12px] font-medium text-[#64748B]">
+          <div className="text-xs font-medium text-ink-subtle">
             Phản hồi tốt
           </div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-[25px] leading-7 font-semibold text-[#047857]">
+            <span className="text-kpi leading-7 font-semibold text-emerald-700">
               {kpis.positiveRate}%
             </span>
-            <span className="text-[12.5px] text-[#334155]">
+            <span className="text-caption text-ink-secondary">
               ({kpis.positiveCount.toLocaleString("vi-VN")} khách)
             </span>
           </div>
-          <div className="mt-1 text-[12px] text-[#64748B]">
+          <div className="mt-1 text-xs text-ink-subtle">
             Ghi nhận vận hành: {kpis.neutralCount.toLocaleString("vi-VN")}
           </div>
         </button>
@@ -315,62 +313,61 @@ export default function HotlineReportPage() {
             setQualityFilter("ISSUE");
             setPage(1);
           }}
-          className="p-4 text-left hover:bg-[#F8FAFC] transition-colors"
+          className="p-4 text-left hover:bg-surface-subtle transition-colors"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-[12px] font-medium text-[#64748B]">
+            <span className="text-xs font-medium text-ink-subtle">
               Phản ánh / Lỗi
             </span>
             {kpis.pendingTicketsCount > 0 && (
               <Link
                 href="/feedbacks"
                 onClick={(e) => e.stopPropagation()}
-                className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-[#FEF2F2] text-[#B91C1C] hover:underline"
+                className="px-2 py-0.5 rounded-full text-2xs font-medium bg-red-50 text-red-700 hover:underline"
               >
                 {kpis.pendingTicketsCount} phiếu sự cố
               </Link>
             )}
           </div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-[25px] leading-7 font-semibold text-[#B91C1C]">
+            <span className="text-kpi leading-7 font-semibold text-red-700">
               {kpis.issueCount.toLocaleString("vi-VN")}
             </span>
-            <span className="text-[12.5px] text-[#64748B]">
+            <span className="text-caption text-ink-subtle">
               ({kpis.issueRate}%)
             </span>
           </div>
-          <div className="mt-1 text-[12px] text-[#64748B]">
+          <div className="mt-1 text-xs text-ink-subtle">
             Cần theo dõi xử lý
           </div>
         </button>
 
         <div className="p-4">
-          <div className="text-[12px] font-medium text-[#64748B]">
+          <div className="text-xs font-medium text-ink-subtle">
             Đã liên hệ
           </div>
           <div className="mt-1 flex items-baseline gap-2">
-            <span className="text-[25px] leading-7 font-semibold text-[#0F172A]">
+            <span className="text-kpi leading-7 font-semibold text-ink">
               {kpis.attemptedCount.toLocaleString("vi-VN")}
             </span>
-            <span className="text-[12.5px] text-[#64748B]">
+            <span className="text-caption text-ink-subtle">
               / {kpis.totalVehicles.toLocaleString("vi-VN")} xe
             </span>
           </div>
-          <div className="mt-1 text-[12px] text-[#64748B]">
+          <div className="mt-1 text-xs text-ink-subtle">
             Qua xưởng: {kpis.dealerServiceCount.toLocaleString("vi-VN")} · Gần
             nhà: {kpis.outsideServiceCount.toLocaleString("vi-VN")}
           </div>
         </div>
       </div>
 
-      {/* 3. TWO CHARTS */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-7 bg-white rounded-xl border border-[#E2E8F0] p-5">
-          <h2 className="text-[15px] font-semibold text-[#0F172A] mb-3">
+        <div className="lg:col-span-7 bg-white rounded-xl border border-line p-5">
+          <h2 className="text-subhead font-semibold text-ink mb-3">
             Phản hồi theo {data.timeMode === "year" ? "năm" : "tháng"}
           </h2>
 
-          <div className="h-[248px]">
+          <div className="h-chart-md">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart
                 data={trendSeries}
@@ -398,24 +395,24 @@ export default function HotlineReportPage() {
                     if (!active || !payload || !payload.length) return null;
                     const p: TrendPoint = payload[0].payload;
                     return (
-                      <div className="bg-white p-3 rounded-lg border border-[#E2E8F0] shadow-md text-[12px] space-y-1 tabular-nums">
-                        <div className="font-semibold text-[#0F172A]">
+                      <div className="bg-white p-3 rounded-lg border border-line shadow-md text-xs space-y-1 tabular-nums">
+                        <div className="font-semibold text-ink">
                           {data.timeMode === "year"
                             ? `Năm ${p.label}`
                             : `Tháng ${p.key}`}
                         </div>
-                        <div className="text-[#1E2B7B] font-medium">
+                        <div className="text-brand font-medium">
                           Phản hồi: {p.responseRate}% ({p.responded}/
                           {p.attempted})
                         </div>
-                        <div className="text-[#047857]">• Tốt: {p.positive}</div>
-                        <div className="text-[#475569]">
+                        <div className="text-emerald-700">• Tốt: {p.positive}</div>
+                        <div className="text-ink-muted">
                           • Vận hành: {p.neutral}
                         </div>
-                        <div className="text-[#B91C1C]">
+                        <div className="text-red-700">
                           • Phản ánh: {p.issue}
                         </div>
-                        <div className="text-[#B45309]">
+                        <div className="text-amber-700">
                           • Không nghe máy: {p.noResponse}
                         </div>
                       </div>
@@ -449,8 +446,8 @@ export default function HotlineReportPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-white rounded-xl border border-[#E2E8F0] p-5">
-          <h2 className="text-[15px] font-semibold text-[#0F172A] mb-3">
+        <div className="lg:col-span-5 bg-white rounded-xl border border-line p-5">
+          <h2 className="text-subhead font-semibold text-ink mb-3">
             Chất lượng phản hồi
           </h2>
 
@@ -472,24 +469,24 @@ export default function HotlineReportPage() {
                   }}
                   className={`w-full text-left p-2.5 rounded-lg border transition-colors ${
                     isSelected
-                      ? "border-[#1E2B7B] bg-[#EEF1FA]/40"
-                      : "border-[#E2E8F0] hover:bg-[#F8FAFC]"
+                      ? "border-brand bg-brand-soft/40"
+                      : "border-line hover:bg-surface-subtle"
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-[13px]">
-                    <span className="font-medium text-[#0F172A]">{q.label}</span>
+                  <div className="flex items-center justify-between gap-2 text-body-sm">
+                    <span className="font-medium text-ink">{q.label}</span>
                     <span className="flex items-center gap-2">
-                      <strong className="text-[#0F172A]">
+                      <strong className="text-ink">
                         {q.count.toLocaleString("vi-VN")}
                       </strong>
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[11.5px] font-medium ${st.badgeBg} ${st.badgeText}`}
+                        className={`px-2 py-0.5 rounded-full text-badge font-medium ${st.badgeBg} ${st.badgeText}`}
                       >
                         {q.rateOfAttempted}%
                       </span>
                     </span>
                   </div>
-                  <div className="mt-2 h-2 w-full bg-[#F1F5F9] rounded-full overflow-hidden">
+                  <div className="mt-2 h-2 w-full bg-surface-muted rounded-full overflow-hidden">
                     <div
                       className={`h-full rounded-full ${st.bar}`}
                       style={{
@@ -504,14 +501,13 @@ export default function HotlineReportPage() {
         </div>
       </div>
 
-      {/* 4. FEEDBACK LIST */}
-      <div className="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden">
-        <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between gap-3 flex-wrap">
-          <h2 className="text-[15px] font-semibold text-[#0F172A]">
+      <div className="bg-white rounded-xl border border-line overflow-hidden">
+        <div className="px-4 py-3 border-b border-line flex items-center justify-between gap-3 flex-wrap">
+          <h2 className="text-subhead font-semibold text-ink">
             Danh sách phản hồi
           </h2>
 
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[12px] flex-wrap tabular-nums">
+          <div className="inline-flex items-center p-0.5 rounded-lg bg-surface-subtle border border-line text-xs flex-wrap tabular-nums">
             {[
               {
                 id: "ALL_ATTEMPTED",
@@ -543,8 +539,8 @@ export default function HotlineReportPage() {
                 }}
                 className={`px-2.5 py-1 rounded-md font-medium transition-colors ${
                   qualityFilter === tab.id
-                    ? "bg-white text-[#1E2B7B] shadow-sm border border-[#E2E8F0]"
-                    : "text-[#64748B] hover:text-[#0F172A]"
+                    ? "bg-white text-brand shadow-sm border border-line"
+                    : "text-ink-subtle hover:text-ink"
                 }`}
               >
                 {tab.label}
@@ -556,17 +552,17 @@ export default function HotlineReportPage() {
         <div className="overflow-x-auto">
           <table className="w-full table-fixed text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50 border-b border-[#E2E8F0] text-[12px] font-medium text-[#64748B]">
+              <tr className="bg-slate-50 border-b border-line text-xs font-medium text-ink-subtle">
                 <th className="py-2.5 px-4 w-[22%]">Khách hàng</th>
                 <th className="py-2.5 px-3 w-[22%]">Xe &amp; Khu vực</th>
                 <th className="py-2.5 px-3 w-[17%]">Phân loại</th>
                 <th className="py-2.5 px-4 w-[39%]">Nội dung phản hồi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] text-[13px] tabular-nums">
+            <tbody className="divide-y divide-line text-body-sm tabular-nums">
               {items.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-10 text-center text-[#64748B]">
+                  <td colSpan={4} className="py-10 text-center text-ink-subtle">
                     Không có dữ liệu.
                   </td>
                 </tr>
@@ -575,10 +571,10 @@ export default function HotlineReportPage() {
                   <tr
                     key={item.id}
                     onClick={() => setSelectedCustomerId(item.id)}
-                    className="hover:bg-[#F8FAFC] cursor-pointer transition-colors"
+                    className="hover:bg-surface-subtle cursor-pointer transition-colors"
                   >
                     <td className="py-3 px-4 align-top">
-                      <div className="font-medium text-[#0F172A] truncate">
+                      <div className="font-medium text-ink truncate">
                         {item.customer_name}
                       </div>
                       <div className="mt-0.5">
@@ -589,11 +585,11 @@ export default function HotlineReportPage() {
                     <td className="py-3 px-3 align-top">
                       <div className="flex items-center gap-1.5 flex-wrap">
                         <PlateBadge plate={item.license_plate} />
-                        <span className="font-medium text-[#0F172A]">
+                        <span className="font-medium text-ink">
                           {item.vehicle_model || item.brand || "—"}
                         </span>
                       </div>
-                      <div className="text-[12px] text-[#64748B] mt-0.5 truncate">
+                      <div className="text-xs text-ink-subtle mt-0.5 truncate">
                         {[item.district, item.province]
                           .filter(Boolean)
                           .join(", ") || "—"}
@@ -608,13 +604,13 @@ export default function HotlineReportPage() {
                     <td className="py-3 px-4 align-top">
                       <div className="space-y-0.5">
                         {item.feedbackText && (
-                          <div className="text-[#0F172A] line-clamp-2">
+                          <div className="text-ink line-clamp-2">
                             {item.feedbackText}
                           </div>
                         )}
                         {item.operation_notes &&
                           item.operation_notes !== item.feedbackText && (
-                            <div className="text-[12px] text-[#64748B] line-clamp-1">
+                            <div className="text-xs text-ink-subtle line-clamp-1">
                               {item.operation_notes}
                             </div>
                           )}
@@ -628,7 +624,7 @@ export default function HotlineReportPage() {
         </div>
 
         {pagination.totalPages > 1 && (
-          <div className="px-4 py-3 border-t border-[#E2E8F0] flex items-center justify-between text-[12.5px] text-[#64748B] tabular-nums">
+          <div className="px-4 py-3 border-t border-line flex items-center justify-between text-caption text-ink-subtle tabular-nums">
             <span>
               Trang {pagination.page} / {pagination.totalPages} (
               {pagination.total.toLocaleString("vi-VN")})
@@ -638,7 +634,7 @@ export default function HotlineReportPage() {
                 type="button"
                 disabled={page <= 1}
                 onClick={() => setPage((p) => Math.max(1, p - 1))}
-                className="p-1.5 rounded-lg border border-[#E2E8F0] hover:bg-[#F8FAFC] disabled:opacity-40"
+                className="p-1.5 rounded-lg border border-line hover:bg-surface-subtle disabled:opacity-40"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -648,7 +644,7 @@ export default function HotlineReportPage() {
                 onClick={() =>
                   setPage((p) => Math.min(pagination.totalPages, p + 1))
                 }
-                className="p-1.5 rounded-lg border border-[#E2E8F0] hover:bg-[#F8FAFC] disabled:opacity-40"
+                className="p-1.5 rounded-lg border border-line hover:bg-surface-subtle disabled:opacity-40"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

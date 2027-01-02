@@ -23,7 +23,6 @@ table th {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subtle enterprise scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;

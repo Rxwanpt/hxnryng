@@ -346,25 +346,24 @@ function RegionalGraphExplorer() {
   };
 
   return (
-    <div className="p-6 max-w-[1440px] mx-auto space-y-5">
-      {/* 1. CLEAN SINGLE-ROW HEADER */}
+    <div className="p-6 max-w-content mx-auto space-y-5">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <h1 className="text-[22px] font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-title font-semibold tracking-tight text-ink">
           Biểu đồ Khu vực
         </h1>
 
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex items-center p-0.5 rounded-lg bg-white border border-[#E2E8F0]">
+          <div className="inline-flex items-center p-0.5 rounded-lg bg-white border border-line">
             <button
               type="button"
               onClick={() => {
                 setGeoLevel("province");
                 setProvinceKey("");
               }}
-              className={`px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-md text-caption font-medium transition-colors ${
                 geoLevel === "province"
-                  ? "bg-[#EEF1FA] text-[#16205E]"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+                  ? "bg-brand-soft text-brand-hover"
+                  : "text-ink-subtle hover:text-ink"
               }`}
             >
               Tỉnh / Thành phố
@@ -380,10 +379,10 @@ function RegionalGraphExplorer() {
                 setProvinceKey(defaultProv);
                 setGeoLevel("ward");
               }}
-              className={`px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${
+              className={`px-3 py-1.5 rounded-md text-caption font-medium transition-colors ${
                 geoLevel === "ward"
-                  ? "bg-[#EEF1FA] text-[#16205E]"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+                  ? "bg-brand-soft text-brand-hover"
+                  : "text-ink-subtle hover:text-ink"
               }`}
             >
               Xã / Phường
@@ -393,7 +392,7 @@ function RegionalGraphExplorer() {
           <select
             value={yearFilter}
             onChange={(e) => setYearFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-[#E2E8F0] text-[13px] font-medium text-[#0F172A] bg-white focus:outline-none focus:border-[#1E2B7B] tabular-nums"
+            className="px-3 py-2 rounded-lg border border-line text-body-sm font-medium text-ink bg-white focus:outline-none focus:border-brand tabular-nums"
           >
             <option value="all">Tất cả năm</option>
             {(data?.availableYears || [2026, 2025, 2024, 2023, 2022, 2021]).map(
@@ -409,7 +408,7 @@ function RegionalGraphExplorer() {
           <select
             value={monthFilter}
             onChange={(e) => setMonthFilter(e.target.value)}
-            className="px-3 py-2 rounded-lg border border-[#E2E8F0] text-[13px] font-medium text-[#0F172A] bg-white focus:outline-none focus:border-[#1E2B7B] tabular-nums"
+            className="px-3 py-2 rounded-lg border border-line text-body-sm font-medium text-ink bg-white focus:outline-none focus:border-brand tabular-nums"
           >
             <option value="all">Cả năm</option>
             {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
@@ -421,11 +420,9 @@ function RegionalGraphExplorer() {
         </div>
       </div>
 
-      {/* 2. GRAPH CARD */}
-      <div className="bg-white rounded-xl border border-[#E2E8F0] p-5 space-y-4">
-        {/* City Selector Bar when viewing Xã / Phường */}
+      <div className="bg-white rounded-xl border border-line p-5 space-y-4">
         {geoLevel === "ward" && data && (
-          <div className="pb-3 border-b border-[#E2E8F0] flex items-center justify-between gap-2 flex-wrap">
+          <div className="pb-3 border-b border-line flex items-center justify-between gap-2 flex-wrap">
             <div className="flex items-center gap-1.5 flex-wrap tabular-nums">
               <button
                 type="button"
@@ -433,7 +430,7 @@ function RegionalGraphExplorer() {
                   setGeoLevel("province");
                   setProvinceKey("");
                 }}
-                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[12px] font-medium text-[#475569] hover:bg-[#F8FAFC] border border-[#E2E8F0] mr-1"
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-ink-muted hover:bg-surface-subtle border border-line mr-1"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 Tỉnh / TP
@@ -446,10 +443,10 @@ function RegionalGraphExplorer() {
                     key={p.key}
                     type="button"
                     onClick={() => setProvinceKey(p.key)}
-                    className={`px-2.5 py-1 rounded-full text-[12px] font-medium transition-colors ${
+                    className={`px-2.5 py-1 rounded-full text-xs font-medium transition-colors ${
                       isCurr
-                        ? "bg-[#1E2B7B] text-white"
-                        : "bg-[#F8FAFC] text-[#334155] border border-[#E2E8F0] hover:bg-[#EEF1FA]"
+                        ? "bg-brand text-white"
+                        : "bg-surface-subtle text-ink-secondary border border-line hover:bg-brand-soft"
                     }`}
                   >
                     {p.name}
@@ -461,7 +458,7 @@ function RegionalGraphExplorer() {
             <select
               value={provinceKey || data.effectiveProvinceKey}
               onChange={(e) => setProvinceKey(e.target.value)}
-              className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[12.5px] font-medium text-[#0F172A] bg-white focus:outline-none focus:border-[#1E2B7B] tabular-nums"
+              className="px-3 py-1.5 rounded-lg border border-line text-caption font-medium text-ink bg-white focus:outline-none focus:border-brand tabular-nums"
             >
               {data.provinceOptions.map((p) => (
                 <option key={p.key} value={p.key}>
@@ -473,7 +470,7 @@ function RegionalGraphExplorer() {
         )}
 
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h2 className="text-[15px] font-semibold text-[#0F172A]">
+          <h2 className="text-subhead font-semibold text-ink">
             {geoLevel === "province"
               ? "Tỉnh / Thành phố"
               : `Xã / Phường thuộc ${activeProvinceOption?.name || ""}`}
@@ -481,7 +478,7 @@ function RegionalGraphExplorer() {
 
           <div className="flex items-center gap-2 flex-wrap">
             <div className="relative w-52">
-              <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-ink-faint absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchQuery}
@@ -491,30 +488,30 @@ function RegionalGraphExplorer() {
                     ? "Tìm tỉnh / thành phố..."
                     : "Tìm xã / phường..."
                 }
-                className="w-full pl-8 pr-7 py-1.5 rounded-lg border border-[#E2E8F0] text-[12.5px] focus:outline-none focus:border-[#1E2B7B]"
+                className="w-full pl-8 pr-7 py-1.5 rounded-lg border border-line text-caption focus:outline-none focus:border-brand"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-faint hover:text-ink"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
               {searchMatches.length > 0 && (
-                <div className="absolute right-0 mt-1 w-60 bg-white rounded-lg border border-[#E2E8F0] shadow-lg z-30 py-1 max-h-60 overflow-y-auto">
+                <div className="absolute right-0 mt-1 w-60 bg-white rounded-lg border border-line shadow-lg z-30 py-1 max-h-60 overflow-y-auto">
                   {searchMatches.map((m) => (
                     <button
                       key={m.key}
                       type="button"
                       onClick={() => selectRegion(m)}
-                      className="w-full px-3 py-2 text-left text-[12.5px] hover:bg-[#F8FAFC] flex items-center justify-between gap-2 tabular-nums"
+                      className="w-full px-3 py-2 text-left text-caption hover:bg-surface-subtle flex items-center justify-between gap-2 tabular-nums"
                     >
-                      <span className="truncate font-medium text-[#0F172A]">
+                      <span className="truncate font-medium text-ink">
                         {m.name}
                       </span>
-                      <span className="text-[11.5px] text-[#64748B] shrink-0">
+                      <span className="text-badge text-ink-subtle shrink-0">
                         {m.attemptedCount > 0
                           ? `${m.responseRate}%`
                           : `${m.total} xe`}
@@ -525,14 +522,14 @@ function RegionalGraphExplorer() {
               )}
             </div>
 
-            <div className="inline-flex items-center p-0.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[12px]">
+            <div className="inline-flex items-center p-0.5 rounded-lg bg-surface-subtle border border-line text-xs">
               <button
                 type="button"
                 onClick={() => setGraphMetric("hotline")}
                 className={`px-2.5 py-1 rounded-md font-medium ${
                   graphMetric === "hotline"
-                    ? "bg-white text-[#1E2B7B] shadow-sm border border-[#E2E8F0]"
-                    : "text-[#64748B] hover:text-[#0F172A]"
+                    ? "bg-white text-brand shadow-sm border border-line"
+                    : "text-ink-subtle hover:text-ink"
                 }`}
               >
                 Phản hồi
@@ -542,8 +539,8 @@ function RegionalGraphExplorer() {
                 onClick={() => setGraphMetric("vehicles")}
                 className={`px-2.5 py-1 rounded-md font-medium ${
                   graphMetric === "vehicles"
-                    ? "bg-white text-[#1E2B7B] shadow-sm border border-[#E2E8F0]"
-                    : "text-[#64748B] hover:text-[#0F172A]"
+                    ? "bg-white text-brand shadow-sm border border-line"
+                    : "text-ink-subtle hover:text-ink"
                 }`}
               >
                 Tổng xe
@@ -552,12 +549,11 @@ function RegionalGraphExplorer() {
           </div>
         </div>
 
-        {/* Interactive Graph */}
-        <div className="h-[310px]">
+        <div className="h-chart-lg">
           {loading && !data ? (
-            <div className="h-full bg-[#F8FAFC] rounded-lg animate-pulse" />
+            <div className="h-full bg-surface-subtle rounded-lg animate-pulse" />
           ) : topGraphData.length === 0 ? (
-            <div className="h-full flex items-center justify-center text-[13px] text-[#64748B]">
+            <div className="h-full flex items-center justify-center text-body-sm text-ink-subtle">
               Không có dữ liệu.
             </div>
           ) : (
@@ -589,18 +585,18 @@ function RegionalGraphExplorer() {
                     if (!active || !payload || !payload.length) return null;
                     const item = payload[0].payload;
                     return (
-                      <div className="bg-white p-2.5 rounded-lg border border-[#E2E8F0] shadow-md text-[12px] space-y-1 tabular-nums">
-                        <div className="font-semibold text-[#0F172A]">
+                      <div className="bg-white p-2.5 rounded-lg border border-line shadow-md text-xs space-y-1 tabular-nums">
+                        <div className="font-semibold text-ink">
                           {item.fullName}
                         </div>
-                        <div className="text-[#1E2B7B] font-medium">
+                        <div className="text-brand font-medium">
                           Phản hồi: {item.responseRate}% ({item.responded}/
                           {item.attempted})
                         </div>
-                        <div className="text-[#047857]">
+                        <div className="text-emerald-700">
                           • Tốt: {item.positive} · Phản ánh: {item.issue}
                         </div>
-                        <div className="text-[#64748B]">
+                        <div className="text-ink-subtle">
                           • Không nghe máy: {item.noResponse} · Tổng:{" "}
                           {item.total.toLocaleString("vi-VN")} xe
                         </div>
@@ -710,9 +706,8 @@ function RegionalGraphExplorer() {
           )}
         </div>
 
-        {/* Clean Clickable Pills */}
         {topGraphData.length > 0 && (
-          <div className="pt-3 border-t border-[#E2E8F0] flex items-center gap-1.5 flex-wrap tabular-nums">
+          <div className="pt-3 border-t border-line flex items-center gap-1.5 flex-wrap tabular-nums">
             {topGraphData.map((item) => {
               const isSelected = selectedKey === item.key;
               return (
@@ -720,10 +715,10 @@ function RegionalGraphExplorer() {
                   key={item.key}
                   type="button"
                   onClick={() => selectRegion(item.rowRef)}
-                  className={`px-2.5 py-1 rounded-full text-[12px] font-medium border transition-colors ${
+                  className={`px-2.5 py-1 rounded-full text-xs font-medium border transition-colors ${
                     isSelected
-                      ? "bg-[#1E2B7B] text-white border-[#1E2B7B]"
-                      : "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0] hover:bg-[#EEF1FA] hover:text-[#16205E]"
+                      ? "bg-brand text-white border-brand"
+                      : "bg-surface-subtle text-ink-secondary border-line hover:bg-brand-soft hover:text-brand-hover"
                   }`}
                 >
                   {item.rowRef.name}
@@ -735,28 +730,27 @@ function RegionalGraphExplorer() {
         )}
       </div>
 
-      {/* 3. REGIONAL DETAIL PANEL */}
       {!selectedRow ? (
-        <div className="bg-white rounded-xl border border-dashed border-[#CBD5E1] py-5 px-6 flex items-center justify-center gap-2 text-[13px] text-[#64748B]">
-          <MousePointerClick className="w-4 h-4 text-[#1E2B7B]" />
+        <div className="bg-white rounded-xl border border-dashed border-line-strong py-5 px-6 flex items-center justify-center gap-2 text-body-sm text-ink-subtle">
+          <MousePointerClick className="w-4 h-4 text-brand" />
           <span>Chọn một khu vực trên biểu đồ để xem chi tiết</span>
         </div>
       ) : (
-        <div className="bg-white rounded-xl border border-[#E2E8F0] overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-[#E2E8F0] bg-[#F8FAFC] flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="bg-white rounded-xl border border-line overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-line bg-surface-subtle flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-[16px] font-semibold text-[#0F172A]">
+              <h2 className="text-base font-semibold text-ink">
                 {selectedRow.name}
               </h2>
               {geoLevel === "ward" && (
-                <span className="text-[13px] text-[#64748B]">
+                <span className="text-body-sm text-ink-subtle">
                   · {selectedRow.provinceName}
                 </span>
               )}
               {selectedRow.cargoTags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-[#E2E8F0] text-[#475569]"
+                  className="px-2 py-0.5 rounded-full text-2xs font-medium bg-white border border-line text-ink-muted"
                 >
                   {tag}
                 </span>
@@ -771,17 +765,17 @@ function RegionalGraphExplorer() {
                     setProvinceKey(selectedRow.provinceKey);
                     setGeoLevel("ward");
                   }}
-                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[12.5px] font-medium bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-caption font-medium bg-white border border-line text-ink hover:bg-slate-50"
                 >
                   Xã / Phường ({selectedRow.name})
-                  <ArrowRight className="w-3.5 h-3.5 text-[#64748B]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-ink-subtle" />
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={() => handleExportRegionExcel(selectedRow)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium bg-[#1E2B7B] text-white hover:bg-[#16205E]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-medium bg-brand text-white hover:bg-brand-hover"
               >
                 <Download className="w-3.5 h-3.5" />
                 Xuất Excel
@@ -791,90 +785,88 @@ function RegionalGraphExplorer() {
                 type="button"
                 onClick={() => setSelectedKey(null)}
                 title="Đóng"
-                className="p-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] hover:text-[#0F172A]"
+                className="p-1.5 rounded-lg border border-line bg-white text-ink-subtle hover:text-ink"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* 4 Compact Regional KPIs */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#E2E8F0] border-b border-[#E2E8F0] tabular-nums">
+          <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-line border-b border-line tabular-nums">
             <div className="p-4">
-              <div className="text-[12px] font-medium text-[#64748B]">
+              <div className="text-xs font-medium text-ink-subtle">
                 Tỷ lệ phản hồi
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-[22px] font-semibold text-[#1E2B7B]">
+                <span className="text-title font-semibold text-brand">
                   {selectedRow.responseRate}%
                 </span>
-                <span className="text-[12px] text-[#334155]">
+                <span className="text-xs text-ink-secondary">
                   ({selectedRow.respondedCount}/{selectedRow.attemptedCount})
                 </span>
               </div>
-              <div className="mt-1 text-[11.5px] text-[#64748B]">
+              <div className="mt-1 text-badge text-ink-subtle">
                 Không nghe máy: {selectedRow.noResponseCount}
               </div>
             </div>
 
             <div className="p-4">
-              <div className="text-[12px] font-medium text-[#64748B]">
+              <div className="text-xs font-medium text-ink-subtle">
                 Phản hồi tốt
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-[22px] font-semibold text-[#047857]">
+                <span className="text-title font-semibold text-emerald-700">
                   {selectedRow.positiveCount}
                 </span>
-                <span className="text-[12px] text-[#047857]">
+                <span className="text-xs text-emerald-700">
                   ({selectedRow.positiveRate}%)
                 </span>
               </div>
-              <div className="mt-1 text-[11.5px] text-[#64748B]">
+              <div className="mt-1 text-badge text-ink-subtle">
                 Ghi nhận vận hành: {selectedRow.neutralCount}
               </div>
             </div>
 
             <div className="p-4">
-              <div className="text-[12px] font-medium text-[#64748B]">
+              <div className="text-xs font-medium text-ink-subtle">
                 Phản ánh / Lỗi
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-[22px] font-semibold text-[#B91C1C]">
+                <span className="text-title font-semibold text-red-700">
                   {selectedRow.issueCount}
                 </span>
-                <span className="text-[12px] text-[#64748B]">
+                <span className="text-xs text-ink-subtle">
                   ({selectedRow.issueRate}%)
                 </span>
               </div>
-              <div className="mt-1 text-[11.5px] text-[#64748B]">
+              <div className="mt-1 text-badge text-ink-subtle">
                 Qua xưởng: {selectedRow.dealerServiceCount} · Gần nhà:{" "}
                 {selectedRow.outsideServiceCount}
               </div>
             </div>
 
             <div className="p-4">
-              <div className="text-[12px] font-medium text-[#64748B]">
+              <div className="text-xs font-medium text-ink-subtle">
                 Tổng xe
               </div>
               <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-[22px] font-semibold text-[#0F172A]">
+                <span className="text-title font-semibold text-ink">
                   {selectedRow.total.toLocaleString("vi-VN")}
                 </span>
-                <span className="text-[12px] text-[#64748B]">
+                <span className="text-xs text-ink-subtle">
                   ({selectedRow.sharePercent}%)
                 </span>
               </div>
-              <div className="mt-1 text-[11.5px] text-[#64748B] truncate">
+              <div className="mt-1 text-badge text-ink-subtle truncate">
                 {selectedRow.topModelsText}
               </div>
             </div>
           </div>
 
-          {/* Left Sub-Chart + Right Customer Feedbacks */}
           <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-4 border border-[#E2E8F0] rounded-xl p-4">
+            <div className="lg:col-span-4 border border-line rounded-xl p-4">
               <div className="flex items-center justify-between gap-2 mb-3">
-                <h3 className="text-[13.5px] font-semibold text-[#0F172A] truncate">
+                <h3 className="text-body font-semibold text-ink truncate">
                   {geoLevel === "province" && leftSubTab === "wards"
                     ? `Xã / Phường thuộc ${selectedRow.name}`
                     : data?.timeMode === "year"
@@ -883,14 +875,14 @@ function RegionalGraphExplorer() {
                 </h3>
 
                 {geoLevel === "province" && selectedRow.topWards.length > 0 && (
-                  <div className="inline-flex items-center p-0.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[11px] shrink-0">
+                  <div className="inline-flex items-center p-0.5 rounded-md bg-surface-subtle border border-line text-2xs shrink-0">
                     <button
                       type="button"
                       onClick={() => setLeftSubTab("wards")}
                       className={`px-2 py-0.5 rounded font-medium ${
                         leftSubTab === "wards"
-                          ? "bg-white text-[#1E2B7B] shadow-sm"
-                          : "text-[#64748B]"
+                          ? "bg-white text-brand shadow-sm"
+                          : "text-ink-subtle"
                       }`}
                     >
                       Xã / Phường
@@ -900,8 +892,8 @@ function RegionalGraphExplorer() {
                       onClick={() => setLeftSubTab("time")}
                       className={`px-2 py-0.5 rounded font-medium ${
                         leftSubTab === "time"
-                          ? "bg-white text-[#1E2B7B] shadow-sm"
-                          : "text-[#64748B]"
+                          ? "bg-white text-brand shadow-sm"
+                          : "text-ink-subtle"
                       }`}
                     >
                       {data?.timeMode === "year" ? "Năm" : "Tháng"}
@@ -913,7 +905,7 @@ function RegionalGraphExplorer() {
               {geoLevel === "province" &&
               leftSubTab === "wards" &&
               subWardsChartData.length > 0 ? (
-                <div className="h-[244px]">
+                <div className="h-chart-sm">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart
                       data={subWardsChartData}
@@ -948,15 +940,15 @@ function RegionalGraphExplorer() {
                           }
                           const w = payload[0].payload;
                           return (
-                            <div className="bg-white p-2 rounded-lg border border-[#E2E8F0] shadow-md text-[11.5px] space-y-0.5 tabular-nums">
-                              <div className="font-semibold text-[#0F172A]">
+                            <div className="bg-white p-2 rounded-lg border border-line shadow-md text-badge space-y-0.5 tabular-nums">
+                              <div className="font-semibold text-ink">
                                 {w.fullName}
                               </div>
-                              <div className="text-[#1E2B7B]">
+                              <div className="text-brand">
                                 Phản hồi: {w.responseRate}% ({w.responded}/
                                 {w.attempted})
                               </div>
-                              <div className="text-[#64748B]">
+                              <div className="text-ink-subtle">
                                 Tổng: {w.total} xe
                               </div>
                             </div>
@@ -1006,7 +998,7 @@ function RegionalGraphExplorer() {
                   </ResponsiveContainer>
                 </div>
               ) : (
-                <div className="h-[244px]">
+                <div className="h-chart-sm">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart
                       data={selectedRegionTrend}
@@ -1087,9 +1079,9 @@ function RegionalGraphExplorer() {
               )}
             </div>
 
-            <div className="lg:col-span-8 border border-[#E2E8F0] rounded-xl overflow-hidden flex flex-col">
-              <div className="px-3.5 py-2.5 border-b border-[#E2E8F0] bg-slate-50/70 flex items-center justify-between gap-2 flex-wrap tabular-nums">
-                <div className="inline-flex items-center p-0.5 rounded-lg bg-white border border-[#E2E8F0] text-[11.5px] flex-wrap">
+            <div className="lg:col-span-8 border border-line rounded-xl overflow-hidden flex flex-col">
+              <div className="px-3.5 py-2.5 border-b border-line bg-slate-50/70 flex items-center justify-between gap-2 flex-wrap tabular-nums">
+                <div className="inline-flex items-center p-0.5 rounded-lg bg-white border border-line text-badge flex-wrap">
                   {[
                     {
                       id: "ALL_ATTEMPTED",
@@ -1128,8 +1120,8 @@ function RegionalGraphExplorer() {
                       }}
                       className={`px-2 py-1 rounded font-medium ${
                         detailQuality === f.id
-                          ? "bg-[#EEF1FA] text-[#16205E]"
-                          : "text-[#64748B] hover:text-[#0F172A]"
+                          ? "bg-brand-soft text-brand-hover"
+                          : "text-ink-subtle hover:text-ink"
                       }`}
                     >
                       {f.label}
@@ -1152,7 +1144,7 @@ function RegionalGraphExplorer() {
                         ""
                       );
                     }}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#EEF1FA] text-[#16205E] text-[11.5px] font-medium"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-brand-soft text-brand-hover text-badge font-medium"
                   >
                     {subWardName}
                     <X className="w-3 h-3" />
@@ -1163,19 +1155,19 @@ function RegionalGraphExplorer() {
               <div className="overflow-x-auto flex-1">
                 <table className="w-full table-fixed text-left border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 border-b border-[#E2E8F0] text-[11.5px] font-medium text-[#64748B]">
+                    <tr className="bg-slate-50 border-b border-line text-badge font-medium text-ink-subtle">
                       <th className="py-2 px-3 w-[25%]">Khách hàng</th>
                       <th className="py-2 px-2.5 w-[22%]">Xe &amp; Xã/Phường</th>
                       <th className="py-2 px-2.5 w-[19%]">Phân loại</th>
                       <th className="py-2 px-3 w-[34%]">Nội dung phản hồi</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E2E8F0] text-[12.5px] tabular-nums">
+                  <tbody className="divide-y divide-line text-caption tabular-nums">
                     {detailLoading ? (
                       Array.from({ length: 4 }).map((_, i) => (
                         <tr key={i}>
                           <td colSpan={4} className="py-2.5 px-3">
-                            <div className="h-6 bg-[#F8FAFC] rounded animate-pulse" />
+                            <div className="h-6 bg-surface-subtle rounded animate-pulse" />
                           </td>
                         </tr>
                       ))
@@ -1183,7 +1175,7 @@ function RegionalGraphExplorer() {
                       <tr>
                         <td
                           colSpan={4}
-                          className="py-8 text-center text-[#64748B]"
+                          className="py-8 text-center text-ink-subtle"
                         >
                           Không có dữ liệu.
                         </td>
@@ -1193,10 +1185,10 @@ function RegionalGraphExplorer() {
                         <tr
                           key={c.id}
                           onClick={() => setSelectedCustomerId(c.id)}
-                          className="hover:bg-[#F8FAFC] cursor-pointer"
+                          className="hover:bg-surface-subtle cursor-pointer"
                         >
                           <td className="py-2.5 px-3 align-top">
-                            <div className="font-medium text-[#0F172A] truncate">
+                            <div className="font-medium text-ink truncate">
                               {c.customer_name}
                             </div>
                             <div className="mt-0.5">
@@ -1210,11 +1202,11 @@ function RegionalGraphExplorer() {
                           <td className="py-2.5 px-2.5 align-top">
                             <div className="flex items-center gap-1 flex-wrap">
                               <PlateBadge plate={c.license_plate} />
-                              <span className="font-medium text-[#0F172A]">
+                              <span className="font-medium text-ink">
                                 {c.vehicle_model || c.brand || "—"}
                               </span>
                             </div>
-                            <div className="text-[11px] text-[#64748B] mt-0.5 truncate">
+                            <div className="text-2xs text-ink-subtle mt-0.5 truncate">
                               {c.ward_display || "—"}
                               {c.year ? ` · ${c.year}` : ""}
                             </div>
@@ -1230,19 +1222,19 @@ function RegionalGraphExplorer() {
                             {c.latestFeedback || c.operation_notes ? (
                               <div className="space-y-0.5">
                                 {c.latestFeedback && (
-                                  <div className="text-[#0F172A] line-clamp-2">
+                                  <div className="text-ink line-clamp-2">
                                     {c.latestFeedback}
                                   </div>
                                 )}
                                 {c.operation_notes &&
                                   c.operation_notes !== c.latestFeedback && (
-                                    <div className="text-[11.5px] text-[#64748B] line-clamp-1">
+                                    <div className="text-badge text-ink-subtle line-clamp-1">
                                       {c.operation_notes}
                                     </div>
                                   )}
                               </div>
                             ) : (
-                              <span className="text-[#94A3B8]">—</span>
+                              <span className="text-ink-faint">—</span>
                             )}
                           </td>
                         </tr>
@@ -1253,7 +1245,7 @@ function RegionalGraphExplorer() {
               </div>
 
               {detailTotalPages > 1 && (
-                <div className="px-3.5 py-2 border-t border-[#E2E8F0] bg-slate-50/60 flex items-center justify-between text-[12px] text-[#64748B] tabular-nums">
+                <div className="px-3.5 py-2 border-t border-line bg-slate-50/60 flex items-center justify-between text-xs text-ink-subtle tabular-nums">
                   <span>
                     Trang {detailPage}/{detailTotalPages} (
                     {detailTotal.toLocaleString("vi-VN")})
@@ -1273,7 +1265,7 @@ function RegionalGraphExplorer() {
                           subWardKey
                         );
                       }}
-                      className="px-2 py-1 rounded border border-[#E2E8F0] bg-white disabled:opacity-40"
+                      className="px-2 py-1 rounded border border-line bg-white disabled:opacity-40"
                     >
                       Trước
                     </button>
@@ -1291,7 +1283,7 @@ function RegionalGraphExplorer() {
                           subWardKey
                         );
                       }}
-                      className="px-2 py-1 rounded border border-[#E2E8F0] bg-white disabled:opacity-40"
+                      className="px-2 py-1 rounded border border-line bg-white disabled:opacity-40"
                     >
                       Sau
                     </button>
@@ -1327,8 +1319,8 @@ export default function RegionalGraphPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-6 max-w-[1440px] mx-auto">
-          <div className="h-96 bg-white rounded-xl border border-[#E2E8F0] animate-pulse" />
+        <div className="p-6 max-w-content mx-auto">
+          <div className="h-96 bg-white rounded-xl border border-line animate-pulse" />
         </div>
       }
     >

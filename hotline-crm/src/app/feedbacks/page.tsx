@@ -46,22 +46,22 @@ const KANBAN_COLUMNS = [
   {
     key: "MOI_GHI_NHAN",
     title: "Mới tiếp nhận",
-    dotCls: "bg-[#EF4444]",
+    dotCls: "bg-red-500",
   },
   {
     key: "DANG_XU_LY",
     title: "Đang xử lý",
-    dotCls: "bg-[#F59E0B]",
+    dotCls: "bg-amber-500",
   },
   {
     key: "CHO_KIEM_TRA_LAI",
     title: "Chờ xác nhận",
-    dotCls: "bg-[#1E2B7B]",
+    dotCls: "bg-brand",
   },
   {
     key: "DA_GIAI_QUYET",
     title: "Hoàn tất",
-    dotCls: "bg-[#10B981]",
+    dotCls: "bg-emerald-500",
   },
 ];
 
@@ -234,45 +234,44 @@ export default function FeedbacksPage() {
   const severityPill = (sev: string) => {
     if (sev === "CAO") {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11.5px] font-medium bg-[#FEF2F2] text-[#B91C1C]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-badge font-medium bg-red-50 text-red-700">
+          <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
           Mức cao
         </span>
       );
     }
     if (sev === "THAP") {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11.5px] font-medium bg-[#F1F5F9] text-[#475569]">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#94A3B8]" />
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-badge font-medium bg-surface-muted text-ink-muted">
+          <span className="w-1.5 h-1.5 rounded-full bg-ink-faint" />
           Mức thấp
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11.5px] font-medium bg-[#FFFBEB] text-[#B45309]">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
+      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-badge font-medium bg-amber-50 text-amber-700">
+        <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
         Trung bình
       </span>
     );
   };
 
   return (
-    <div className="p-6 max-w-[1600px] mx-auto space-y-5">
-      {/* Header */}
+    <div className="p-6 max-w-content-wide mx-auto space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h1 className="text-[22px] font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-title font-semibold tracking-tight text-ink">
           Phản hồi dịch vụ
         </h1>
 
         <div className="flex items-center gap-2.5">
-          <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-white p-0.5">
+          <div className="inline-flex rounded-lg border border-line bg-white p-0.5">
             <button
               type="button"
               onClick={() => setViewMode("kanban")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-caption font-medium transition-colors ${
                 viewMode === "kanban"
-                  ? "bg-[#EEF1FA] text-[#16205E]"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+                  ? "bg-brand-soft text-brand-hover"
+                  : "text-ink-subtle hover:text-ink"
               }`}
             >
               <Columns className="w-3.5 h-3.5" />
@@ -281,10 +280,10 @@ export default function FeedbacksPage() {
             <button
               type="button"
               onClick={() => setViewMode("table")}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[12.5px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-caption font-medium transition-colors ${
                 viewMode === "table"
-                  ? "bg-[#EEF1FA] text-[#16205E]"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+                  ? "bg-brand-soft text-brand-hover"
+                  : "text-ink-subtle hover:text-ink"
               }`}
             >
               <List className="w-3.5 h-3.5" />
@@ -295,7 +294,7 @@ export default function FeedbacksPage() {
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium bg-[#1E2B7B] text-white hover:bg-[#16205E] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body-sm font-medium bg-brand text-white hover:bg-brand-hover transition-colors"
           >
             <Plus className="w-4 h-4" />
             Tạo phiếu sự cố
@@ -303,14 +302,13 @@ export default function FeedbacksPage() {
         </div>
       </div>
 
-      {/* Filter Bar */}
-      <div className="bg-white rounded-xl border border-[#E2E8F0] px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5 flex-wrap text-[12.5px] tabular-nums">
-          <span className="px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569]">
+      <div className="bg-white rounded-xl border border-line px-4 py-3 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 flex-wrap text-caption tabular-nums">
+          <span className="px-2.5 py-1 rounded-md bg-surface-subtle border border-line text-ink-muted">
             Tổng phiếu:{" "}
-            <strong className="text-[#0F172A]">{summary.total}</strong>
+            <strong className="text-ink">{summary.total}</strong>
           </span>
-          <span className="px-2.5 py-1 rounded-md bg-[#FFFBEB] text-[#B45309] font-medium">
+          <span className="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 font-medium">
             Chờ xử lý: {summary.pendingTotal}
           </span>
           <button
@@ -318,13 +316,13 @@ export default function FeedbacksPage() {
             onClick={() => setOverdueOnly(!overdueOnly)}
             className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-medium transition-colors ${
               overdueOnly
-                ? "bg-[#1E2B7B] text-white"
-                : "bg-[#FEF2F2] text-[#B91C1C] hover:bg-[#FEE2E2]"
+                ? "bg-brand text-white"
+                : "bg-red-50 text-red-700 hover:bg-red-100"
             }`}
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                overdueOnly ? "bg-white" : "bg-[#EF4444]"
+                overdueOnly ? "bg-white" : "bg-red-500"
               }`}
             />
             Quá hạn: {summary.overdueTotal}
@@ -333,20 +331,20 @@ export default function FeedbacksPage() {
 
         <div className="flex items-center gap-2 flex-wrap">
           <div className="relative w-60">
-            <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-ink-faint absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Tìm biển số, tên KH, lỗi..."
-              className="w-full pl-8 pr-3 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] focus:outline-none focus:border-[#1E2B7B]"
+              className="w-full pl-8 pr-3 py-1.5 text-body-sm rounded-lg border border-line focus:outline-none focus:border-brand"
             />
           </div>
 
           <select
             value={workshopFilter}
             onChange={(e) => setWorkshopFilter(e.target.value)}
-            className="px-3 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A]"
+            className="px-3 py-1.5 text-body-sm rounded-lg border border-line bg-white text-ink"
           >
             <option value="">Tất cả xưởng dịch vụ</option>
             <option value="Xưởng Ngọc Hồi">Xưởng Ngọc Hồi</option>
@@ -357,7 +355,6 @@ export default function FeedbacksPage() {
         </div>
       </div>
 
-      {/* KANBAN VIEW */}
       {viewMode === "kanban" ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
           {KANBAN_COLUMNS.map((col) => {
@@ -365,32 +362,32 @@ export default function FeedbacksPage() {
             return (
               <div
                 key={col.key}
-                className="bg-white rounded-xl border border-[#E2E8F0] flex flex-col max-h-[75vh]"
+                className="bg-white rounded-xl border border-line flex flex-col max-h-modal"
               >
-                <div className="px-4 py-3 border-b border-[#E2E8F0] flex items-center justify-between">
-                  <span className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-[#0F172A]">
+                <div className="px-4 py-3 border-b border-line flex items-center justify-between">
+                  <span className="inline-flex items-center gap-2 text-body font-semibold text-ink">
                     <span className={`w-2 h-2 rounded-full ${col.dotCls}`} />
                     {col.title}
                   </span>
-                  <span className="px-2 py-0.5 rounded-full bg-[#F1F5F9] text-[#475569] text-[12px] font-medium tabular-nums">
+                  <span className="px-2 py-0.5 rounded-full bg-surface-muted text-ink-muted text-xs font-medium tabular-nums">
                     {colItems.length}
                   </span>
                 </div>
 
-                <div className="p-3 space-y-3 overflow-y-auto bg-[#F8FAFC]/60 flex-1">
+                <div className="p-3 space-y-3 overflow-y-auto bg-surface-subtle/60 flex-1">
                   {loading ? (
-                    <div className="h-28 bg-white rounded-lg border border-[#E2E8F0] animate-pulse" />
+                    <div className="h-28 bg-white rounded-lg border border-line animate-pulse" />
                   ) : colItems.length === 0 ? (
-                    <div className="py-10 text-center text-[12.5px] text-[#94A3B8]">
+                    <div className="py-10 text-center text-caption text-ink-faint">
                       Không có phiếu
                     </div>
                   ) : (
                     colItems.map((ticket) => (
                       <div
                         key={ticket.id}
-                        className={`p-3.5 rounded-xl bg-white border border-[#E2E8F0] hover:border-[#CBD5E1] transition-colors space-y-2.5 text-[13px] ${
+                        className={`p-3.5 rounded-xl bg-white border border-line hover:border-line-strong transition-colors space-y-2.5 text-body-sm ${
                           ticket.isOverdue
-                            ? "border-l-[3px] border-l-[#EF4444]"
+                            ? "border-l-3 border-l-red-500"
                             : ""
                         }`}
                       >
@@ -401,7 +398,7 @@ export default function FeedbacksPage() {
                               onClick={() =>
                                 setDrawerCustomerId(ticket.vehicle_customer.id)
                               }
-                              className="font-semibold text-[#0F172A] hover:text-[#1E2B7B] text-left truncate block max-w-full"
+                              className="font-semibold text-ink hover:text-brand text-left truncate block max-w-full"
                             >
                               {ticket.vehicle_customer.customer_name}
                             </button>
@@ -411,33 +408,33 @@ export default function FeedbacksPage() {
                                   plate={ticket.vehicle_customer.license_plate}
                                 />
                               )}
-                              <span className="text-[12px] text-[#64748B]">
+                              <span className="text-xs text-ink-subtle">
                                 {ticket.workshop_branch}
                               </span>
                             </div>
                           </div>
 
                           {ticket.isOverdue && (
-                            <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FEF2F2] text-[#B91C1C] font-medium text-[11px] tabular-nums">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                            <span className="shrink-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-50 text-red-700 font-medium text-2xs tabular-nums">
+                              <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                               {ticket.daysOpen} ngày
                             </span>
                           )}
                         </div>
 
-                        <p className="text-[#334155] whitespace-pre-wrap leading-relaxed line-clamp-4 text-[12.5px]">
+                        <p className="text-ink-secondary whitespace-pre-wrap leading-relaxed line-clamp-4 text-caption">
                           {ticket.issue_summary}
                         </p>
 
                         {ticket.resolution_note && (
-                          <div className="p-2.5 rounded-lg bg-[#ECFDF5] text-[#047857] text-[12px]">
+                          <div className="p-2.5 rounded-lg bg-emerald-50 text-emerald-700 text-xs">
                             <strong>Xử lý:</strong> {ticket.resolution_note}
                           </div>
                         )}
 
-                        <div className="pt-2 flex items-center justify-between gap-2 border-t border-[#F1F5F9]">
+                        <div className="pt-2 flex items-center justify-between gap-2 border-t border-surface-muted">
                           {severityPill(ticket.severity)}
-                          <span className="text-[11.5px] text-[#64748B] tabular-nums">
+                          <span className="text-badge text-ink-subtle tabular-nums">
                             {new Date(ticket.reported_date).toLocaleDateString(
                               "vi-VN"
                             )}
@@ -453,7 +450,7 @@ export default function FeedbacksPage() {
                           <button
                             type="button"
                             onClick={() => openUpdateModal(ticket)}
-                            className="px-2.5 py-1 rounded-md border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-[#0F172A] font-medium text-[12px]"
+                            className="px-2.5 py-1 rounded-md border border-line bg-white hover:bg-surface-subtle text-ink font-medium text-xs"
                           >
                             Cập nhật
                           </button>
@@ -464,7 +461,7 @@ export default function FeedbacksPage() {
                               onClick={() =>
                                 quickAdvanceStatus(ticket, "DANG_XU_LY")
                               }
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#EEF1FA] hover:bg-[#E2E8F8] text-[#16205E] font-medium text-[12px]"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-brand-soft hover:bg-brand-soft-hover text-brand-hover font-medium text-xs"
                             >
                               Giao xưởng <ArrowRight className="w-3 h-3" />
                             </button>
@@ -476,7 +473,7 @@ export default function FeedbacksPage() {
                               onClick={() =>
                                 quickAdvanceStatus(ticket, "DA_GIAI_QUYET")
                               }
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-[#ECFDF5] hover:bg-[#D1FAE5] text-[#047857] font-medium text-[12px]"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-medium text-xs"
                             >
                               <Check className="w-3 h-3" /> Hoàn tất
                             </button>
@@ -491,11 +488,10 @@ export default function FeedbacksPage() {
           })}
         </div>
       ) : (
-        /* TABLE VIEW — Clean white rows, no colored row fills */
-        <div className="bg-white rounded-xl border border-[#E2E8F0] overflow-x-auto">
+        <div className="bg-white rounded-xl border border-line overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="sticky top-0 bg-slate-50 border-b border-[#E2E8F0] text-[12px] font-medium text-[#64748B]">
+              <tr className="sticky top-0 bg-slate-50 border-b border-line text-xs font-medium text-ink-subtle">
                 <th className="py-2.5 px-4">Mã / Ngày báo</th>
                 <th className="py-2.5 px-3">Khách hàng &amp; Xe</th>
                 <th className="py-2.5 px-3">Xưởng &amp; Mức độ</th>
@@ -505,17 +501,17 @@ export default function FeedbacksPage() {
                 <th className="py-2.5 px-4 text-right">Thao tác</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] text-[13.5px]">
+            <tbody className="divide-y divide-line text-body">
               {items.map((ticket) => (
                 <tr
                   key={ticket.id}
-                  className="hover:bg-[#F8FAFC] transition-colors"
+                  className="hover:bg-surface-subtle transition-colors"
                 >
                   <td className="py-3 px-4 align-top whitespace-nowrap tabular-nums">
-                    <div className="font-semibold text-[#0F172A]">
+                    <div className="font-semibold text-ink">
                       #{ticket.id}
                     </div>
-                    <div className="text-[12px] text-[#64748B]">
+                    <div className="text-xs text-ink-subtle">
                       {new Date(ticket.reported_date).toLocaleDateString(
                         "vi-VN"
                       )}
@@ -527,7 +523,7 @@ export default function FeedbacksPage() {
                       onClick={() =>
                         setDrawerCustomerId(ticket.vehicle_customer.id)
                       }
-                      className="font-semibold text-[#0F172A] hover:text-[#1E2B7B] text-left"
+                      className="font-semibold text-ink hover:text-brand text-left"
                     >
                       {ticket.vehicle_customer.customer_name}
                     </button>
@@ -547,12 +543,12 @@ export default function FeedbacksPage() {
                     </div>
                   </td>
                   <td className="py-3 px-3 align-top whitespace-nowrap">
-                    <div className="font-medium text-[#0F172A] text-[13px]">
+                    <div className="font-medium text-ink text-body-sm">
                       {ticket.workshop_branch}
                     </div>
                     <div className="mt-1">{severityPill(ticket.severity)}</div>
                   </td>
-                  <td className="py-3 px-3 align-top max-w-md whitespace-pre-wrap text-[#334155] text-[13px]">
+                  <td className="py-3 px-3 align-top max-w-md whitespace-pre-wrap text-ink-secondary text-body-sm">
                     {ticket.issue_summary}
                   </td>
                   <td className="py-3 px-3 align-top whitespace-nowrap">
@@ -562,14 +558,14 @@ export default function FeedbacksPage() {
                       daysOpen={ticket.daysOpen}
                     />
                   </td>
-                  <td className="py-3 px-3 align-top max-w-xs text-[12.5px] text-[#64748B]">
+                  <td className="py-3 px-3 align-top max-w-xs text-caption text-ink-subtle">
                     {ticket.resolution_note || "—"}
                   </td>
                   <td className="py-3 px-4 align-top text-right whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => openUpdateModal(ticket)}
-                      className="px-3 py-1.5 rounded-lg border border-[#E2E8F0] bg-white hover:bg-[#F8FAFC] text-[#0F172A] text-[12.5px] font-medium"
+                      className="px-3 py-1.5 rounded-lg border border-line bg-white hover:bg-surface-subtle text-ink text-caption font-medium"
                     >
                       Cập nhật
                     </button>
@@ -581,19 +577,18 @@ export default function FeedbacksPage() {
         </div>
       )}
 
-      {/* Update Resolution Modal */}
       {editingTicket && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/30 p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full shadow-xl overflow-hidden border border-[#E2E8F0]">
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
-              <h3 className="text-[15px] font-semibold text-[#0F172A] tabular-nums">
+          <div className="bg-white rounded-xl max-w-lg w-full shadow-xl overflow-hidden border border-line">
+            <div className="px-5 py-4 border-b border-line flex items-center justify-between">
+              <h3 className="text-subhead font-semibold text-ink tabular-nums">
                 Cập nhật Phiếu #{editingTicket.id} ·{" "}
                 {editingTicket.vehicle_customer.license_plate ||
                   editingTicket.vehicle_customer.customer_name}
               </h3>
               <button
                 onClick={() => setEditingTicket(null)}
-                className="p-1 rounded-lg text-[#64748B] hover:bg-[#F8FAFC]"
+                className="p-1 rounded-lg text-ink-subtle hover:bg-surface-subtle"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -601,15 +596,15 @@ export default function FeedbacksPage() {
 
             <form
               onSubmit={handleSaveTicketUpdate}
-              className="p-5 space-y-4 text-[12px]"
+              className="p-5 space-y-4 text-xs"
             >
-              <div className="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[13px] text-[#334155] whitespace-pre-wrap">
+              <div className="p-3.5 rounded-lg bg-surface-subtle border border-line text-body-sm text-ink-secondary whitespace-pre-wrap">
                 {editingTicket.issue_summary}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="font-medium text-[#64748B]">
+                  <label className="font-medium text-ink-subtle">
                     Trạng thái xử lý
                   </label>
                   <select
@@ -620,7 +615,7 @@ export default function FeedbacksPage() {
                         ticket_status: e.target.value,
                       })
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-[13.5px]"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-line bg-white text-body"
                   >
                     <option value="MOI_GHI_NHAN">Mới ghi nhận</option>
                     <option value="DANG_XU_LY">Đang xử lý</option>
@@ -630,7 +625,7 @@ export default function FeedbacksPage() {
                 </div>
 
                 <div>
-                  <label className="font-medium text-[#64748B]">
+                  <label className="font-medium text-ink-subtle">
                     Xưởng phụ trách
                   </label>
                   <select
@@ -641,7 +636,7 @@ export default function FeedbacksPage() {
                         workshop_branch: e.target.value,
                       })
                     }
-                    className="mt-1 w-full px-3 py-2 rounded-lg border border-[#E2E8F0] bg-white text-[13.5px]"
+                    className="mt-1 w-full px-3 py-2 rounded-lg border border-line bg-white text-body"
                   >
                     <option value="Xưởng Ngọc Hồi">Xưởng Ngọc Hồi</option>
                     <option value="Xưởng Chương Mỹ">Xưởng Chương Mỹ</option>
@@ -654,7 +649,7 @@ export default function FeedbacksPage() {
               </div>
 
               <div>
-                <label className="font-medium text-[#64748B]">
+                <label className="font-medium text-ink-subtle">
                   Kết quả xử lý / Ghi chú khắc phục
                 </label>
                 <textarea
@@ -667,7 +662,7 @@ export default function FeedbacksPage() {
                     })
                   }
                   placeholder="Ghi rõ phương án xưởng đã hỗ trợ hoặc kết quả kiểm tra lại..."
-                  className="mt-1 w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-[13.5px]"
+                  className="mt-1 w-full px-3 py-2 rounded-lg border border-line text-body"
                 />
               </div>
 
@@ -675,14 +670,14 @@ export default function FeedbacksPage() {
                 <button
                   type="button"
                   onClick={() => setEditingTicket(null)}
-                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] text-[#475569] text-[13px] font-medium"
+                  className="px-4 py-2 rounded-lg border border-line text-ink-muted text-body-sm font-medium"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={savingUpdate}
-                  className="px-4 py-2 rounded-lg bg-[#1E2B7B] text-white text-[13px] font-medium hover:bg-[#16205E]"
+                  className="px-4 py-2 rounded-lg bg-brand text-white text-body-sm font-medium hover:bg-brand-hover"
                 >
                   {savingUpdate ? "Đang lưu..." : "Lưu cập nhật"}
                 </button>
@@ -692,17 +687,16 @@ export default function FeedbacksPage() {
         </div>
       )}
 
-      {/* Create Ticket Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/30 p-4">
-          <div className="bg-white rounded-xl max-w-lg w-full shadow-xl overflow-hidden border border-[#E2E8F0]">
-            <div className="px-5 py-4 border-b border-[#E2E8F0] flex items-center justify-between">
-              <h3 className="text-[15px] font-semibold text-[#0F172A]">
+          <div className="bg-white rounded-xl max-w-lg w-full shadow-xl overflow-hidden border border-line">
+            <div className="px-5 py-4 border-b border-line flex items-center justify-between">
+              <h3 className="text-subhead font-semibold text-ink">
                 Tạo phiếu phản hồi sự cố sau bảo dưỡng
               </h3>
               <button
                 onClick={() => setShowCreateModal(false)}
-                className="p-1 rounded-lg text-[#64748B] hover:bg-[#F8FAFC]"
+                className="p-1 rounded-lg text-ink-subtle hover:bg-surface-subtle"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -710,15 +704,15 @@ export default function FeedbacksPage() {
 
             <form
               onSubmit={handleCreateNewTicket}
-              className="p-5 space-y-4 text-[12px]"
+              className="p-5 space-y-4 text-xs"
             >
               <div>
-                <label className="font-medium text-[#64748B]">
+                <label className="font-medium text-ink-subtle">
                   Tìm &amp; chọn Khách hàng / Biển số xe *
                 </label>
                 {newTicketForm.vehicle_customer_id ? (
-                  <div className="mt-1 p-2.5 rounded-lg bg-[#EEF1FA] border border-[#C7D1F0] flex items-center justify-between">
-                    <span className="font-medium text-[#16205E] text-[13px]">
+                  <div className="mt-1 p-2.5 rounded-lg bg-brand-soft border border-brand-border flex items-center justify-between">
+                    <span className="font-medium text-brand-hover text-body-sm">
                       {newTicketForm.selected_label}
                     </span>
                     <button
@@ -730,7 +724,7 @@ export default function FeedbacksPage() {
                           selected_label: "",
                         })
                       }
-                      className="text-[12px] text-[#64748B] hover:text-[#0F172A]"
+                      className="text-xs text-ink-subtle hover:text-ink"
                     >
                       Đổi xe
                     </button>
@@ -742,10 +736,10 @@ export default function FeedbacksPage() {
                       value={customerSearch}
                       onChange={(e) => setCustomerSearch(e.target.value)}
                       placeholder="Nhập biển số (VD: 19B-136.51), SĐT hoặc tên KH..."
-                      className="w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-[13.5px]"
+                      className="w-full px-3 py-2 rounded-lg border border-line text-body"
                     />
                     {customerOptions.length > 0 && (
-                      <div className="mt-1 border border-[#E2E8F0] rounded-lg bg-white shadow-lg max-h-44 overflow-y-auto divide-y divide-[#F1F5F9]">
+                      <div className="mt-1 border border-line rounded-lg bg-white shadow-lg max-h-44 overflow-y-auto divide-y divide-surface-muted">
                         {customerOptions.map((opt) => (
                           <button
                             type="button"
@@ -761,12 +755,12 @@ export default function FeedbacksPage() {
                                 }`,
                               })
                             }
-                            className="w-full px-3 py-2 text-left hover:bg-[#F8FAFC] flex items-center justify-between text-[13px]"
+                            className="w-full px-3 py-2 text-left hover:bg-surface-subtle flex items-center justify-between text-body-sm"
                           >
-                            <span className="font-medium text-[#0F172A]">
+                            <span className="font-medium text-ink">
                               {opt.customer_name}
                             </span>
-                            <span className="font-mono text-[12px] text-[#1E2B7B] tabular-nums">
+                            <span className="font-mono text-xs text-brand tabular-nums">
                               {opt.license_plate ||
                                 opt.primary_phone ||
                                 `#${opt.id}`}
@@ -781,7 +775,7 @@ export default function FeedbacksPage() {
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="font-medium text-[#64748B]">
+                  <label className="font-medium text-ink-subtle">
                     Ngày ghi nhận
                   </label>
                   <input
@@ -793,11 +787,11 @@ export default function FeedbacksPage() {
                         reported_date: e.target.value,
                       })
                     }
-                    className="mt-1 w-full px-2.5 py-2 rounded-lg border border-[#E2E8F0] text-[13px] tabular-nums"
+                    className="mt-1 w-full px-2.5 py-2 rounded-lg border border-line text-body-sm tabular-nums"
                   />
                 </div>
                 <div>
-                  <label className="font-medium text-[#64748B]">
+                  <label className="font-medium text-ink-subtle">
                     Xưởng dịch vụ
                   </label>
                   <select
@@ -808,7 +802,7 @@ export default function FeedbacksPage() {
                         workshop_branch: e.target.value,
                       })
                     }
-                    className="mt-1 w-full px-2.5 py-2 rounded-lg border border-[#E2E8F0] bg-white text-[13px]"
+                    className="mt-1 w-full px-2.5 py-2 rounded-lg border border-line bg-white text-body-sm"
                   >
                     <option value="Xưởng Ngọc Hồi">Xưởng Ngọc Hồi</option>
                     <option value="Xưởng Chương Mỹ">Xưởng Chương Mỹ</option>
@@ -817,7 +811,7 @@ export default function FeedbacksPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="font-medium text-[#64748B]">Mức độ</label>
+                  <label className="font-medium text-ink-subtle">Mức độ</label>
                   <select
                     value={newTicketForm.severity}
                     onChange={(e) =>
@@ -826,7 +820,7 @@ export default function FeedbacksPage() {
                         severity: e.target.value,
                       })
                     }
-                    className="mt-1 w-full px-2.5 py-2 rounded-lg border border-[#E2E8F0] bg-white text-[13px]"
+                    className="mt-1 w-full px-2.5 py-2 rounded-lg border border-line bg-white text-body-sm"
                   >
                     <option value="CAO">Cao</option>
                     <option value="TRUNG_BINH">Trung bình</option>
@@ -836,7 +830,7 @@ export default function FeedbacksPage() {
               </div>
 
               <div>
-                <label className="font-medium text-[#64748B]">
+                <label className="font-medium text-ink-subtle">
                   Mô tả sự cố khách phản ánh *
                 </label>
                 <textarea
@@ -850,7 +844,7 @@ export default function FeedbacksPage() {
                     })
                   }
                   placeholder="Nhập chi tiết lỗi phát sinh sau khi khách đi bảo dưỡng/sửa chữa về..."
-                  className="mt-1 w-full px-3 py-2 rounded-lg border border-[#E2E8F0] text-[13.5px]"
+                  className="mt-1 w-full px-3 py-2 rounded-lg border border-line text-body"
                 />
               </div>
 
@@ -858,7 +852,7 @@ export default function FeedbacksPage() {
                 <button
                   type="button"
                   onClick={() => setShowCreateModal(false)}
-                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] text-[#475569] text-[13px] font-medium"
+                  className="px-4 py-2 rounded-lg border border-line text-ink-muted text-body-sm font-medium"
                 >
                   Hủy
                 </button>
@@ -867,7 +861,7 @@ export default function FeedbacksPage() {
                   disabled={
                     savingUpdate || !newTicketForm.vehicle_customer_id
                   }
-                  className="px-4 py-2 rounded-lg bg-[#1E2B7B] text-white text-[13px] font-medium hover:bg-[#16205E] disabled:opacity-50"
+                  className="px-4 py-2 rounded-lg bg-brand text-white text-body-sm font-medium hover:bg-brand-hover disabled:opacity-50"
                 >
                   Tạo phiếu sự cố
                 </button>

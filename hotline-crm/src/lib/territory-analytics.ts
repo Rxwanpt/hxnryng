@@ -539,9 +539,6 @@ export function hasVisitedService(serviceStatus?: string | null): boolean {
   return s !== "" && s !== "0" && s !== "Chưa ghé";
 }
 
-// ============================================================
-// HOTLINE RESPONSE RATE & FEEDBACK QUALITY CLASSIFIER
-// ============================================================
 const NO_RESPONSE_RE =
   /\b(knm|khong nghe may|thue bao|tat may|may ban|duong day ban|khong lien lac duoc|khong lien he duoc|sai so|nham so|nham may|chua nghe may)\b/;
 

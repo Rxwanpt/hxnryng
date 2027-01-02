@@ -9,47 +9,47 @@ export function CareStatusBadge({ status }: { status: string }) {
     { bg: string; text: string; dot: string; label: string }
   > = {
     DANG_CHAM: {
-      bg: "bg-[#ECFDF5]",
-      text: "text-[#047857]",
-      dot: "bg-[#10B981]",
+      bg: "bg-emerald-50",
+      text: "text-emerald-700",
+      dot: "bg-emerald-500",
       label: "Đang chăm sóc",
     },
     KHONG_LAM_PHIEN: {
-      bg: "bg-[#FFFBEB]",
-      text: "text-[#B45309]",
-      dot: "bg-[#F59E0B]",
+      bg: "bg-amber-50",
+      text: "text-amber-700",
+      dot: "bg-amber-500",
       label: "Liên hệ qua Zalo",
     },
     DA_BAN_XE: {
-      bg: "bg-[#FEF2F2]",
-      text: "text-[#B91C1C]",
-      dot: "bg-[#EF4444]",
+      bg: "bg-red-50",
+      text: "text-red-700",
+      dot: "bg-red-500",
       label: "Đã bán xe",
     },
     SAI_SO_THUE_BAO: {
-      bg: "bg-[#FEF2F2]",
-      text: "text-[#B91C1C]",
-      dot: "bg-[#EF4444]",
+      bg: "bg-red-50",
+      text: "text-red-700",
+      dot: "bg-red-500",
       label: "Sai số / Mất liên lạc",
     },
     CHUA_DU_DIEU_KIEN: {
-      bg: "bg-[#F1F5F9]",
-      text: "text-[#475569]",
-      dot: "bg-[#94A3B8]",
+      bg: "bg-surface-muted",
+      text: "text-ink-muted",
+      dot: "bg-ink-faint",
       label: "Chưa hoàn tất",
     },
   };
 
   const c = config[status] || {
-    bg: "bg-[#F1F5F9]",
-    text: "text-[#475569]",
-    dot: "bg-[#94A3B8]",
+    bg: "bg-surface-muted",
+    text: "text-ink-muted",
+    dot: "bg-ink-faint",
     label: status,
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium whitespace-nowrap ${c.bg} ${c.text}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${c.bg} ${c.text}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${c.dot}`} />
       {c.label}
@@ -60,7 +60,7 @@ export function CareStatusBadge({ status }: { status: string }) {
 export function RouteBadge({ code }: { code?: string | null }) {
   if (!code) {
     return (
-      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[12px] text-[#64748B] bg-[#F1F5F9] whitespace-nowrap">
+      <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs text-ink-subtle bg-surface-muted whitespace-nowrap">
         Chưa phân tuyến
       </span>
     );
@@ -71,10 +71,10 @@ export function RouteBadge({ code }: { code?: string | null }) {
 
   return (
     <span
-      className={`inline-flex items-center px-2 py-0.5 rounded-md text-[12px] font-medium whitespace-nowrap tabular-nums border ${
+      className={`inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium whitespace-nowrap tabular-nums border ${
         isHanoi
-          ? "bg-[#EEF1FA] text-[#16205E] border-[#E2E8F8]"
-          : "bg-[#F8FAFC] text-[#334155] border-[#E2E8F0]"
+          ? "bg-brand-soft text-brand-hover border-brand-soft-hover"
+          : "bg-surface-subtle text-ink-secondary border-line"
       }`}
     >
       {upper}
@@ -84,19 +84,19 @@ export function RouteBadge({ code }: { code?: string | null }) {
 
 export function PlateBadge({ plate }: { plate?: string | null }) {
   if (!plate) {
-    return <span className="text-[12px] text-[#94A3B8]">Chưa cấp biển</span>;
+    return <span className="text-xs text-ink-faint">Chưa cấp biển</span>;
   }
   return (
-    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#F8FAFC] text-[#0F172A] border border-[#E2E8F0] font-mono text-[12px] font-semibold tabular-nums whitespace-nowrap">
+    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-subtle text-ink border border-line font-mono text-xs font-semibold tabular-nums whitespace-nowrap">
       {plate}
     </span>
   );
 }
 
 export function BrandBadge({ brand }: { brand?: string | null }) {
-  if (!brand) return <span className="text-[12px] text-[#94A3B8]">—</span>;
+  if (!brand) return <span className="text-xs text-ink-faint">—</span>;
   return (
-    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-[#F1F5F9] text-[#334155] text-[11.5px] font-medium whitespace-nowrap">
+    <span className="inline-flex items-center px-1.5 py-0.5 rounded bg-surface-muted text-ink-secondary text-badge font-medium whitespace-nowrap">
       {brand}
     </span>
   );
@@ -116,49 +116,49 @@ export function TicketStatusBadge({
     { bg: string; text: string; dot: string; label: string }
   > = {
     MOI_GHI_NHAN: {
-      bg: "bg-[#FEF2F2]",
-      text: "text-[#B91C1C]",
-      dot: "bg-[#EF4444]",
+      bg: "bg-red-50",
+      text: "text-red-700",
+      dot: "bg-red-500",
       label: "Mới tiếp nhận",
     },
     DANG_XU_LY: {
-      bg: "bg-[#FFFBEB]",
-      text: "text-[#B45309]",
-      dot: "bg-[#F59E0B]",
+      bg: "bg-amber-50",
+      text: "text-amber-700",
+      dot: "bg-amber-500",
       label: "Đang xử lý",
     },
     CHO_KIEM_TRA_LAI: {
-      bg: "bg-[#EEF1FA]",
-      text: "text-[#16205E]",
-      dot: "bg-[#1E2B7B]",
+      bg: "bg-brand-soft",
+      text: "text-brand-hover",
+      dot: "bg-brand",
       label: "Chờ xác nhận",
     },
     DA_GIAI_QUYET: {
-      bg: "bg-[#ECFDF5]",
-      text: "text-[#047857]",
-      dot: "bg-[#10B981]",
+      bg: "bg-emerald-50",
+      text: "text-emerald-700",
+      dot: "bg-emerald-500",
       label: "Đã hoàn tất",
     },
   };
 
   const c = config[status] || {
-    bg: "bg-[#F1F5F9]",
-    text: "text-[#475569]",
-    dot: "bg-[#94A3B8]",
+    bg: "bg-surface-muted",
+    text: "text-ink-muted",
+    dot: "bg-ink-faint",
     label: status,
   };
 
   return (
     <div className="inline-flex items-center gap-1.5 flex-wrap">
       <span
-        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium whitespace-nowrap ${c.bg} ${c.text}`}
+        className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${c.bg} ${c.text}`}
       >
         <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${c.dot}`} />
         {c.label}
       </span>
       {isOverdue && (
-        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11.5px] font-medium bg-[#FEF2F2] text-[#B91C1C] tabular-nums whitespace-nowrap">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+        <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-badge font-medium bg-red-50 text-red-700 tabular-nums whitespace-nowrap">
+          <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
           {daysOpen && daysOpen <= 90
             ? `Quá hạn ${daysOpen} ngày`
             : "Quá hạn xử lý"}
@@ -174,27 +174,27 @@ export function PotentialTierBadge({ tier }: { tier: string }) {
     { bg: string; text: string; dot: string; label: string }
   > = {
     HIGH: {
-      bg: "bg-[#EEF1FA]",
-      text: "text-[#16205E]",
-      dot: "bg-[#1E2B7B]",
+      bg: "bg-brand-soft",
+      text: "text-brand-hover",
+      dot: "bg-brand",
       label: "Tiềm năng cao",
     },
     MEDIUM: {
-      bg: "bg-[#FFFBEB]",
-      text: "text-[#B45309]",
-      dot: "bg-[#F59E0B]",
+      bg: "bg-amber-50",
+      text: "text-amber-700",
+      dot: "bg-amber-500",
       label: "Tiềm năng trung bình",
     },
     GOOD: {
-      bg: "bg-[#ECFDF5]",
-      text: "text-[#047857]",
-      dot: "bg-[#10B981]",
+      bg: "bg-emerald-50",
+      text: "text-emerald-700",
+      dot: "bg-emerald-500",
       label: "Khai thác tốt",
     },
     UNCLASSIFIED: {
-      bg: "bg-[#F1F5F9]",
-      text: "text-[#475569]",
-      dot: "bg-[#94A3B8]",
+      bg: "bg-surface-muted",
+      text: "text-ink-muted",
+      dot: "bg-ink-faint",
       label: "Chưa xác định",
     },
   };
@@ -203,7 +203,7 @@ export function PotentialTierBadge({ tier }: { tier: string }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium whitespace-nowrap ${c.bg} ${c.text}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${c.bg} ${c.text}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${c.dot}`} />
       {c.label}
@@ -217,33 +217,33 @@ export function FeedbackQualityBadge({ category }: { category: string }) {
     { bg: string; text: string; dot: string; label: string }
   > = {
     POSITIVE: {
-      bg: "bg-[#ECFDF5]",
-      text: "text-[#047857]",
-      dot: "bg-[#10B981]",
+      bg: "bg-emerald-50",
+      text: "text-emerald-700",
+      dot: "bg-emerald-500",
       label: "Phản hồi tốt",
     },
     NEUTRAL: {
-      bg: "bg-[#EEF1FA]",
-      text: "text-[#16205E]",
-      dot: "bg-[#1E2B7B]",
+      bg: "bg-brand-soft",
+      text: "text-brand-hover",
+      dot: "bg-brand",
       label: "Ghi nhận vận hành",
     },
     ISSUE: {
-      bg: "bg-[#FEF2F2]",
-      text: "text-[#B91C1C]",
-      dot: "bg-[#EF4444]",
+      bg: "bg-red-50",
+      text: "text-red-700",
+      dot: "bg-red-500",
       label: "Phản ánh / Lỗi",
     },
     NO_RESPONSE: {
-      bg: "bg-[#FFFBEB]",
-      text: "text-[#B45309]",
-      dot: "bg-[#F59E0B]",
+      bg: "bg-amber-50",
+      text: "text-amber-700",
+      dot: "bg-amber-500",
       label: "Không nghe máy",
     },
     NOT_CONTACTED: {
-      bg: "bg-[#F1F5F9]",
-      text: "text-[#64748B]",
-      dot: "bg-[#94A3B8]",
+      bg: "bg-surface-muted",
+      text: "text-ink-subtle",
+      dot: "bg-ink-faint",
       label: "Chưa gọi",
     },
   };
@@ -252,7 +252,7 @@ export function FeedbackQualityBadge({ category }: { category: string }) {
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium whitespace-nowrap ${c.bg} ${c.text}`}
+      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium whitespace-nowrap ${c.bg} ${c.text}`}
     >
       <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${c.dot}`} />
       {c.label}
@@ -260,7 +260,6 @@ export function FeedbackQualityBadge({ category }: { category: string }) {
   );
 }
 
-// Keep backward-compatible alias if referenced elsewhere
 export const TerritorySegmentBadge = ({ segment }: { segment: string }) => (
   <PotentialTierBadge tier={segment} />
 );
@@ -275,7 +274,7 @@ export function PhoneActionRow({
   const [copied, setCopied] = useState(false);
 
   if (!phone) {
-    return <span className="text-[12px] text-[#94A3B8]">Chưa cập nhật SĐT</span>;
+    return <span className="text-xs text-ink-faint">Chưa cập nhật SĐT</span>;
   }
 
   const cleanDigits = phone.replace(/\D/g, "");
@@ -294,8 +293,8 @@ export function PhoneActionRow({
     >
       <span
         className={`${
-          compact ? "text-[12px]" : "text-[13px]"
-        } text-[#475569] font-normal tabular-nums`}
+          compact ? "text-xs" : "text-body-sm"
+        } text-ink-muted font-normal tabular-nums`}
       >
         {phone}
       </span>
@@ -303,10 +302,10 @@ export function PhoneActionRow({
         type="button"
         onClick={handleCopy}
         title="Sao chép số điện thoại"
-        className="p-0.5 rounded text-[#94A3B8] hover:text-[#0F172A] hover:bg-[#F1F5F9] transition-colors"
+        className="p-0.5 rounded text-ink-faint hover:text-ink hover:bg-surface-muted transition-colors"
       >
         {copied ? (
-          <Check className="w-3.5 h-3.5 text-[#047857]" />
+          <Check className="w-3.5 h-3.5 text-emerald-700" />
         ) : (
           <Copy className="w-3.5 h-3.5" />
         )}
@@ -317,7 +316,7 @@ export function PhoneActionRow({
           target="_blank"
           rel="noopener noreferrer"
           title={`Mở Zalo (${cleanDigits})`}
-          className="inline-flex items-center gap-0.5 text-[11.5px] font-medium text-[#1E2B7B] hover:text-[#16205E] hover:underline"
+          className="inline-flex items-center gap-0.5 text-badge font-medium text-brand hover:text-brand-hover hover:underline"
         >
           Zalo
           <ArrowUpRight className="w-3 h-3" />

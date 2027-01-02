@@ -93,7 +93,6 @@ function CustomersPageContent() {
   const filterPopRef = useRef<HTMLDivElement>(null);
   const colPopRef = useRef<HTMLDivElement>(null);
 
-  // Optional columns toggle (off by default to guarantee zero horizontal overflow on 1366x768)
   const [extraCols, setExtraCols] = useState({
     contract: false,
     invoiceSales: false,
@@ -140,7 +139,6 @@ function CustomersPageContent() {
   });
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  // Close popovers on outside click
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
       if (
@@ -295,10 +293,9 @@ function CustomersPageContent() {
   };
 
   return (
-    <div className="p-6 max-w-[1600px] mx-auto space-y-5">
-      {/* Page Header */}
+    <div className="p-6 max-w-content-wide mx-auto space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <h1 className="text-[22px] font-semibold tracking-tight text-[#0F172A]">
+        <h1 className="text-title font-semibold tracking-tight text-ink">
           Khách hàng
         </h1>
 
@@ -306,15 +303,15 @@ function CustomersPageContent() {
           <button
             type="button"
             onClick={handleExportExcel}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC] transition-colors tabular-nums"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body-sm font-medium bg-white border border-line text-ink hover:bg-surface-subtle transition-colors tabular-nums"
           >
-            <Download className="w-3.5 h-3.5 text-[#64748B]" />
+            <Download className="w-3.5 h-3.5 text-ink-subtle" />
             Xuất Excel ({total.toLocaleString("vi-VN")})
           </button>
           <button
             type="button"
             onClick={() => setShowCreateModal(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium bg-[#1E2B7B] text-white hover:bg-[#16205E] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body-sm font-medium bg-brand text-white hover:bg-brand-hover transition-colors"
           >
             <Plus className="w-4 h-4" />
             Thêm mới
@@ -322,12 +319,9 @@ function CustomersPageContent() {
         </div>
       </div>
 
-      {/* Main White Card Container */}
-      <div className="bg-white rounded-xl border border-[#E2E8F0] flex flex-col">
-        {/* Compact 1-Row Toolbar: Tabs + Search + Quick Route + Popover Filters + Column Customizer */}
-        <div className="px-4 py-3 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-3">
-          {/* Left: Segmented Tabs */}
-          <div className="inline-flex items-center p-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+      <div className="bg-white rounded-xl border border-line flex flex-col">
+        <div className="px-4 py-3 border-b border-line flex flex-wrap items-center justify-between gap-3">
+          <div className="inline-flex items-center p-1 rounded-lg bg-surface-subtle border border-line">
             <button
               type="button"
               onClick={() => {
@@ -335,14 +329,14 @@ function CustomersPageContent() {
                 setFilters((f) => ({ ...f, care_status: "" }));
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors inline-flex items-center gap-2 ${
+              className={`px-3 py-1.5 rounded-md text-body-sm font-medium transition-colors inline-flex items-center gap-2 ${
                 tab === "active"
-                  ? "bg-white text-[#1E2B7B] shadow-sm border border-[#E2E8F0]"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+                  ? "bg-white text-brand shadow-sm border border-line"
+                  : "text-ink-subtle hover:text-ink"
               }`}
             >
               <span>Đang chăm</span>
-              <span className="text-[11.5px] text-[#64748B] tabular-nums">
+              <span className="text-badge text-ink-subtle tabular-nums">
                 {tabCounts.active.toLocaleString("vi-VN")}
               </span>
             </button>
@@ -353,46 +347,44 @@ function CustomersPageContent() {
                 setTab("all");
                 setPage(1);
               }}
-              className={`px-3 py-1.5 rounded-md text-[13px] font-medium transition-colors inline-flex items-center gap-2 ${
+              className={`px-3 py-1.5 rounded-md text-body-sm font-medium transition-colors inline-flex items-center gap-2 ${
                 tab === "all"
-                  ? "bg-white text-[#1E2B7B] shadow-sm border border-[#E2E8F0]"
-                  : "text-[#64748B] hover:text-[#0F172A]"
+                  ? "bg-white text-brand shadow-sm border border-line"
+                  : "text-ink-subtle hover:text-ink"
               }`}
             >
               <span>Tất cả</span>
-              <span className="text-[11.5px] text-[#64748B] tabular-nums">
+              <span className="text-badge text-ink-subtle tabular-nums">
                 {tabCounts.all.toLocaleString("vi-VN")}
               </span>
             </button>
           </div>
 
-          {/* Right: Search, Quick Route, Advanced Filter Popover, Column Customizer */}
           <div className="flex items-center gap-2 flex-wrap">
             <div className="relative w-48 xl:w-64">
-              <Search className="w-3.5 h-3.5 text-[#94A3B8] absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-ink-faint absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Tên KH, SĐT, Biển số..."
-                className="w-full pl-8 pr-7 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] bg-white placeholder:text-[#94A3B8] focus:outline-none focus:border-[#1E2B7B]"
+                className="w-full pl-8 pr-7 py-1.5 text-body-sm rounded-lg border border-line bg-white placeholder:text-ink-faint focus:outline-none focus:border-brand"
               />
               {searchInput && (
                 <button
                   type="button"
                   onClick={() => setSearchInput("")}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 text-[#94A3B8] hover:text-[#0F172A]"
+                  className="absolute right-2 top-1/2 -translate-y-1/2 text-ink-faint hover:text-ink"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            {/* Quick Route Select */}
             <select
               value={filters.route_code}
               onChange={(e) => updateFilter("route_code", e.target.value)}
-              className="hidden lg:block px-2.5 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] bg-white text-[#0F172A] max-w-[145px]"
+              className="hidden lg:block px-2.5 py-1.5 text-body-sm rounded-lg border border-line bg-white text-ink max-w-cell-trunc"
             >
               <option value="">Tất cả tuyến</option>
               <optgroup label="3 Xưởng Hà Nội">
@@ -421,36 +413,35 @@ function CustomersPageContent() {
               </optgroup>
             </select>
 
-            {/* Advanced Filter Popover */}
             <div className="relative" ref={filterPopRef}>
               <button
                 type="button"
                 onClick={() => setShowFilterPopover(!showFilterPopover)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium border transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-body-sm font-medium border transition-colors ${
                   activeFilterCount > 0 || showFilterPopover
-                    ? "bg-[#EEF1FA] text-[#16205E] border-[#C7D1F0]"
-                    : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#F8FAFC]"
+                    ? "bg-brand-soft text-brand-hover border-brand-border"
+                    : "bg-white text-ink border-line hover:bg-surface-subtle"
                 }`}
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>Bộ lọc</span>
                 {activeFilterCount > 0 && (
-                  <span className="px-1.5 py-0.2 rounded-full bg-[#1E2B7B] text-white text-[11px] tabular-nums">
+                  <span className="px-1.5 py-0.2 rounded-full bg-brand text-white text-2xs tabular-nums">
                     {activeFilterCount}
                   </span>
                 )}
               </button>
 
               {showFilterPopover && (
-                <div className="absolute right-0 mt-2 w-[340px] sm:w-[540px] bg-white rounded-xl border border-[#E2E8F0] shadow-xl p-4 z-30 space-y-3.5 text-[12px]">
-                  <div className="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
-                    <span className="text-[13.5px] font-semibold text-[#0F172A]">
+                <div className="absolute right-0 mt-2 w-drawer-sm sm:w-drawer-md bg-white rounded-xl border border-line shadow-xl p-4 z-30 space-y-3.5 text-xs">
+                  <div className="flex items-center justify-between pb-2 border-b border-line">
+                    <span className="text-body font-semibold text-ink">
                       Bộ lọc đa điều kiện
                     </span>
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="text-[12px] text-[#1E2B7B] hover:underline inline-flex items-center gap-1"
+                      className="text-xs text-brand hover:underline inline-flex items-center gap-1"
                     >
                       <RotateCcw className="w-3 h-3" /> Đặt lại mặc định
                     </button>
@@ -458,13 +449,13 @@ function CustomersPageContent() {
 
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Năm mua
                       </label>
                       <select
                         value={filters.year}
                         onChange={(e) => updateFilter("year", e.target.value)}
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="">Tất cả năm</option>
                         {meta?.years.map((y) => (
@@ -476,13 +467,13 @@ function CustomersPageContent() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Hãng xe
                       </label>
                       <select
                         value={filters.brand}
                         onChange={(e) => updateFilter("brand", e.target.value)}
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="">Tất cả hãng</option>
                         <option value="Dothanh">Dothanh</option>
@@ -495,7 +486,7 @@ function CustomersPageContent() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Loại thùng
                       </label>
                       <input
@@ -505,12 +496,12 @@ function CustomersPageContent() {
                           updateFilter("body_type", e.target.value)
                         }
                         placeholder="TMB, TK, TL..."
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line text-caption"
                       />
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Tỉnh / TP
                       </label>
                       <input
@@ -520,12 +511,12 @@ function CustomersPageContent() {
                           updateFilter("province", e.target.value)
                         }
                         placeholder="Hà Nội, Hải Phòng..."
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line text-caption"
                       />
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Xã / Phường
                       </label>
                       <input
@@ -535,12 +526,12 @@ function CustomersPageContent() {
                           updateFilter("district", e.target.value)
                         }
                         placeholder="Phù Đổng, Hạ Bằng, Thanh Liệt..."
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line text-caption"
                       />
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Tuyến đường
                       </label>
                       <select
@@ -548,7 +539,7 @@ function CustomersPageContent() {
                         onChange={(e) =>
                           updateFilter("route_code", e.target.value)
                         }
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="">Tất cả tuyến</option>
                         <option value="T6 ML">T6 ML · Mê Linh</option>
@@ -566,7 +557,7 @@ function CustomersPageContent() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Trạng thái CSKH
                       </label>
                       <select
@@ -574,7 +565,7 @@ function CustomersPageContent() {
                         onChange={(e) =>
                           updateFilter("care_status", e.target.value)
                         }
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="">Theo Tab hiện tại</option>
                         <option value="DANG_CHAM">Đang chăm sóc</option>
@@ -586,7 +577,7 @@ function CustomersPageContent() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Kết nối Zalo
                       </label>
                       <select
@@ -594,7 +585,7 @@ function CustomersPageContent() {
                         onChange={(e) =>
                           updateFilter("has_zalo", e.target.value)
                         }
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="">Tất cả</option>
                         <option value="yes">Đã kết bạn Zalo</option>
@@ -603,7 +594,7 @@ function CustomersPageContent() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Lịch sử Xưởng DV
                       </label>
                       <select
@@ -611,7 +602,7 @@ function CustomersPageContent() {
                         onChange={(e) =>
                           updateFilter("has_service", e.target.value)
                         }
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="">Tất cả</option>
                         <option value="yes">Đã ghé Dịch vụ</option>
@@ -620,7 +611,7 @@ function CustomersPageContent() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         TT Hợp đồng
                       </label>
                       <select
@@ -628,7 +619,7 @@ function CustomersPageContent() {
                         onChange={(e) =>
                           updateFilter("order_status", e.target.value)
                         }
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="">Tất cả</option>
                         <option value="Hoàn thành">Hoàn thành</option>
@@ -638,7 +629,7 @@ function CustomersPageContent() {
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Khoảng KM
                       </label>
                       <div className="flex gap-1.5 mt-1">
@@ -649,7 +640,7 @@ function CustomersPageContent() {
                           onChange={(e) =>
                             updateFilter("min_km", e.target.value)
                           }
-                          className="w-1/2 px-2 py-1.5 rounded-lg border border-[#E2E8F0] text-[12.5px] tabular-nums"
+                          className="w-1/2 px-2 py-1.5 rounded-lg border border-line text-caption tabular-nums"
                         />
                         <input
                           type="number"
@@ -658,19 +649,19 @@ function CustomersPageContent() {
                           onChange={(e) =>
                             updateFilter("max_km", e.target.value)
                           }
-                          className="w-1/2 px-2 py-1.5 rounded-lg border border-[#E2E8F0] text-[12.5px] tabular-nums"
+                          className="w-1/2 px-2 py-1.5 rounded-lg border border-line text-caption tabular-nums"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="font-medium text-[#64748B]">
+                      <label className="font-medium text-ink-subtle">
                         Sắp xếp theo
                       </label>
                       <select
                         value={filters.sortBy}
                         onChange={(e) => updateFilter("sortBy", e.target.value)}
-                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[12.5px]"
+                        className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-caption"
                       >
                         <option value="year_desc">Năm mua mới nhất</option>
                         <option value="last_care_desc">Mới CSKH gần đây</option>
@@ -681,11 +672,11 @@ function CustomersPageContent() {
                     </div>
                   </div>
 
-                  <div className="pt-2 border-t border-[#E2E8F0] flex justify-end">
+                  <div className="pt-2 border-t border-line flex justify-end">
                     <button
                       type="button"
                       onClick={() => setShowFilterPopover(false)}
-                      className="px-3.5 py-1.5 rounded-lg bg-[#1E2B7B] text-white text-[12.5px] font-medium hover:bg-[#16205E]"
+                      className="px-3.5 py-1.5 rounded-lg bg-brand text-white text-caption font-medium hover:bg-brand-hover"
                     >
                       Áp dụng
                     </button>
@@ -694,15 +685,14 @@ function CustomersPageContent() {
               )}
             </div>
 
-            {/* Column Customizer Popover */}
             <div className="relative" ref={colPopRef}>
               <button
                 type="button"
                 onClick={() => setShowColumnPopover(!showColumnPopover)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[13px] font-medium border transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-body-sm font-medium border transition-colors ${
                   extraColCount > 0 || showColumnPopover
-                    ? "bg-[#EEF1FA] text-[#16205E] border-[#C7D1F0]"
-                    : "bg-white text-[#0F172A] border-[#E2E8F0] hover:bg-[#F8FAFC]"
+                    ? "bg-brand-soft text-brand-hover border-brand-border"
+                    : "bg-white text-ink border-line hover:bg-surface-subtle"
                 }`}
               >
                 <Columns3 className="w-3.5 h-3.5" />
@@ -710,11 +700,11 @@ function CustomersPageContent() {
               </button>
 
               {showColumnPopover && (
-                <div className="absolute right-0 mt-2 w-60 bg-white rounded-xl border border-[#E2E8F0] shadow-xl p-3.5 z-30 space-y-2.5 text-[12.5px]">
-                  <div className="font-semibold text-[#0F172A] pb-1.5 border-b border-[#E2E8F0]">
+                <div className="absolute right-0 mt-2 w-60 bg-white rounded-xl border border-line shadow-xl p-3.5 z-30 space-y-2.5 text-caption">
+                  <div className="font-semibold text-ink pb-1.5 border-b border-line">
                     Hiển thị thêm cột phụ
                   </div>
-                  <label className="flex items-center gap-2 cursor-pointer text-[#334155]">
+                  <label className="flex items-center gap-2 cursor-pointer text-ink-secondary">
                     <input
                       type="checkbox"
                       checked={extraCols.contract}
@@ -724,11 +714,11 @@ function CustomersPageContent() {
                           contract: e.target.checked,
                         })
                       }
-                      className="rounded accent-[#1E2B7B]"
+                      className="rounded accent-brand"
                     />
                     <span>Hợp đồng (Số &amp; Ngày HĐ)</span>
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer text-[#334155]">
+                  <label className="flex items-center gap-2 cursor-pointer text-ink-secondary">
                     <input
                       type="checkbox"
                       checked={extraCols.invoiceSales}
@@ -738,18 +728,18 @@ function CustomersPageContent() {
                           invoiceSales: e.target.checked,
                         })
                       }
-                      className="rounded accent-[#1E2B7B]"
+                      className="rounded accent-brand"
                     />
                     <span>Số Hóa đơn &amp; NV Bán</span>
                   </label>
-                  <label className="flex items-center gap-2 cursor-pointer text-[#334155]">
+                  <label className="flex items-center gap-2 cursor-pointer text-ink-secondary">
                     <input
                       type="checkbox"
                       checked={extraCols.vin}
                       onChange={(e) =>
                         setExtraCols({ ...extraCols, vin: e.target.checked })
                       }
-                      className="rounded accent-[#1E2B7B]"
+                      className="rounded accent-brand"
                     />
                     <span>Số khung (VIN đầy đủ)</span>
                   </label>
@@ -762,7 +752,7 @@ function CustomersPageContent() {
                 type="button"
                 onClick={resetAllFilters}
                 title="Xóa tất cả bộ lọc"
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[12.5px] text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-caption text-ink-subtle hover:text-ink hover:bg-surface-subtle"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 Xóa lọc
@@ -771,7 +761,6 @@ function CustomersPageContent() {
           </div>
         </div>
 
-        {/* Clean 7-Column Enterprise Table */}
         <div className="overflow-x-auto">
           <table
             className={`w-full text-left border-collapse ${
@@ -779,7 +768,7 @@ function CustomersPageContent() {
             }`}
           >
             <thead>
-              <tr className="sticky top-0 z-10 bg-slate-50 border-b border-[#E2E8F0] text-[12px] font-medium text-[#64748B]">
+              <tr className="sticky top-0 z-10 bg-slate-50 border-b border-line text-xs font-medium text-ink-subtle">
                 <th
                   className={`py-2.5 px-3.5 ${
                     extraColCount === 0 ? "w-[21%]" : ""
@@ -838,12 +827,12 @@ function CustomersPageContent() {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E2E8F0] text-[13.5px]">
+            <tbody className="divide-y divide-line text-body">
               {loading ? (
                 Array.from({ length: 8 }).map((_, idx) => (
                   <tr key={idx}>
                     <td colSpan={totalColSpan} className="py-3 px-4">
-                      <div className="h-9 bg-[#F8FAFC] rounded animate-pulse" />
+                      <div className="h-9 bg-surface-subtle rounded animate-pulse" />
                     </td>
                   </tr>
                 ))
@@ -851,7 +840,7 @@ function CustomersPageContent() {
                 <tr>
                   <td
                     colSpan={totalColSpan}
-                    className="py-14 text-center text-[13.5px] text-[#64748B]"
+                    className="py-14 text-center text-body text-ink-subtle"
                   >
                     Không tìm thấy hồ sơ khách hàng khớp với điều kiện lọc hiện
                     tại.
@@ -878,12 +867,11 @@ function CustomersPageContent() {
                           addCare: false,
                         })
                       }
-                      className="cursor-pointer transition-colors hover:bg-[#F8FAFC]"
+                      className="cursor-pointer transition-colors hover:bg-surface-subtle"
                     >
-                      {/* 1. Khách hàng */}
                       <td className="py-3 px-3.5 align-top overflow-hidden">
                         <div
-                          className="font-semibold text-[#0F172A] truncate"
+                          className="font-semibold text-ink truncate"
                           title={row.customer_name}
                         >
                           {row.customer_name}
@@ -893,28 +881,26 @@ function CustomersPageContent() {
                         </div>
                       </td>
 
-                      {/* 2. Xe & Biển số */}
                       <td className="py-3 px-2.5 align-top overflow-hidden">
                         <div className="flex items-center gap-1.5 min-w-0">
                           <PlateBadge plate={row.license_plate} />
-                          <span className="font-medium text-[#0F172A] truncate text-[13px]">
+                          <span className="font-medium text-ink truncate text-body-sm">
                             {row.vehicle_model || ""}
                           </span>
                         </div>
-                        <div className="mt-1 text-[12px] text-[#64748B] truncate tabular-nums">
+                        <div className="mt-1 text-xs text-ink-subtle truncate tabular-nums">
                           {[row.brand, row.body_type, row.year]
                             .filter(Boolean)
                             .join(" · ") || "—"}
                         </div>
                       </td>
 
-                      {/* 3. Địa bàn */}
                       <td className="py-3 px-2.5 align-top overflow-hidden">
                         <div>
                           <RouteBadge code={row.route_code} />
                         </div>
                         <div
-                          className="mt-1 text-[12px] text-[#64748B] truncate"
+                          className="mt-1 text-xs text-ink-subtle truncate"
                           title={
                             [row.district, row.province]
                               .filter(Boolean)
@@ -931,22 +917,21 @@ function CustomersPageContent() {
                         </div>
                       </td>
 
-                      {/* 4. Vận hành */}
                       <td className="py-3 px-2.5 align-top whitespace-nowrap tabular-nums overflow-hidden">
-                        <div className="font-medium text-[#0F172A] text-[13px]">
+                        <div className="font-medium text-ink text-body-sm">
                           {row.latest_km
                             ? `${row.latest_km.toLocaleString("vi-VN")} km`
                             : "—"}
                         </div>
-                        <div className="mt-1 flex items-center gap-1.5 text-[11.5px]">
+                        <div className="mt-1 flex items-center gap-1.5 text-badge">
                           <span
                             className={`inline-flex items-center gap-1 ${
-                              hasZalo ? "text-[#047857]" : "text-[#94A3B8]"
+                              hasZalo ? "text-emerald-700" : "text-ink-faint"
                             }`}
                           >
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
-                                hasZalo ? "bg-[#10B981]" : "bg-[#CBD5E1]"
+                                hasZalo ? "bg-emerald-500" : "bg-line-strong"
                               }`}
                             />
                             Zalo{hasZalo ? ` T${row.zalo_status}` : ""}
@@ -954,13 +939,13 @@ function CustomersPageContent() {
                           <span
                             className={`inline-flex items-center gap-1 ${
                               hasSv
-                                ? "text-[#16205E] font-medium"
-                                : "text-[#94A3B8]"
+                                ? "text-brand-hover font-medium"
+                                : "text-ink-faint"
                             }`}
                           >
                             <span
                               className={`w-1.5 h-1.5 rounded-full ${
-                                hasSv ? "bg-[#1E2B7B]" : "bg-[#CBD5E1]"
+                                hasSv ? "bg-brand" : "bg-line-strong"
                               }`}
                             />
                             {hasSv ? "Ghé DV" : "Dịch vụ"}
@@ -968,43 +953,40 @@ function CustomersPageContent() {
                         </div>
                       </td>
 
-                      {/* Optional extra columns */}
                       {extraCols.contract && (
-                        <td className="py-3 px-2.5 align-top whitespace-nowrap tabular-nums text-[12.5px]">
-                          <div className="font-medium text-[#0F172A]">
+                        <td className="py-3 px-2.5 align-top whitespace-nowrap tabular-nums text-caption">
+                          <div className="font-medium text-ink">
                             {row.contract_no || "—"}
                           </div>
-                          <div className="text-[11.5px] text-[#64748B]">
+                          <div className="text-badge text-ink-subtle">
                             {row.contract_date || "—"}
                           </div>
                         </td>
                       )}
                       {extraCols.invoiceSales && (
-                        <td className="py-3 px-2.5 align-top whitespace-nowrap tabular-nums text-[12.5px]">
-                          <div className="text-[#0F172A]">
+                        <td className="py-3 px-2.5 align-top whitespace-nowrap tabular-nums text-caption">
+                          <div className="text-ink">
                             {row.invoice_no || "—"}
                           </div>
-                          <div className="text-[11.5px] text-[#64748B]">
+                          <div className="text-badge text-ink-subtle">
                             {row.sales_staff || "—"}
                           </div>
                         </td>
                       )}
                       {extraCols.vin && (
-                        <td className="py-3 px-2.5 align-top whitespace-nowrap font-mono text-[12px] text-[#334155]">
+                        <td className="py-3 px-2.5 align-top whitespace-nowrap font-mono text-xs text-ink-secondary">
                           {row.vin_chassis || "—"}
                         </td>
                       )}
 
-                      {/* 5. Trạng thái CSKH */}
                       <td className="py-3 px-2.5 align-top whitespace-nowrap overflow-hidden">
                         <CareStatusBadge status={row.care_status} />
                       </td>
 
-                      {/* 6. CS gần nhất */}
                       <td className="py-3 px-2.5 align-top overflow-hidden">
                         {row._count.care_logs > 0 ? (
                           <div>
-                            <div className="flex items-center gap-1 text-[12px] text-[#64748B] tabular-nums truncate">
+                            <div className="flex items-center gap-1 text-xs text-ink-subtle tabular-nums truncate">
                               <span>
                                 {row.last_care_date
                                   ? new Date(
@@ -1015,26 +997,25 @@ function CustomersPageContent() {
                               <span>· {row._count.care_logs} lần</span>
                               {row._count.post_service_feedbacks > 0 && (
                                 <span
-                                  className="w-2 h-2 rounded-full bg-[#EF4444] shrink-0"
+                                  className="w-2 h-2 rounded-full bg-red-500 shrink-0"
                                   title="Có phản hồi sau BD"
                                 />
                               )}
                             </div>
                             <div
-                              className="mt-0.5 text-[12.5px] text-[#334155] truncate"
+                              className="mt-0.5 text-caption text-ink-secondary truncate"
                               title={row.last_care_summary || ""}
                             >
                               {row.last_care_summary}
                             </div>
                           </div>
                         ) : (
-                          <span className="text-[12px] text-[#94A3B8]">
+                          <span className="text-xs text-ink-faint">
                             Chưa liên hệ
                           </span>
                         )}
                       </td>
 
-                      {/* 7. Thao tác */}
                       <td
                         className="py-3 px-3.5 align-top text-right whitespace-nowrap"
                         onClick={(e) => e.stopPropagation()}
@@ -1049,7 +1030,7 @@ function CustomersPageContent() {
                                 addCare: false,
                               })
                             }
-                            className="px-2 py-1 rounded-md text-[12px] font-medium text-[#475569] hover:text-[#0F172A] hover:bg-[#F1F5F9]"
+                            className="px-2 py-1 rounded-md text-xs font-medium text-ink-muted hover:text-ink hover:bg-surface-muted"
                           >
                             Chi tiết
                           </button>
@@ -1063,17 +1044,16 @@ function CustomersPageContent() {
           </table>
         </div>
 
-        {/* Pagination Footer */}
-        <div className="px-4 py-3 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12.5px] text-[#64748B] tabular-nums">
+        <div className="px-4 py-3 border-t border-line flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-caption text-ink-subtle tabular-nums">
           <div className="flex items-center gap-3">
             <span>
               Hiển thị{" "}
-              <strong className="text-[#0F172A] font-medium">
+              <strong className="text-ink font-medium">
                 {total === 0 ? 0 : (page - 1) * pageSize + 1}–
                 {Math.min(page * pageSize, total)}
               </strong>{" "}
               /{" "}
-              <strong className="text-[#0F172A] font-medium">
+              <strong className="text-ink font-medium">
                 {total.toLocaleString("vi-VN")}
               </strong>{" "}
               hồ sơ
@@ -1084,7 +1064,7 @@ function CustomersPageContent() {
                 setPageSize(Number(e.target.value));
                 setPage(1);
               }}
-              className="px-2 py-1 rounded-md border border-[#E2E8F0] bg-white text-[#0F172A]"
+              className="px-2 py-1 rounded-md border border-line bg-white text-ink"
             >
               <option value={25}>25 / trang</option>
               <option value={50}>50 / trang</option>
@@ -1097,7 +1077,7 @@ function CustomersPageContent() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage(1)}
-              className="px-2.5 py-1 rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-40"
+              className="px-2.5 py-1 rounded-md border border-line bg-white text-ink hover:bg-surface-subtle disabled:opacity-40"
             >
               Đầu
             </button>
@@ -1105,18 +1085,18 @@ function CustomersPageContent() {
               type="button"
               disabled={page <= 1}
               onClick={() => setPage((p) => Math.max(1, p - 1))}
-              className="p-1 rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-40"
+              className="p-1 rounded-md border border-line bg-white text-ink hover:bg-surface-subtle disabled:opacity-40"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="px-3 py-1 font-medium text-[#0F172A]">
+            <span className="px-3 py-1 font-medium text-ink">
               {page} / {totalPages.toLocaleString("vi-VN")}
             </span>
             <button
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-              className="p-1 rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-40"
+              className="p-1 rounded-md border border-line bg-white text-ink hover:bg-surface-subtle disabled:opacity-40"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -1124,7 +1104,7 @@ function CustomersPageContent() {
               type="button"
               disabled={page >= totalPages}
               onClick={() => setPage(totalPages)}
-              className="px-2.5 py-1 rounded-md border border-[#E2E8F0] bg-white text-[#0F172A] hover:bg-[#F8FAFC] disabled:opacity-40"
+              className="px-2.5 py-1 rounded-md border border-line bg-white text-ink hover:bg-surface-subtle disabled:opacity-40"
             >
               Cuối
             </button>
@@ -1132,7 +1112,6 @@ function CustomersPageContent() {
         </div>
       </div>
 
-      {/* 3-Tab Right Drawer */}
       <CustomerDetailDrawer
         customerId={drawerState.id}
         initialTab={drawerState.tab}
@@ -1159,7 +1138,7 @@ export default function CustomersPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-6 text-[13px] text-[#64748B]">
+        <div className="p-6 text-body-sm text-ink-subtle">
           Đang tải danh sách khách hàng...
         </div>
       }

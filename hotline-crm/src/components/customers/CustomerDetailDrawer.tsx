@@ -233,7 +233,6 @@ export default function CustomerDetailDrawer({
         }
       }
     } catch {
-      // ignore
     }
   };
 
@@ -302,26 +301,25 @@ export default function CustomerDetailDrawer({
     <div className="fixed inset-0 z-50 flex justify-end bg-slate-900/30">
       <div className="fixed inset-0" onClick={onClose} aria-hidden="true" />
 
-      <div className="relative z-10 w-full max-w-[680px] bg-white h-full flex flex-col overflow-hidden border-l border-[#E2E8F0] shadow-xl">
+      <div className="relative z-10 w-full max-w-drawer bg-white h-full flex flex-col overflow-hidden border-l border-line shadow-xl">
         {toastMsg && (
-          <div className="bg-[#ECFDF5] text-[#047857] border-b border-[#A7F3D0] px-5 py-2.5 text-[12.5px] font-medium flex items-center gap-2">
+          <div className="bg-emerald-50 text-emerald-700 border-b border-emerald-200 px-5 py-2.5 text-caption font-medium flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             <span>{toastMsg}</span>
           </div>
         )}
 
-        {/* Clean White Drawer Header */}
-        <div className="px-6 pt-5 pb-4 bg-white border-b border-[#E2E8F0] shrink-0">
+        <div className="px-6 pt-5 pb-4 bg-white border-b border-line shrink-0">
           <div className="flex items-start justify-between gap-4">
             {loading || !customer ? (
               <div className="space-y-2 py-1">
-                <div className="h-5 w-56 bg-[#F1F5F9] rounded animate-pulse" />
-                <div className="h-4 w-40 bg-[#F8FAFC] rounded animate-pulse" />
+                <div className="h-5 w-56 bg-surface-muted rounded animate-pulse" />
+                <div className="h-4 w-40 bg-surface-subtle rounded animate-pulse" />
               </div>
             ) : (
               <div className="min-w-0 space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <h2 className="text-[18px] font-semibold tracking-tight text-[#0F172A] truncate">
+                  <h2 className="text-lg font-semibold tracking-tight text-ink truncate">
                     {customer.customer_name}
                   </h2>
                   {customer.license_plate && (
@@ -330,14 +328,14 @@ export default function CustomerDetailDrawer({
                   <CareStatusBadge status={customer.care_status} />
                 </div>
 
-                <div className="flex items-center gap-3 flex-wrap text-[12.5px] text-[#64748B] tabular-nums">
+                <div className="flex items-center gap-3 flex-wrap text-caption text-ink-subtle tabular-nums">
                   <PhoneActionRow phone={customer.primary_phone} />
                   <span>·</span>
                   <RouteBadge code={customer.route_code} />
                   {customer.latest_km !== null && (
                     <>
                       <span>·</span>
-                      <span className="text-[#0F172A] font-medium">
+                      <span className="text-ink font-medium">
                         {customer.latest_km.toLocaleString("vi-VN")} km
                       </span>
                     </>
@@ -348,24 +346,23 @@ export default function CustomerDetailDrawer({
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC] border border-transparent hover:border-[#E2E8F0]"
+              className="p-1.5 rounded-lg text-ink-subtle hover:text-ink hover:bg-surface-subtle border border-transparent hover:border-line"
               title="Đóng"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
-          {/* 3 Clear Tabs + Quick Action */}
           {customer && (
-            <div className="mt-4 flex items-center justify-between gap-2 border-t border-[#F1F5F9] pt-3">
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-surface-muted pt-3">
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setActiveTab("info")}
-                  className={`px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors ${
+                  className={`px-3 py-1.5 rounded-lg text-body-sm font-medium transition-colors ${
                     activeTab === "info"
-                      ? "bg-[#EEF1FA] text-[#16205E]"
-                      : "text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                      ? "bg-brand-soft text-brand-hover"
+                      : "text-ink-subtle hover:text-ink hover:bg-surface-subtle"
                   }`}
                 >
                   Thông tin xe &amp; HĐ
@@ -373,29 +370,29 @@ export default function CustomerDetailDrawer({
                 <button
                   type="button"
                   onClick={() => setActiveTab("care")}
-                  className={`px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-lg text-body-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
                     activeTab === "care"
-                      ? "bg-[#EEF1FA] text-[#16205E]"
-                      : "text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                      ? "bg-brand-soft text-brand-hover"
+                      : "text-ink-subtle hover:text-ink hover:bg-surface-subtle"
                   }`}
                 >
                   Lịch sử chăm sóc
-                  <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-[#F1F5F9] text-[#475569] tabular-nums">
+                  <span className="px-1.5 py-0.2 rounded-full text-2xs bg-surface-muted text-ink-muted tabular-nums">
                     {customer.care_logs.length}
                   </span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab("feedback")}
-                  className={`px-3 py-1.5 rounded-lg text-[13px] font-medium transition-colors inline-flex items-center gap-1.5 ${
+                  className={`px-3 py-1.5 rounded-lg text-body-sm font-medium transition-colors inline-flex items-center gap-1.5 ${
                     activeTab === "feedback"
-                      ? "bg-[#EEF1FA] text-[#16205E]"
-                      : "text-[#64748B] hover:text-[#0F172A] hover:bg-[#F8FAFC]"
+                      ? "bg-brand-soft text-brand-hover"
+                      : "text-ink-subtle hover:text-ink hover:bg-surface-subtle"
                   }`}
                 >
                   Phản hồi sau BD
                   {customer.post_service_feedbacks.length > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[11px] bg-[#FEF2F2] text-[#B91C1C] tabular-nums">
+                    <span className="px-1.5 py-0.2 rounded-full text-2xs bg-red-50 text-red-700 tabular-nums">
                       {customer.post_service_feedbacks.length}
                     </span>
                   )}
@@ -409,7 +406,7 @@ export default function CustomerDetailDrawer({
                   setShowAddCare(true);
                   prepareCareDefaults(customer);
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-[12.5px] font-medium bg-[#1E2B7B] text-white hover:bg-[#16205E] shrink-0"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-caption font-medium bg-brand text-white hover:bg-brand-hover shrink-0"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Thêm CS
@@ -418,20 +415,18 @@ export default function CustomerDetailDrawer({
           )}
         </div>
 
-        {/* Drawer Body */}
-        <div className="flex-1 overflow-y-auto p-6 bg-[#F8FAFC]">
+        <div className="flex-1 overflow-y-auto p-6 bg-surface-subtle">
           {loading || !customer ? (
             <div className="space-y-4">
-              <div className="h-40 bg-white rounded-xl border border-[#E2E8F0] animate-pulse" />
-              <div className="h-40 bg-white rounded-xl border border-[#E2E8F0] animate-pulse" />
+              <div className="h-40 bg-white rounded-xl border border-line animate-pulse" />
+              <div className="h-40 bg-white rounded-xl border border-line animate-pulse" />
             </div>
           ) : (
             <>
-              {/* TAB 1: THÔNG TIN XE & HỢP ĐỒNG */}
               {activeTab === "info" && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[12px] text-[#64748B] tabular-nums">
+                    <span className="text-xs text-ink-subtle tabular-nums">
                       Mã hồ sơ #{customer.id}{" "}
                       {customer.contract_no
                         ? `· Số HĐ: ${customer.contract_no}`
@@ -443,9 +438,9 @@ export default function CustomerDetailDrawer({
                         setEditing(!editing);
                         if (!editing) initEditForm(customer);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC]"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-medium bg-white border border-line text-ink hover:bg-surface-subtle"
                     >
-                      <Edit3 className="w-3.5 h-3.5 text-[#64748B]" />
+                      <Edit3 className="w-3.5 h-3.5 text-ink-subtle" />
                       {editing ? "Hủy chỉnh sửa" : "Chỉnh sửa thông tin"}
                     </button>
                   </div>
@@ -453,25 +448,25 @@ export default function CustomerDetailDrawer({
                   {editing ? (
                     <form
                       onSubmit={handleSaveEdit}
-                      className="p-5 rounded-xl bg-white border border-[#E2E8F0] space-y-4"
+                      className="p-5 rounded-xl bg-white border border-line space-y-4"
                     >
-                      <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-                        <h3 className="text-[15px] font-semibold text-[#0F172A]">
+                      <div className="flex items-center justify-between pb-3 border-b border-line">
+                        <h3 className="text-subhead font-semibold text-ink">
                           Cập nhật Hồ sơ Khách hàng &amp; Xe
                         </h3>
                         <button
                           type="submit"
                           disabled={savingEdit}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium bg-[#1E2B7B] text-white hover:bg-[#16205E]"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-caption font-medium bg-brand text-white hover:bg-brand-hover"
                         >
                           <Save className="w-3.5 h-3.5" />
                           {savingEdit ? "Đang lưu..." : "Lưu thay đổi"}
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[12px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                         <div className="sm:col-span-2">
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Tên Khách hàng
                           </label>
                           <input
@@ -484,11 +479,11 @@ export default function CustomerDetailDrawer({
                                 customer_name: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13.5px] text-[#0F172A]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body text-ink"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Trạng thái CSKH
                           </label>
                           <select
@@ -499,7 +494,7 @@ export default function CustomerDetailDrawer({
                                 care_status: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[13px]"
+                            className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-body-sm"
                           >
                             <option value="DANG_CHAM">Đang chăm sóc</option>
                             <option value="KHONG_LAM_PHIEN">Chỉ nhắn Zalo</option>
@@ -510,7 +505,7 @@ export default function CustomerDetailDrawer({
                         </div>
 
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             SĐT chính
                           </label>
                           <input
@@ -522,11 +517,11 @@ export default function CustomerDetailDrawer({
                                 primary_phone: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13.5px] tabular-nums"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Tên Zalo / Tháng KB
                           </label>
                           <div className="flex gap-1.5 mt-1">
@@ -540,7 +535,7 @@ export default function CustomerDetailDrawer({
                                   zalo_name: e.target.value,
                                 })
                               }
-                              className="w-2/3 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                              className="w-2/3 px-2.5 py-1.5 rounded-lg border border-line text-body-sm"
                             />
                             <input
                               type="text"
@@ -552,12 +547,12 @@ export default function CustomerDetailDrawer({
                                   zalo_status: e.target.value,
                                 })
                               }
-                              className="w-1/3 px-2 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                              className="w-1/3 px-2 py-1.5 rounded-lg border border-line text-body-sm"
                             />
                           </div>
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             SĐT Tài xế
                           </label>
                           <input
@@ -569,12 +564,12 @@ export default function CustomerDetailDrawer({
                                 driver_phone: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13.5px] tabular-nums"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body tabular-nums"
                           />
                         </div>
 
                         <div className="sm:col-span-3">
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Tất cả SĐT Liên lạc (nhiều số xuống dòng)
                           </label>
                           <textarea
@@ -586,12 +581,12 @@ export default function CustomerDetailDrawer({
                                 phones_raw: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm"
                           />
                         </div>
 
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Tỉnh / TP
                           </label>
                           <input
@@ -606,11 +601,11 @@ export default function CustomerDetailDrawer({
                                 String(editForm.license_plate || "")
                               );
                             }}
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Xã / Phường
                           </label>
                           <input
@@ -625,11 +620,11 @@ export default function CustomerDetailDrawer({
                                 String(editForm.license_plate || "")
                               );
                             }}
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B] flex items-center justify-between">
+                          <label className="font-medium text-ink-subtle flex items-center justify-between">
                             <span>Mã tuyến</span>
                             <button
                               type="button"
@@ -640,7 +635,7 @@ export default function CustomerDetailDrawer({
                                   String(editForm.license_plate || "")
                                 )
                               }
-                              className="text-[11px] text-[#1E2B7B] hover:underline inline-flex items-center gap-0.5"
+                              className="text-2xs text-brand hover:underline inline-flex items-center gap-0.5"
                             >
                               <Sparkles className="w-3 h-3" /> Tự động
                             </button>
@@ -654,17 +649,17 @@ export default function CustomerDetailDrawer({
                                 route_code: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#C7D1F0] bg-[#EEF1FA]/40 text-[13px] font-semibold text-[#16205E]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-brand-border bg-brand-soft/40 text-body-sm font-semibold text-brand-hover"
                           />
                           {routeHint && (
-                            <p className="text-[11px] text-[#047857] mt-0.5">
+                            <p className="text-2xs text-emerald-700 mt-0.5">
                               {routeHint}
                             </p>
                           )}
                         </div>
 
                         <div className="sm:col-span-3">
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Địa chỉ chi tiết
                           </label>
                           <input
@@ -676,12 +671,12 @@ export default function CustomerDetailDrawer({
                                 address: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm"
                           />
                         </div>
 
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Biển kiểm soát
                           </label>
                           <input
@@ -698,11 +693,11 @@ export default function CustomerDetailDrawer({
                                 );
                               }
                             }}
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px] font-mono tabular-nums"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm font-mono tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Hãng xe
                           </label>
                           <select
@@ -713,7 +708,7 @@ export default function CustomerDetailDrawer({
                                 brand: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[13px]"
+                            className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-body-sm"
                           >
                             <option value="Dothanh">Dothanh</option>
                             <option value="Hyundai">Hyundai</option>
@@ -723,7 +718,7 @@ export default function CustomerDetailDrawer({
                           </select>
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Loại xe &amp; Thùng
                           </label>
                           <div className="flex gap-1.5 mt-1">
@@ -737,7 +732,7 @@ export default function CustomerDetailDrawer({
                                   vehicle_model: e.target.value,
                                 })
                               }
-                              className="w-3/5 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                              className="w-3/5 px-2.5 py-1.5 rounded-lg border border-line text-body-sm"
                             />
                             <input
                               type="text"
@@ -749,13 +744,13 @@ export default function CustomerDetailDrawer({
                                   body_type: e.target.value,
                                 })
                               }
-                              className="w-2/5 px-2 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                              className="w-2/5 px-2 py-1.5 rounded-lg border border-line text-body-sm"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Số khung (VIN)
                           </label>
                           <input
@@ -767,11 +762,11 @@ export default function CustomerDetailDrawer({
                                 vin_chassis: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px] font-mono"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm font-mono"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Số KM mới nhất
                           </label>
                           <input
@@ -783,11 +778,11 @@ export default function CustomerDetailDrawer({
                                 latest_km: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px] tabular-nums"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             TT Hợp đồng
                           </label>
                           <select
@@ -798,7 +793,7 @@ export default function CustomerDetailDrawer({
                                 order_status: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] bg-white text-[13px]"
+                            className="mt-1 w-full px-2.5 py-1.5 rounded-lg border border-line bg-white text-body-sm"
                           >
                             <option value="Hoàn thành">Hoàn thành</option>
                             <option value="Chưa hoàn thành">
@@ -808,7 +803,7 @@ export default function CustomerDetailDrawer({
                         </div>
 
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Số HĐ &amp; Năm
                           </label>
                           <div className="flex gap-1.5 mt-1">
@@ -822,7 +817,7 @@ export default function CustomerDetailDrawer({
                                   contract_no: e.target.value,
                                 })
                               }
-                              className="w-2/3 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                              className="w-2/3 px-2.5 py-1.5 rounded-lg border border-line text-body-sm"
                             />
                             <input
                               type="number"
@@ -834,12 +829,12 @@ export default function CustomerDetailDrawer({
                                   year: e.target.value,
                                 })
                               }
-                              className="w-1/3 px-2 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px] tabular-nums"
+                              className="w-1/3 px-2 py-1.5 rounded-lg border border-line text-body-sm tabular-nums"
                             />
                           </div>
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Ngày giao xe
                           </label>
                           <input
@@ -852,11 +847,11 @@ export default function CustomerDetailDrawer({
                                 delivery_date: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px] tabular-nums"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             NV Bán / TT Dịch vụ
                           </label>
                           <div className="flex gap-1.5 mt-1">
@@ -870,7 +865,7 @@ export default function CustomerDetailDrawer({
                                   sales_staff: e.target.value,
                                 })
                               }
-                              className="w-2/3 px-2.5 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                              className="w-2/3 px-2.5 py-1.5 rounded-lg border border-line text-body-sm"
                             />
                             <input
                               type="text"
@@ -882,13 +877,13 @@ export default function CustomerDetailDrawer({
                                   service_status: e.target.value,
                                 })
                               }
-                              className="w-1/3 px-2 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                              className="w-1/3 px-2 py-1.5 rounded-lg border border-line text-body-sm"
                             />
                           </div>
                         </div>
 
                         <div className="sm:col-span-3">
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Tuyến chạy, Mặt hàng chở &amp; Gara hay ghé
                           </label>
                           <textarea
@@ -900,11 +895,11 @@ export default function CustomerDetailDrawer({
                                 operation_notes: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm"
                           />
                         </div>
                         <div className="sm:col-span-3">
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Ghi chú chung
                           </label>
                           <textarea
@@ -916,42 +911,41 @@ export default function CustomerDetailDrawer({
                                 general_notes: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-[#E2E8F0] text-[13px]"
+                            className="mt-1 w-full px-3 py-1.5 rounded-lg border border-line text-body-sm"
                           />
                         </div>
                       </div>
                     </form>
                   ) : (
                     <div className="space-y-4">
-                      {/* Vehicle & Contact Grid */}
-                      <div className="bg-white rounded-xl border border-[#E2E8F0] divide-y divide-[#E2E8F0]">
+                      <div className="bg-white rounded-xl border border-line divide-y divide-line">
                         <div className="p-4">
-                          <h3 className="text-[13px] font-semibold text-[#0F172A] mb-3">
+                          <h3 className="text-body-sm font-semibold text-ink mb-3">
                             Thông tin Xe &amp; Vận hành
                           </h3>
-                          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4 text-[13px]">
+                          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4 text-body-sm">
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Hãng &amp; Loại xe
                               </dt>
-                              <dd className="mt-0.5 font-medium text-[#0F172A] flex items-center gap-1.5">
+                              <dd className="mt-0.5 font-medium text-ink flex items-center gap-1.5">
                                 <BrandBadge brand={customer.brand} />
                                 <span>{customer.vehicle_model || "—"}</span>
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Loại thùng · SL
                               </dt>
-                              <dd className="mt-0.5 font-medium text-[#0F172A] tabular-nums">
+                              <dd className="mt-0.5 font-medium text-ink tabular-nums">
                                 {customer.body_type || "—"} · {customer.quantity} xe
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Số KM gần nhất
                               </dt>
-                              <dd className="mt-0.5 font-medium text-[#0F172A] tabular-nums">
+                              <dd className="mt-0.5 font-medium text-ink tabular-nums">
                                 {customer.latest_km
                                   ? `${customer.latest_km.toLocaleString(
                                       "vi-VN"
@@ -960,18 +954,18 @@ export default function CustomerDetailDrawer({
                               </dd>
                             </div>
                             <div className="col-span-2">
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Số khung (VIN)
                               </dt>
-                              <dd className="mt-0.5 font-mono text-[12.5px] font-medium text-[#0F172A] tabular-nums">
+                              <dd className="mt-0.5 font-mono text-caption font-medium text-ink tabular-nums">
                                 {customer.vin_chassis || "—"}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Zalo · Dịch vụ
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A] tabular-nums">
+                              <dd className="mt-0.5 text-ink tabular-nums">
                                 Zalo:{" "}
                                 <strong>
                                   {customer.zalo_status || "Chưa KB"}
@@ -986,15 +980,15 @@ export default function CustomerDetailDrawer({
                         </div>
 
                         <div className="p-4">
-                          <h3 className="text-[13px] font-semibold text-[#0F172A] mb-3">
+                          <h3 className="text-body-sm font-semibold text-ink mb-3">
                             Liên hệ &amp; Địa bàn
                           </h3>
-                          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4 text-[13px]">
+                          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4 text-body-sm">
                             <div className="sm:col-span-2">
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Địa chỉ
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A]">
+                              <dd className="mt-0.5 text-ink">
                                 {[
                                   customer.address,
                                   customer.district,
@@ -1005,20 +999,20 @@ export default function CustomerDetailDrawer({
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Danh bạ SĐT lưu trữ
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A] whitespace-pre-wrap tabular-nums">
+                              <dd className="mt-0.5 text-ink whitespace-pre-wrap tabular-nums">
                                 {customer.phones_raw ||
                                   customer.primary_phone ||
                                   "—"}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Tên Zalo / SĐT Tài xế
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A] tabular-nums">
+                              <dd className="mt-0.5 text-ink tabular-nums">
                                 {customer.zalo_name || "—"}{" "}
                                 {customer.driver_phone
                                   ? `· TX: ${customer.driver_phone}`
@@ -1029,33 +1023,33 @@ export default function CustomerDetailDrawer({
                         </div>
 
                         <div className="p-4">
-                          <h3 className="text-[13px] font-semibold text-[#0F172A] mb-3">
+                          <h3 className="text-body-sm font-semibold text-ink mb-3">
                             Hợp đồng &amp; Hóa đơn
                           </h3>
-                          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4 text-[13px] tabular-nums">
+                          <dl className="grid grid-cols-2 sm:grid-cols-3 gap-y-3 gap-x-4 text-body-sm tabular-nums">
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Năm · Số HĐ
                               </dt>
-                              <dd className="mt-0.5 font-medium text-[#0F172A]">
+                              <dd className="mt-0.5 font-medium text-ink">
                                 {customer.year || "—"} ·{" "}
                                 {customer.contract_no || "—"}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Ngày HĐ · Giao xe
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A]">
+                              <dd className="mt-0.5 text-ink">
                                 {customer.contract_date || "—"} ·{" "}
                                 {customer.delivery_date || "—"}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Hóa đơn
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A]">
+                              <dd className="mt-0.5 text-ink">
                                 {customer.invoice_no || "—"}{" "}
                                 {customer.invoice_date
                                   ? `(${customer.invoice_date})`
@@ -1063,18 +1057,18 @@ export default function CustomerDetailDrawer({
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Nhân viên bán
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A]">
+                              <dd className="mt-0.5 text-ink">
                                 {customer.sales_staff || "—"}
                               </dd>
                             </div>
                             <div>
-                              <dt className="text-[12px] text-[#64748B]">
+                              <dt className="text-xs text-ink-subtle">
                                 Trạng thái HĐ
                               </dt>
-                              <dd className="mt-0.5 text-[#0F172A]">
+                              <dd className="mt-0.5 text-ink">
                                 {customer.order_status || "Chưa cập nhật"}
                               </dd>
                             </div>
@@ -1082,15 +1076,14 @@ export default function CustomerDetailDrawer({
                         </div>
                       </div>
 
-                      {/* Operation & Route Notes */}
-                      <div className="bg-white rounded-xl border border-[#E2E8F0] p-4 space-y-2.5 text-[13px]">
+                      <div className="bg-white rounded-xl border border-line p-4 space-y-2.5 text-body-sm">
                         <div className="flex items-center justify-between">
-                          <h3 className="text-[13px] font-semibold text-[#0F172A]">
+                          <h3 className="text-body-sm font-semibold text-ink">
                             Tuyến chạy, Mặt hàng chở &amp; Ghi chú
                           </h3>
                           {customer.next_followup_date && (
-                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[12px] font-medium bg-[#FFFBEB] text-[#B45309] tabular-nums">
-                              <span className="w-1.5 h-1.5 rounded-full bg-[#F59E0B]" />
+                            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 tabular-nums">
+                              <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                               Hẹn gọi:{" "}
                               {new Date(
                                 customer.next_followup_date
@@ -1098,13 +1091,13 @@ export default function CustomerDetailDrawer({
                             </span>
                           )}
                         </div>
-                        <p className="text-[#334155] whitespace-pre-wrap">
-                          <span className="text-[#64748B]">Vận hành: </span>
+                        <p className="text-ink-secondary whitespace-pre-wrap">
+                          <span className="text-ink-subtle">Vận hành: </span>
                           {customer.operation_notes || "Chưa có ghi chú tuyến chạy / mặt hàng chở."}
                         </p>
                         {customer.general_notes && (
-                          <p className="text-[#334155] whitespace-pre-wrap">
-                            <span className="text-[#64748B]">Ghi chú chung: </span>
+                          <p className="text-ink-secondary whitespace-pre-wrap">
+                            <span className="text-ink-subtle">Ghi chú chung: </span>
                             {customer.general_notes}
                           </p>
                         )}
@@ -1114,30 +1107,29 @@ export default function CustomerDetailDrawer({
                 </div>
               )}
 
-              {/* TAB 2: LỊCH SỬ CHĂM SÓC */}
               {activeTab === "care" && (
                 <div className="space-y-4">
                   {showAddCare ? (
                     <form
                       onSubmit={handleAddCareLog}
-                      className="p-5 rounded-xl bg-white border border-[#E2E8F0] space-y-4"
+                      className="p-5 rounded-xl bg-white border border-line space-y-4"
                     >
-                      <div className="flex items-center justify-between pb-2 border-b border-[#E2E8F0]">
-                        <h3 className="text-[15px] font-semibold text-[#0F172A]">
+                      <div className="flex items-center justify-between pb-2 border-b border-line">
+                        <h3 className="text-subhead font-semibold text-ink">
                           Thêm lần chăm sóc thứ {customer.care_logs.length + 1}
                         </h3>
                         <button
                           type="button"
                           onClick={() => setShowAddCare(false)}
-                          className="text-[12px] text-[#64748B] hover:text-[#0F172A]"
+                          className="text-xs text-ink-subtle hover:text-ink"
                         >
                           Đóng
                         </button>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[12px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Ngày liên hệ
                           </label>
                           <input
@@ -1149,11 +1141,11 @@ export default function CustomerDetailDrawer({
                                 care_date: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] tabular-nums"
+                            className="mt-1 w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-line tabular-nums"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             NVCS thực hiện
                           </label>
                           <input
@@ -1165,11 +1157,11 @@ export default function CustomerDetailDrawer({
                                 staff_name: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0]"
+                            className="mt-1 w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-line"
                           />
                         </div>
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Ngày hẹn gọi lại
                           </label>
                           <input
@@ -1181,14 +1173,14 @@ export default function CustomerDetailDrawer({
                                 next_followup_date: e.target.value,
                               })
                             }
-                            className="mt-1 w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] tabular-nums"
+                            className="mt-1 w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-line tabular-nums"
                           />
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[12px]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
-                          <label className="font-medium text-[#64748B]">
+                          <label className="font-medium text-ink-subtle">
                             Hạng mục bảo dưỡng / sửa chữa
                           </label>
                           <input
@@ -1201,12 +1193,12 @@ export default function CustomerDetailDrawer({
                               })
                             }
                             placeholder="VD: Thay dầu, lọc nhớt, kiểm tra phanh..."
-                            className="mt-1 w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0]"
+                            className="mt-1 w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-line"
                           />
                         </div>
                         <div className="grid grid-cols-3 gap-2">
                           <div>
-                            <label className="font-medium text-[#64748B]">
+                            <label className="font-medium text-ink-subtle">
                               Số KM mới
                             </label>
                             <input
@@ -1218,11 +1210,11 @@ export default function CustomerDetailDrawer({
                                   latest_km: e.target.value,
                                 })
                               }
-                              className="mt-1 w-full px-2 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] tabular-nums"
+                              className="mt-1 w-full px-2 py-1.5 text-body-sm rounded-lg border border-line tabular-nums"
                             />
                           </div>
                           <div>
-                            <label className="font-medium text-[#64748B]">
+                            <label className="font-medium text-ink-subtle">
                               Zalo
                             </label>
                             <input
@@ -1235,11 +1227,11 @@ export default function CustomerDetailDrawer({
                                 })
                               }
                               placeholder="12"
-                              className="mt-1 w-full px-2 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0]"
+                              className="mt-1 w-full px-2 py-1.5 text-body-sm rounded-lg border border-line"
                             />
                           </div>
                           <div>
-                            <label className="font-medium text-[#64748B]">
+                            <label className="font-medium text-ink-subtle">
                               Dịch vụ
                             </label>
                             <input
@@ -1252,14 +1244,14 @@ export default function CustomerDetailDrawer({
                                 })
                               }
                               placeholder="X"
-                              className="mt-1 w-full px-2 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0]"
+                              className="mt-1 w-full px-2 py-1.5 text-body-sm rounded-lg border border-line"
                             />
                           </div>
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[12px] font-medium text-[#64748B] mb-1">
+                        <label className="block text-xs font-medium text-ink-subtle mb-1">
                           Nội dung chăm sóc (NDCS) *
                         </label>
                         <textarea
@@ -1273,13 +1265,13 @@ export default function CustomerDetailDrawer({
                             })
                           }
                           placeholder="Ghi nhận phản hồi của khách, tình trạng vận hành, lịch hẹn vào xưởng..."
-                          className="w-full px-3 py-2 text-[13.5px] rounded-lg border border-[#E2E8F0]"
+                          className="w-full px-3 py-2 text-body rounded-lg border border-line"
                         />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
                         <div>
-                          <label className="block text-[12px] font-medium text-[#64748B] mb-1">
+                          <label className="block text-xs font-medium text-ink-subtle mb-1">
                             Trạng thái CSKH
                           </label>
                           <select
@@ -1290,7 +1282,7 @@ export default function CustomerDetailDrawer({
                                 care_status: e.target.value,
                               })
                             }
-                            className="w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#E2E8F0] bg-white"
+                            className="w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-line bg-white"
                           >
                             <option value="DANG_CHAM">Đang chăm sóc</option>
                             <option value="KHONG_LAM_PHIEN">Chỉ nhắn Zalo</option>
@@ -1300,7 +1292,7 @@ export default function CustomerDetailDrawer({
                           </select>
                         </div>
 
-                        <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] cursor-pointer">
+                        <label className="flex items-center gap-2 px-3 py-2 rounded-lg border border-line bg-surface-subtle cursor-pointer">
                           <input
                             type="checkbox"
                             checked={careForm.create_feedback_ticket}
@@ -1310,19 +1302,19 @@ export default function CustomerDetailDrawer({
                                 create_feedback_ticket: e.target.checked,
                               })
                             }
-                            className="w-4 h-4 rounded accent-[#1E2B7B]"
+                            className="w-4 h-4 rounded accent-brand"
                           />
-                          <span className="text-[12.5px] font-medium text-[#0F172A]">
+                          <span className="text-caption font-medium text-ink">
                             Tạo phiếu phản hồi sự cố sau BD
                           </span>
                         </label>
                       </div>
 
                       {careForm.create_feedback_ticket && (
-                        <div className="p-3.5 rounded-lg bg-[#FEF2F2]/60 border border-[#FECACA] space-y-3 text-[12px]">
+                        <div className="p-3.5 rounded-lg bg-red-50/60 border border-red-200 space-y-3 text-xs">
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <label className="font-medium text-[#991B1B]">
+                              <label className="font-medium text-red-800">
                                 Xưởng thực hiện
                               </label>
                               <select
@@ -1333,7 +1325,7 @@ export default function CustomerDetailDrawer({
                                     workshop_branch: e.target.value,
                                   })
                                 }
-                                className="mt-1 w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#FECACA] bg-white"
+                                className="mt-1 w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-red-200 bg-white"
                               >
                                 <option value="Xưởng Ngọc Hồi">
                                   Xưởng Ngọc Hồi
@@ -1350,7 +1342,7 @@ export default function CustomerDetailDrawer({
                               </select>
                             </div>
                             <div>
-                              <label className="font-medium text-[#991B1B]">
+                              <label className="font-medium text-red-800">
                                 Mức độ ưu tiên
                               </label>
                               <select
@@ -1361,7 +1353,7 @@ export default function CustomerDetailDrawer({
                                     severity: e.target.value,
                                   })
                                 }
-                                className="mt-1 w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#FECACA] bg-white"
+                                className="mt-1 w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-red-200 bg-white"
                               >
                                 <option value="CAO">Cao</option>
                                 <option value="TRUNG_BINH">Trung bình</option>
@@ -1370,7 +1362,7 @@ export default function CustomerDetailDrawer({
                             </div>
                           </div>
                           <div>
-                            <label className="font-medium text-[#991B1B]">
+                            <label className="font-medium text-red-800">
                               Tóm tắt sự cố gửi Xưởng (tùy chọn)
                             </label>
                             <input
@@ -1383,7 +1375,7 @@ export default function CustomerDetailDrawer({
                                 })
                               }
                               placeholder="Để trống sẽ dùng nội dung NDCS"
-                              className="mt-1 w-full px-2.5 py-1.5 text-[13px] rounded-lg border border-[#FECACA] bg-white"
+                              className="mt-1 w-full px-2.5 py-1.5 text-body-sm rounded-lg border border-red-200 bg-white"
                             />
                           </div>
                         </div>
@@ -1393,14 +1385,14 @@ export default function CustomerDetailDrawer({
                         <button
                           type="button"
                           onClick={() => setShowAddCare(false)}
-                          className="px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium bg-white border border-[#E2E8F0] text-[#475569]"
+                          className="px-3.5 py-1.5 rounded-lg text-caption font-medium bg-white border border-line text-ink-muted"
                         >
                           Hủy
                         </button>
                         <button
                           type="submit"
                           disabled={savingCare}
-                          className="px-4 py-1.5 rounded-lg text-[12.5px] font-medium bg-[#1E2B7B] text-white hover:bg-[#16205E] disabled:opacity-50"
+                          className="px-4 py-1.5 rounded-lg text-caption font-medium bg-brand text-white hover:bg-brand-hover disabled:opacity-50"
                         >
                           {savingCare ? "Đang lưu..." : "Lưu nhật ký CSKH"}
                         </button>
@@ -1408,78 +1400,78 @@ export default function CustomerDetailDrawer({
                     </form>
                   ) : (
                     <div className="flex items-center justify-between">
-                      <span className="text-[12.5px] text-[#64748B]">
+                      <span className="text-caption text-ink-subtle">
                         Sắp xếp từ lần chăm sóc mới nhất
                       </span>
                       <button
                         type="button"
                         onClick={() => setShowAddCare(true)}
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12.5px] font-medium bg-white border border-[#E2E8F0] text-[#0F172A] hover:bg-[#F8FAFC]"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-caption font-medium bg-white border border-line text-ink hover:bg-surface-subtle"
                       >
-                        <Plus className="w-3.5 h-3.5 text-[#1E2B7B]" />
+                        <Plus className="w-3.5 h-3.5 text-brand" />
                         Thêm lần chăm sóc mới
                       </button>
                     </div>
                   )}
 
                   {customer.care_logs.length === 0 ? (
-                    <div className="p-10 rounded-xl bg-white border border-[#E2E8F0] text-center space-y-2">
-                      <p className="text-[13.5px] font-medium text-[#0F172A]">
+                    <div className="p-10 rounded-xl bg-white border border-line text-center space-y-2">
+                      <p className="text-body font-medium text-ink">
                         Chưa có lịch sử chăm sóc
                       </p>
-                      <p className="text-[12px] text-[#64748B]">
+                      <p className="text-xs text-ink-subtle">
                         Bấm &ldquo;Thêm lần chăm sóc mới&rdquo; để ghi nhận cuộc gọi
                         đầu tiên.
                       </p>
                     </div>
                   ) : (
-                    <div className="relative pl-5 space-y-3 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-[#E2E8F0]">
+                    <div className="relative pl-5 space-y-3 before:content-[''] before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-px before:bg-line">
                       {customer.care_logs.map((log) => (
                         <div key={log.id} className="relative">
                           <span
-                            className={`absolute -left-[17px] top-3 w-2.5 h-2.5 rounded-full ring-4 ring-[#F8FAFC] ${
-                              log.has_issue ? "bg-[#EF4444]" : "bg-[#1E2B7B]"
+                            className={`absolute -left-[17px] top-3 w-2.5 h-2.5 rounded-full ring-4 ring-surface-subtle ${
+                              log.has_issue ? "bg-red-500" : "bg-brand"
                             }`}
                           />
-                          <div className="p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-2">
+                          <div className="p-4 rounded-xl bg-white border border-line space-y-2">
                             <div className="flex items-center justify-between gap-2 flex-wrap">
-                              <div className="flex items-center gap-2 text-[12px] tabular-nums">
-                                <span className="px-2 py-0.5 rounded-md bg-[#F1F5F9] text-[#0F172A] font-medium">
+                              <div className="flex items-center gap-2 text-xs tabular-nums">
+                                <span className="px-2 py-0.5 rounded-md bg-surface-muted text-ink font-medium">
                                   Lần {log.care_round}
                                 </span>
-                                <span className="text-[#475569] inline-flex items-center gap-1">
-                                  <Calendar className="w-3.5 h-3.5 text-[#94A3B8]" />
+                                <span className="text-ink-muted inline-flex items-center gap-1">
+                                  <Calendar className="w-3.5 h-3.5 text-ink-faint" />
                                   {log.care_date_raw ||
                                     new Date(log.care_date).toLocaleDateString(
                                       "vi-VN"
                                     )}
                                 </span>
-                                <span className="text-[#64748B]">
+                                <span className="text-ink-subtle">
                                   · {log.staff_name}
                                 </span>
                               </div>
 
                               {log.has_issue && (
-                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11.5px] font-medium bg-[#FEF2F2] text-[#B91C1C]">
-                                  <span className="w-1.5 h-1.5 rounded-full bg-[#EF4444]" />
+                                <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-badge font-medium bg-red-50 text-red-700">
+                                  <span className="w-1.5 h-1.5 rounded-full bg-red-500" />
                                   Phát sinh sự cố sau BD
                                 </span>
                               )}
                             </div>
 
                             {log.maintenance_items && (
-                              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#F8FAFC] border border-[#E2E8F0] text-[12px] text-[#334155]">
-                                <Wrench className="w-3.5 h-3.5 text-[#64748B]" />
+                              <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-surface-subtle border border-line text-xs text-ink-secondary">
+                                <Wrench className="w-3.5 h-3.5 text-ink-subtle" />
                                 {log.maintenance_items}
                               </div>
                             )}
 
-                            <p className="text-[13.5px] text-[#0F172A] whitespace-pre-wrap leading-relaxed">
+                            <p className="text-body text-ink whitespace-pre-wrap leading-relaxed">
                               {log.care_content}
                             </p>
 
                             {log.next_followup_date && (
-                              <div className="text-[12px] text-[#B45309] font-medium tabular-nums">
+                              <div className="text-xs text-amber-700 font-medium tabular-nums">
                                 Hẹn gọi lại:{" "}
                                 {new Date(
                                   log.next_followup_date
@@ -1494,17 +1486,16 @@ export default function CustomerDetailDrawer({
                 </div>
               )}
 
-              {/* TAB 3: PHẢN HỒI SAU BẢO DƯỠNG */}
               {activeTab === "feedback" && (
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <span className="text-[12.5px] text-[#64748B]">
+                    <span className="text-caption text-ink-subtle">
                       Các phản hồi kỹ thuật phát sinh sau khi xe rời xưởng
                     </span>
                     <Link
                       href="/feedbacks"
                       onClick={onClose}
-                      className="inline-flex items-center gap-1 text-[12.5px] font-medium text-[#1E2B7B] hover:underline"
+                      className="inline-flex items-center gap-1 text-caption font-medium text-brand hover:underline"
                     >
                       Mở bảng quản lý Ticket
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1512,11 +1503,11 @@ export default function CustomerDetailDrawer({
                   </div>
 
                   {customer.post_service_feedbacks.length === 0 ? (
-                    <div className="p-10 rounded-xl bg-white border border-[#E2E8F0] text-center space-y-1.5">
-                      <p className="text-[13.5px] font-medium text-[#0F172A]">
+                    <div className="p-10 rounded-xl bg-white border border-line text-center space-y-1.5">
+                      <p className="text-body font-medium text-ink">
                         Không có phản hồi sự cố sau bảo dưỡng
                       </p>
-                      <p className="text-[12px] text-[#64748B]">
+                      <p className="text-xs text-ink-subtle">
                         Nếu khách phàn nàn chất lượng sửa chữa, bạn có thể tạo
                         phiếu ngay khi thêm nhật ký chăm sóc.
                       </p>
@@ -1526,25 +1517,25 @@ export default function CustomerDetailDrawer({
                       {customer.post_service_feedbacks.map((fb) => (
                         <div
                           key={fb.id}
-                          className="p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-2.5"
+                          className="p-4 rounded-xl bg-white border border-line space-y-2.5"
                         >
                           <div className="flex items-center justify-between gap-2 flex-wrap">
-                            <div className="text-[13px] font-semibold text-[#0F172A] tabular-nums">
+                            <div className="text-body-sm font-semibold text-ink tabular-nums">
                               Phiếu #{fb.id} · {fb.workshop_branch}
                             </div>
                             <TicketStatusBadge status={fb.ticket_status} />
                           </div>
-                          <p className="text-[13.5px] text-[#0F172A] whitespace-pre-wrap">
+                          <p className="text-body text-ink whitespace-pre-wrap">
                             {fb.issue_summary}
                           </p>
-                          <div className="text-[12px] text-[#64748B] tabular-nums">
+                          <div className="text-xs text-ink-subtle tabular-nums">
                             Ngày ghi nhận:{" "}
                             {new Date(fb.reported_date).toLocaleDateString(
                               "vi-VN"
                             )}
                           </div>
                           {fb.resolution_note && (
-                            <div className="p-3 rounded-lg bg-[#ECFDF5] text-[#047857] text-[12.5px]">
+                            <div className="p-3 rounded-lg bg-emerald-50 text-emerald-700 text-caption">
                               <strong>Kết quả khắc phục:</strong>{" "}
                               {fb.resolution_note}
                             </div>
