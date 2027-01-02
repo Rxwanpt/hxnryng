@@ -1,7 +1,5 @@
 """
-Auto Đông Nam — Màn hình chính (Unified Portal Server, Port 8100)
-Mở tự do làm trang cổng trung tâm hiển thị 5 phân hệ web Auto Đông Nam;
-mỗi web con tự quản lý màn hình đăng nhập bảo mật riêng.
+Cổng điều hành nội bộ - máy chủ quản lý trạng thái và điều hướng phân hệ.
 """
 
 from __future__ import annotations
@@ -67,7 +65,7 @@ SERVICES: Dict[str, Dict[str, Any]] = {
         "url_env": "NHANSU_PUBLIC_URL",
     },
     "quan-ly-kho": {
-        "name": "Quản lý Kho — Nhập · Xuất · Tồn",
+        "name": "Quản lý Kho - Nhập / Xuất / Tồn",
         "dir": ROOT_DIR / "quan-ly-kho",
         "port": 8104,
         "path": "/",
@@ -130,7 +128,7 @@ def _trigger_cloud_probes() -> None:
         health_url = f"{pub_url.rstrip('/')}/api/health"
         threading.Thread(target=_probe_cloud_service, args=(app_id, health_url), daemon=True).start()
 
-app = FastAPI(title="Hệ thống Quản trị — Màn hình chính", docs_url=None, redoc_url=None)
+app = FastAPI(title="Hệ thống Quản trị Nội bộ", docs_url=None, redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.mount("/static", StaticFiles(directory=str(PORTAL_DIR / "static")), name="static")
 if SHARED_DIR.exists():
@@ -286,6 +284,31 @@ def stop_service(app_id: str) -> Dict[str, Any]:
 @app.get("/")
 def serve_index():
     return FileResponse(str(PORTAL_DIR / "index.html"))
+
+
+@app.api_route("/favicon.svg", methods=["GET", "HEAD"])
+def serve_favicon_svg():
+    return FileResponse(
+        str(PORTAL_DIR / "static/favicon.svg"),
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
+
+
+@app.api_route("/favicon.ico", methods=["GET", "HEAD"])
+def serve_favicon_ico():
+    ico_path = PORTAL_DIR / "static/favicon.ico"
+    if ico_path.exists():
+        return FileResponse(
+            str(ico_path),
+            media_type="image/x-icon",
+            headers={"Cache-Control": "public, max-age=86400"},
+        )
+    return FileResponse(
+        str(PORTAL_DIR / "static/favicon.svg"),
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=86400"},
+    )
 
 
 @app.get("/api/health")

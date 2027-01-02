@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Màn hình chính - Cổng điều hành nội bộ</title>
-  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+  <title>Hệ thống Quản trị Nội bộ</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/styles.css?v=20261231" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.min.css?v=1.0.0" />
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
@@ -69,7 +70,7 @@
       <div class="hub-container hub-header-inner">
         <div class="hub-brand">
           <div class="hub-logo-box">
-            <svg width="22" height="22"><use href="#ico-grid"/></svg>
+            <svg width="21" height="21"><use href="#ico-grid"/></svg>
           </div>
           <div class="hub-brand-text">
             <div class="hub-brand-name">Hệ thống Quản trị</div>
@@ -96,18 +97,11 @@
 
     <main class="hub-main">
       <div class="hub-container">
-        <section class="hub-hero">
-          <div class="hub-hero-left">
-            <div class="hub-eyebrow">CỔNG ĐIỀU HÀNH NỘI BỘ</div>
-            <h1 class="hub-title">Màn hình chính</h1>
-            <p class="hub-desc">
-              Chọn phân hệ bên dưới để làm việc. Các trang nghiệp vụ có mật khẩu đăng nhập riêng theo từng bộ phận.
-            </p>
-          </div>
-          <div class="hub-hero-meta">
-            <div class="hub-clock-date" id="hub-date"></div>
-            <div class="hub-clock-time" id="hub-time"></div>
-          </div>
+        <section class="hub-intro">
+          <h1 class="hub-title">Danh mục phân hệ nghiệp vụ</h1>
+          <p class="hub-desc">
+            Chọn phân hệ cần làm việc để mở sang tab mới. Các trang nghiệp vụ yêu cầu xác thực riêng theo phân quyền bộ phận.
+          </p>
         </section>
 
         <div class="hub-toolbar">
@@ -119,7 +113,7 @@
           </div>
           <div class="hub-hint">
             <svg width="14" height="14"><use href="#ico-info"/></svg>
-            <span>Trong từng trang đều có nút <strong>Màn hình chính</strong> để quay về đây</span>
+            <span>Trong từng phân hệ đều có nút <strong>Màn hình chính</strong> để quay về cổng này</span>
           </div>
         </div>
 
@@ -129,14 +123,14 @@
 
     <footer class="hub-footer">
       <div class="hub-container hub-footer-inner">
-        <span>Cổng điều hành nội bộ</span>
-        <span class="hub-footer-ports">Portal :8100 | CRM :8101 | Xưởng :8102 | Nhân sự :8103 | Kho :8104</span>
+        <span>Hệ thống Quản trị Nội bộ</span>
+        <span class="hub-footer-info" id="hub-footer-info">Kết nối nội bộ</span>
       </div>
     </footer>
   </div>
 
   <div class="toast-stack" id="toast-stack"></div>
 
-  <script src="/static/app.js?v=20261231_2"></script>
+  <script src="/static/app.min.js?v=1.0.0" defer></script>
 </body>
 </html>
