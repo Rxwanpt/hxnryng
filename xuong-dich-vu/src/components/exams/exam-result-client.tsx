@@ -61,7 +61,7 @@ export function ExamResultClient({ attemptId, company }: { attemptId: string; co
 
   if (loading) {
     return (
-      <div className="flex min-h-[300px] items-center justify-center text-slate-500">
+      <div className="flex min-h-panel-md items-center justify-center text-slate-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Đang tải kết quả...
       </div>
     );
@@ -87,7 +87,6 @@ export function ExamResultClient({ attemptId, company }: { attemptId: string; co
         subtitle={`${data.config.title} — Thí sinh: ${data.user.fullName}`}
       />
 
-      {/* Score Banner */}
       <Card className={data.passed ? "border-emerald-300 bg-emerald-50/40" : "border-red-300 bg-red-50/40"}>
         <CardContent className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -125,7 +124,6 @@ export function ExamResultClient({ attemptId, company }: { attemptId: string; co
         </CardContent>
       </Card>
 
-      {/* Category Breakdown */}
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-base">Tỷ lệ đúng theo nhóm hệ thống</CardTitle>
@@ -153,7 +151,6 @@ export function ExamResultClient({ attemptId, company }: { attemptId: string; co
         </CardContent>
       </Card>
 
-      {/* Detailed Answers */}
       <div className="space-y-3">
         <h2 className="text-base font-bold text-slate-900">Chi tiết bài làm</h2>
         {data.answers.map((a) => (

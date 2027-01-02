@@ -207,7 +207,7 @@ export function JdClient({
 
   if (loading) {
     return (
-      <div className="flex min-h-[260px] items-center justify-center text-slate-500">
+      <div className="flex min-h-panel-sm items-center justify-center text-slate-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" />
         Đang tải mô tả công việc...
       </div>
@@ -253,7 +253,6 @@ export function JdClient({
 
         <TabsContent value="jd">
           <div className="grid gap-4 lg:grid-cols-12">
-            {/* JD Selector List */}
             <Card className="no-print lg:sticky lg:top-16 lg:col-span-3 lg:self-start">
           <CardHeader className="pb-2">
             <CardTitle className="text-sm">Danh mục chức danh</CardTitle>
@@ -292,7 +291,6 @@ export function JdClient({
           </CardContent>
         </Card>
 
-        {/* JD Content */}
         <div className="lg:col-span-9">
           {!current ? (
             <Card>
@@ -352,9 +350,8 @@ export function JdClient({
                   </Alert>
                 )}
 
-                {/* Visual 6-step Hyundai process stepper for CVDV */}
                 {current.processSteps && current.processSteps.steps.length > 0 && (
-                  <div className="space-y-3 rounded-2xl border border-[#C7D1F0]/85 bg-[#F4F8FB] p-4">
+                  <div className="space-y-3 rounded-2xl border border-brand-border/85 bg-[#F4F8FB] p-4">
                     <h3 className="text-sm font-bold uppercase tracking-wide text-primary">
                       {current.processSteps.title}
                     </h3>
@@ -377,7 +374,6 @@ export function JdClient({
                   </div>
                 )}
 
-                {/* Duties list */}
                 <div className="space-y-2.5">
                   <h3 className="text-sm font-bold uppercase tracking-wide text-slate-800">
                     Nhiệm vụ &amp; Trách nhiệm chính
@@ -394,7 +390,6 @@ export function JdClient({
                   </ol>
                 </div>
 
-                {/* Ack Bar */}
                 <div className="no-print flex flex-col gap-3 rounded-lg border bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
                   {employees.length === 0 ? (
                     <p className="text-sm text-slate-600">
@@ -443,7 +438,6 @@ export function JdClient({
         {guideSlot && <TabsContent value="guide">{guideSlot}</TabsContent>}
       </Tabs>
 
-      {/* Create/Edit Modal */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
@@ -504,7 +498,6 @@ export function JdClient({
         </DialogContent>
       </Dialog>
 
-      {/* Version History */}
       <Dialog open={historyOpen} onOpenChange={setHistoryOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
@@ -525,7 +518,6 @@ export function JdClient({
         </DialogContent>
       </Dialog>
 
-      {/* Ack List */}
       <Dialog open={acksOpen} onOpenChange={setAcksOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>

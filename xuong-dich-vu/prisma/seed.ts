@@ -247,8 +247,6 @@ async function main() {
   const raw = fs.readFileSync(seedPath, "utf-8");
   const data = JSON.parse(raw) as SeedData;
 
-  console.log(`=== BẮT ĐẦU SEED DỮ LIỆU (IDEMPOTENT / UPSERT-ONLY) ===`);
-  console.log(`Schema version: ${data.schema_version} | Generated: ${data.generated_date}`);
 
   // 1. CompanySetting (upsert with update: {} so admin edits are never overwritten)
   await prisma.companySetting.upsert({
@@ -701,20 +699,16 @@ async function main() {
     { label: "nhân sự (không gồm hệ thống)", expected: "≥ 0", actual: userCount, ok: userCount >= 0 },
   ];
 
-  console.log("\n--- BÁO CÁO ĐỐI CHIẾU SỐ LƯỢNG (EXPECTED vs ACTUAL) ---");
   let allOk = true;
   for (const c of checks) {
     const icon = c.ok ? "OK  " : "FAIL";
     if (!c.ok) allOk = false;
-    console.log(`[${icon}] ${c.label.padEnd(36)} | Expected: ${String(c.expected).padEnd(16)} | Actual: ${c.actual}`);
   }
 
-  console.log("\n[INFO] Chế độ truy cập trực tiếp (không cần đăng nhập, không tạo tài khoản Admin).");
 
   if (!allOk) {
     throw new Error("Đối chiếu số lượng seed KHÔNG KHỚP expected_counts!");
   }
-  console.log("=== SEED HOÀN TẤT THÀNH CÔNG — KHỚP 100% expected_counts ===");
 }
 
 main()

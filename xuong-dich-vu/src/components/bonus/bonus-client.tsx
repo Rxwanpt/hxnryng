@@ -123,17 +123,14 @@ export function BonusClient({ user, company }: { user: SessionUser; company: Com
     note: "",
   });
 
-  // Manual adjustment modal
   const [adjLine, setAdjLine] = useState<BonusLine | null>(null);
   const [adjAmount, setAdjAmount] = useState("0");
   const [adjReason, setAdjReason] = useState("");
 
-  // Rules tab
   const [primaryRules, setPrimaryRules] = useState<Array<BonusRule & { ratePct: number }>>([]);
   const [secondaryRules, setSecondaryRules] = useState<Array<BonusRule & { ratePct: number }>>([]);
   const [savingRules, setSavingRules] = useState(false);
 
-  // Fund tab
   const [fundYear, setFundYear] = useState<string>(String(year));
   const [fund, setFund] = useState<{ totalIn: number; totalOut: number; balance: number; entries: FundEntry[] }>({
     totalIn: 0,
@@ -880,7 +877,6 @@ export function BonusClient({ user, company }: { user: SessionUser; company: Com
         </TabsContent>
       </Tabs>
 
-      {/* Manual adjustment modal */}
       <Dialog open={Boolean(adjLine)} onOpenChange={(v) => !v && setAdjLine(null)}>
         <DialogContent className="max-w-md">
           <DialogHeader>
@@ -906,7 +902,6 @@ export function BonusClient({ user, company }: { user: SessionUser; company: Com
         </DialogContent>
       </Dialog>
 
-      {/* Fund manual entry modal */}
       <Dialog open={fundModalOpen} onOpenChange={setFundModalOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>

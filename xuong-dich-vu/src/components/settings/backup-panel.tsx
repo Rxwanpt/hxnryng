@@ -164,7 +164,6 @@ export function BackupPanel({ canRestore }: { canRestore: boolean }) {
 
   return (
     <div className="space-y-4">
-      {/* Unified Clean Header & Actions Card */}
       <Card>
         <CardContent className="space-y-4 p-5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
@@ -174,7 +173,7 @@ export function BackupPanel({ canRestore }: { canRestore: boolean }) {
                 <h2 className="text-sm font-semibold text-slate-900">
                   Tự động sao lưu đang hoạt động
                 </h2>
-                <Badge variant="secondary" className="text-[11px] font-medium">
+                <Badge variant="secondary" className="text-2xs font-medium">
                   7 ngày · tối đa 60 mốc
                 </Badge>
               </div>
@@ -240,7 +239,7 @@ export function BackupPanel({ canRestore }: { canRestore: boolean }) {
               onClick={() => !checking && fileInputRef.current?.click()}
               className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg border border-dashed px-4 py-3 transition-colors ${
                 dragOver
-                  ? "border-primary bg-[#EEF4F8]/85"
+                  ? "border-primary bg-brand-soft-alt/85"
                   : "border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-50"
               }`}
             >
@@ -256,7 +255,7 @@ export function BackupPanel({ canRestore }: { canRestore: boolean }) {
                       ? filename
                       : "Kéo thả tệp sao lưu vào đây hoặc bấm để chọn từ máy"}
                   </p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-2xs text-slate-500">
                     Hệ thống tự kiểm tra hợp lệ và tạo bản dự phòng trước khi khôi phục.
                   </p>
                 </div>
@@ -327,7 +326,7 @@ export function BackupPanel({ canRestore }: { canRestore: boolean }) {
                       .map((d, idx) => (
                         <tr key={d.table}>
                           <td className="p-1.5 text-center tabular-nums text-slate-500">{idx + 1}</td>
-                          <td className="p-1.5 font-mono text-[11px]">{d.table}</td>
+                          <td className="p-1.5 font-mono text-2xs">{d.table}</td>
                           <td className="p-1.5 text-right tabular-nums">{d.currentCount}</td>
                           <td className="p-1.5 text-right tabular-nums">{d.backupCount}</td>
                           <td className="p-1.5 text-right tabular-nums text-emerald-700">{d.added || "—"}</td>
@@ -342,7 +341,6 @@ export function BackupPanel({ canRestore }: { canRestore: boolean }) {
         </CardContent>
       </Card>
 
-      {/* Snapshot History Table */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-2 pb-3">
           <div>

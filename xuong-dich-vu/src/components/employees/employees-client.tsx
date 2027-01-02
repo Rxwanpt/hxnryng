@@ -79,7 +79,6 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
   const [filterStatus, setFilterStatus] = useState("ALL");
   const [filterBlock, setFilterBlock] = useState("ALL");
 
-  // Form modal
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<EmployeeRow | null>(null);
   const [saving, setSaving] = useState(false);
@@ -96,10 +95,8 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
     note: "",
   });
 
-  // Soft delete
   const [deleteTarget, setDeleteTarget] = useState<EmployeeRow | null>(null);
 
-  // Import modal
   const [importOpen, setImportOpen] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importing, setImporting] = useState(false);
@@ -249,7 +246,6 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
 
   return (
     <div className="space-y-3">
-      {/* Single flat toolbar: filters + actions */}
       <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
         <div className="grid flex-1 gap-2 sm:grid-cols-2 lg:flex lg:flex-wrap lg:items-center">
           <div className="relative lg:w-60">
@@ -258,11 +254,11 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
               placeholder="Tìm họ tên, SĐT, email..."
               value={q}
               onChange={(e) => setQ(e.target.value)}
-              className="h-9 bg-white pl-8 text-[13px]"
+              className="h-9 bg-white pl-8 text-body-sm"
             />
           </div>
           <Select value={filterPos} onValueChange={setFilterPos}>
-            <SelectTrigger className="h-9 bg-white text-[13px] lg:w-44">
+            <SelectTrigger className="h-9 bg-white text-body-sm lg:w-44">
               <SelectValue placeholder="Chức danh" />
             </SelectTrigger>
             <SelectContent>
@@ -275,7 +271,7 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
             </SelectContent>
           </Select>
           <Select value={filterBlock} onValueChange={setFilterBlock}>
-            <SelectTrigger className="h-9 bg-white text-[13px] lg:w-36">
+            <SelectTrigger className="h-9 bg-white text-body-sm lg:w-36">
               <SelectValue placeholder="Khối" />
             </SelectTrigger>
             <SelectContent>
@@ -286,7 +282,7 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
             </SelectContent>
           </Select>
           <Select value={filterStatus} onValueChange={setFilterStatus}>
-            <SelectTrigger className="h-9 bg-white text-[13px] lg:w-36">
+            <SelectTrigger className="h-9 bg-white text-body-sm lg:w-36">
               <SelectValue placeholder="Trạng thái" />
             </SelectTrigger>
             <SelectContent>
@@ -329,7 +325,6 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
         )}
       </div>
 
-      {/* Table */}
       <Card>
         <CardContent className="p-0">
           {loading ? (
@@ -422,7 +417,6 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
         </CardContent>
       </Card>
 
-      {/* Create/Edit Modal */}
       <Dialog open={formOpen} onOpenChange={setFormOpen}>
         <DialogContent className="max-w-xl">
           <DialogHeader>
@@ -542,7 +536,6 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
         </DialogContent>
       </Dialog>
 
-      {/* Import Modal */}
       <Dialog open={importOpen} onOpenChange={setImportOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
@@ -570,7 +563,7 @@ export function EmployeesClient({ actor, positions }: { actor: SessionUser; posi
                 <p className="truncate text-xs font-medium text-slate-800">
                   {importFile ? importFile.name : "Bấm để chọn tệp Excel hoặc CSV từ máy"}
                 </p>
-                <p className="text-[11px] text-slate-500">Hỗ trợ định dạng .xlsx, .csv</p>
+                <p className="text-2xs text-slate-500">Hỗ trợ định dạng .xlsx, .csv</p>
               </div>
               <input
                 type="file"

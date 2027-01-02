@@ -267,7 +267,7 @@ export function RoundDetailClient({
 
   if (loading || !round) {
     return (
-      <div className="flex min-h-[300px] items-center justify-center text-slate-500">
+      <div className="flex min-h-panel-md items-center justify-center text-slate-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Đang tải biên bản...
       </div>
     );
@@ -300,7 +300,6 @@ export function RoundDetailClient({
         subtitle={`${round.title}${round.approvedAt || round.updatedAt || round.createdAt ? ` — Ngày lập: ${formatDate(round.approvedAt ?? round.updatedAt ?? round.createdAt ?? null)}` : ""}`}
       />
 
-      {/* Subject & Summary */}
       <Card>
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -334,7 +333,6 @@ export function RoundDetailClient({
           </div>
         </CardHeader>
         <CardContent className="grid gap-3 sm:grid-cols-3">
-          {/* Theory snapshot */}
           <div className="rounded-lg border bg-slate-50 p-3.5">
             <p className="text-xs font-semibold text-slate-600">1. Điểm thi lý thuyết</p>
             <p className="mt-1 text-2xl font-bold tabular-nums text-primary">
@@ -365,7 +363,6 @@ export function RoundDetailClient({
             )}
           </div>
 
-          {/* Checklist snapshot */}
           <div className="rounded-lg border bg-slate-50 p-3.5">
             <div className="flex items-center justify-between">
               <p className="text-xs font-semibold text-slate-600">2. Checklist kỹ năng</p>
@@ -391,7 +388,6 @@ export function RoundDetailClient({
             )}
           </div>
 
-          {/* Practical Avg */}
           <div className="rounded-lg border bg-blue-50/60 p-3.5">
             <p className="text-xs font-semibold text-blue-900">3. Thực hành trung bình ({round.evaluations.length} giám khảo)</p>
             <p className="mt-1 text-2xl font-bold tabular-nums text-blue-800">
@@ -404,7 +400,6 @@ export function RoundDetailClient({
         </CardContent>
       </Card>
 
-      {/* Radar & Multi-evaluator summary */}
       {round.evaluations.length > 0 && (
         <div className="grid gap-4 lg:grid-cols-12">
           <Card className="lg:col-span-6">
@@ -447,7 +442,6 @@ export function RoundDetailClient({
         </div>
       )}
 
-      {/* Evaluator Rubric Form */}
       {canEval && (
         <Card className="print-break-inside-avoid">
           <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -536,7 +530,6 @@ export function RoundDetailClient({
         </Card>
       )}
 
-      {/* Committee Decision */}
       <Card className="print-break-inside-avoid border-primary/30">
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">

@@ -9,7 +9,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-gradient-to-b from-[#547E98] to-[#1E2B7B] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_3px_rgba(30, 43, 123,0.32),0_4px_12px_-2px_rgba(30, 43, 123,0.2)] hover:from-[#1E2B7B] hover:to-[#16205E]",
+          "bg-gradient-to-b from-[#547E98] to-brand text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_1px_3px_rgba(30, 43, 123,0.32),0_4px_12px_-2px_rgba(30, 43, 123,0.2)] hover:from-brand hover:to-brand-hover",
         destructive:
           "bg-gradient-to-b from-rose-600 to-rose-700 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18),0_1px_2px_rgba(190,18,60,0.25)] hover:from-rose-700 hover:to-rose-800",
         outline:
@@ -24,7 +24,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-9 px-4 py-2",
-        sm: "h-8 rounded-lg px-3 text-[13px]",
+        sm: "h-8 rounded-lg px-3 text-body-sm",
         lg: "h-10 rounded-xl px-6 text-base",
         icon: "h-9 w-9",
       },

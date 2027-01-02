@@ -45,7 +45,6 @@ export function useAutosave<T>({ onSave, delayMs = 800, enabled = true, storageK
         try {
           window.localStorage.removeItem(storageKey);
         } catch {
-          // ignore storage quota errors
         }
       }
       setLastSavedAt(new Date());
@@ -79,7 +78,6 @@ export function useAutosave<T>({ onSave, delayMs = 800, enabled = true, storageK
         try {
           window.localStorage.setItem(storageKey, JSON.stringify({ payload, savedAt: Date.now() }));
         } catch {
-          // ignore
         }
       }
       if (typeof navigator !== "undefined" && !navigator.onLine) {

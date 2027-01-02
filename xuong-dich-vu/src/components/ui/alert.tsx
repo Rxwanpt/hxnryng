@@ -8,7 +8,7 @@ const alertVariants = cva("relative w-full rounded-xl border px-4 py-3 text-sm",
       default: "bg-slate-50/80 text-slate-900 border-slate-200/80",
       destructive: "border-rose-200/75 bg-rose-50/80 text-rose-900",
       warning: "border-amber-200/75 bg-amber-50/75 text-amber-950",
-      info: "border-[#C7D1F0] bg-[#EEF4F8]/85 text-[#1E2B7B]",
+      info: "border-brand-border bg-brand-soft-alt/85 text-brand",
       success: "border-emerald-200/75 bg-emerald-50/75 text-emerald-950",
     },
   },
@@ -30,7 +30,7 @@ const AlertTitle = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<H
 AlertTitle.displayName = "AlertTitle";
 
 const AlertDescription = React.forwardRef<HTMLParagraphElement, React.HTMLAttributes<HTMLParagraphElement>>(
-  ({ className, ...props }, ref) => <div ref={ref} className={cn("text-[13px] leading-relaxed", className)} {...props} />
+  ({ className, ...props }, ref) => <div ref={ref} className={cn("text-body-sm leading-relaxed", className)} {...props} />
 );
 AlertDescription.displayName = "AlertDescription";
 

@@ -251,7 +251,6 @@ export function CreateExamFromFileDialog({
         </DialogHeader>
 
         <form onSubmit={handleSubmit} className="space-y-4">
-          {/* File Dropzone */}
           <div
             onDragOver={(e) => {
               e.preventDefault();
@@ -267,7 +266,7 @@ export function CreateExamFromFileDialog({
             onClick={() => !parsing && fileRef.current?.click()}
             className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border border-dashed px-4 py-3.5 transition-colors ${
               dragOver
-                ? "border-primary bg-[#EEF4F8]/85"
+                ? "border-primary bg-brand-soft-alt/85"
                 : "border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-50"
             }`}
           >
@@ -283,7 +282,7 @@ export function CreateExamFromFileDialog({
                     ? `${filename} (${questions.length} câu hỏi)`
                     : "Kéo thả tệp đề thi vào đây hoặc bấm để chọn từ máy"}
                 </p>
-                <p className="mt-0.5 text-[11px] text-slate-500">
+                <p className="mt-0.5 text-2xs text-slate-500">
                   Hỗ trợ Word (.docx), Excel (.xlsx), CSV (.csv), văn bản (.txt) — tự nhận đáp án in đậm, gạch chân, bôi màu hoặc dòng &quot;Đáp án: ...&quot;
                 </p>
               </div>
@@ -312,7 +311,6 @@ export function CreateExamFromFileDialog({
             />
           </div>
 
-          {/* Sample templates strip */}
           {questions.length === 0 && (
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
               <span>Chưa có mẫu chuẩn?</span>
@@ -356,7 +354,6 @@ export function CreateExamFromFileDialog({
 
           {questions.length > 0 && (
             <>
-              {/* Status summary */}
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-white px-3.5 py-2.5 text-xs">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="info">{FORMAT_LABELS[format] ?? format}</Badge>
@@ -373,7 +370,6 @@ export function CreateExamFromFileDialog({
                 </div>
               </div>
 
-              {/* Exam Config */}
               <div className="grid gap-3 sm:grid-cols-4">
                 <div className="space-y-1 sm:col-span-2">
                   <Label className="text-xs">Tên đợt thi *</Label>
@@ -458,7 +454,6 @@ export function CreateExamFromFileDialog({
                 </label>
               </div>
 
-              {/* Participants */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <Label className="text-xs">Thí sinh tham gia ({participantIds.length}/{technicians.length})</Label>
@@ -507,7 +502,6 @@ export function CreateExamFromFileDialog({
                 )}
               </div>
 
-              {/* Preview Questions */}
               <div className="space-y-1.5">
                 <Label className="text-xs">
                   Xem trước câu hỏi ({questions.length} câu — bấm vào phương án để chọn/đổi đáp án đúng)
@@ -558,7 +552,7 @@ export function CreateExamFromFileDialog({
                                 }`}
                               >
                                 <span
-                                  className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded text-[10px] font-bold ${
+                                  className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded text-3xs font-bold ${
                                     isAns ? "bg-emerald-600 text-white" : "bg-slate-200 text-slate-700"
                                   }`}
                                 >
@@ -570,7 +564,7 @@ export function CreateExamFromFileDialog({
                           })}
                         </div>
                         {q.explanation && (
-                          <p className="mt-1.5 text-[11px] text-slate-500">
+                          <p className="mt-1.5 text-2xs text-slate-500">
                             <strong>Giải thích:</strong> {q.explanation}
                           </p>
                         )}

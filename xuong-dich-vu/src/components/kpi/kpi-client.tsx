@@ -141,13 +141,11 @@ export function KpiClient({
   const [kpiConfig, setKpiConfig] = useState<KpiConfigJson | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Active sheet editor
   const [activeSheet, setActiveSheet] = useState<KpiSheetDetail | null>(null);
   const [loadingDetail, setLoadingDetail] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<KpiSheetSummaryRow | null>(null);
   const [expandedNotes, setExpandedNotes] = useState<Record<string, boolean>>({});
 
-  // Create modals
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulkCopyPrev, setBulkCopyPrev] = useState(true);
   const [singleOpen, setSingleOpen] = useState(false);
@@ -158,7 +156,6 @@ export function KpiClient({
   });
   const [creating, setCreating] = useState(false);
 
-  // Templates tab
   const [templates, setTemplates] = useState<KpiTemplate[]>([]);
   const [editingTpl, setEditingTpl] = useState<KpiTemplate | null>(null);
   const [savingTpl, setSavingTpl] = useState(false);
@@ -700,7 +697,7 @@ export function KpiClient({
                     <TableHeader>
                       <TableRow>
                         <TableHead className="w-12 text-center">STT</TableHead>
-                        <TableHead className="min-w-[220px]">Chỉ tiêu KPI</TableHead>
+                        <TableHead className="min-w-col-lg">Chỉ tiêu KPI</TableHead>
                         <TableHead className="w-20">ĐVT</TableHead>
                         <TableHead className="w-20 text-right">Trọng số</TableHead>
                         <TableHead className="w-32">Kế hoạch</TableHead>
@@ -708,7 +705,7 @@ export function KpiClient({
                         <TableHead className="w-20 text-right">% Đạt</TableHead>
                         <TableHead className="w-20 text-right">Điểm</TableHead>
                         <TableHead className="w-28">Xếp loại</TableHead>
-                        <TableHead className="min-w-[160px]">Ghi chú</TableHead>
+                        <TableHead className="min-w-col-sm">Ghi chú</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -746,7 +743,7 @@ export function KpiClient({
                             <div className="flex items-start gap-1.5">
                               <span
                                 title={item.direction === "HIGHER_IS_BETTER" ? "Càng cao càng tốt" : "Càng thấp càng tốt"}
-                                className={`mt-0.5 inline-flex h-4 w-4 shrink-0 cursor-help items-center justify-center rounded text-[11px] font-bold ${
+                                className={`mt-0.5 inline-flex h-4 w-4 shrink-0 cursor-help items-center justify-center rounded text-2xs font-bold ${
                                   item.direction === "HIGHER_IS_BETTER"
                                     ? "bg-emerald-100 text-emerald-700"
                                     : "bg-sky-100 text-sky-700"
@@ -755,7 +752,7 @@ export function KpiClient({
                                 {item.direction === "HIGHER_IS_BETTER" ? "↑" : "↓"}
                               </span>
                               <div className="min-w-0">
-                                <p className="text-[13px] font-medium text-slate-900">{item.name}</p>
+                                <p className="text-body-sm font-medium text-slate-900">{item.name}</p>
                                 <p className="text-xs text-slate-500">
                                   {item.group}
                                   {item.unitNote && (
@@ -783,7 +780,7 @@ export function KpiClient({
                               placeholder="—"
                             />
                             {isMoney && item.targetValue !== null && (
-                              <p className="mt-0.5 text-right text-[11px] tabular-nums text-slate-500">
+                              <p className="mt-0.5 text-right text-2xs tabular-nums text-slate-500">
                                 {item.targetValue.toLocaleString("vi-VN")}
                               </p>
                             )}
@@ -802,7 +799,7 @@ export function KpiClient({
                               placeholder="—"
                             />
                             {isMoney && item.actualValue !== null && (
-                              <p className="mt-0.5 text-right text-[11px] tabular-nums text-slate-500">
+                              <p className="mt-0.5 text-right text-2xs tabular-nums text-slate-500">
                                 {item.actualValue.toLocaleString("vi-VN")}
                               </p>
                             )}
@@ -868,7 +865,6 @@ export function KpiClient({
           )}
         </TabsContent>
 
-        {/* TEMPLATES TAB */}
         <TabsContent value="templates" className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap gap-2">
@@ -1076,7 +1072,6 @@ export function KpiClient({
         </TabsContent>
       </Tabs>
 
-      {/* Bulk Create Modal */}
       <Dialog open={bulkOpen} onOpenChange={setBulkOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
@@ -1101,7 +1096,6 @@ export function KpiClient({
         </DialogContent>
       </Dialog>
 
-      {/* Single Create Modal */}
       <Dialog open={singleOpen} onOpenChange={setSingleOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>
@@ -1173,7 +1167,6 @@ export function KpiClient({
         </DialogContent>
       </Dialog>
 
-      {/* New Template Modal */}
       <Dialog open={newTplOpen} onOpenChange={setNewTplOpen}>
         <DialogContent className="max-w-sm">
           <DialogHeader>

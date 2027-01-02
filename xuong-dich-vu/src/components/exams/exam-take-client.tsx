@@ -122,7 +122,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
       }
       setSyncState(queueRef.current.size > 0 ? "saving" : "synced");
     } catch {
-      // Restore unsent updates without overwriting newer changes
       for (const item of batch) {
         if (!queueRef.current.has(item.answerId)) {
           queueRef.current.set(item.answerId, item);
@@ -148,7 +147,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
     [flushQueue, persistQueue]
   );
 
-  // Load attempt from server & merge any local offline queue
   useEffect(() => {
     (async () => {
       setLoading(true);
@@ -169,7 +167,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
         setRemainingSec(Math.max(0, Math.ceil((expiresMsRef.current - serverNowMs) / 1000)));
         setTabSwitches(att.tabSwitchCount);
 
-        // Merge any offline queued answers (IndexedDB with localStorage fallback)
         let merged = att.answers;
         try {
           const pending = await loadOfflineQueue<QueuedUpdate[]>(queueKey);
@@ -187,7 +184,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
             });
           }
         } catch {
-          // ignore
         }
 
         setAttempt(att);
@@ -227,7 +223,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
     [attemptId, queueKey, router, submitting]
   );
 
-  // Server-synced countdown timer
   useEffect(() => {
     if (!attempt || attempt.status !== "IN_PROGRESS") return;
     const interval = setInterval(() => {
@@ -242,7 +237,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
     return () => clearInterval(interval);
   }, [attempt, handleSubmit]);
 
-  // Online / periodic sync + beforeunload
   useEffect(() => {
     const onOnline = () => void flushQueue();
     const onOffline = () => {
@@ -268,7 +262,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
     };
   }, [flushQueue]);
 
-  // Track tab switches
   useEffect(() => {
     if (!attempt?.config.trackTabSwitches) return;
     const onVisChange = () => {
@@ -284,7 +277,7 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
 
   if (loading || !attempt) {
     return (
-      <div className="flex min-h-[360px] items-center justify-center text-slate-500">
+      <div className="flex min-h-panel-lg items-center justify-center text-slate-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" />
         Đang chuẩn bị đề thi...
       </div>
@@ -294,7 +287,7 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
   const current = answers[currentIdx];
   if (!current) {
     return (
-      <div className="flex min-h-[300px] flex-col items-center justify-center gap-2 text-center text-sm text-slate-600">
+      <div className="flex min-h-panel-md flex-col items-center justify-center gap-2 text-center text-sm text-slate-600">
         <p>Bài thi không có câu hỏi nào.</p>
       </div>
     );
@@ -317,7 +310,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
 
   return (
     <div className="mx-auto max-w-5xl space-y-4">
-      {/* Sticky Exam Bar */}
       <div className="sticky top-14 z-20 flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-white px-4 py-2.5 shadow-md">
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-slate-900">{attempt.config.title}</p>
@@ -364,7 +356,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-12">
-        {/* Question Card */}
         <Card className="lg:col-span-8">
           <CardContent className="space-y-5 p-5">
             <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
@@ -443,7 +434,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
           </CardContent>
         </Card>
 
-        {/* Question Navigator Grid */}
         <Card className="h-fit lg:sticky lg:top-32 lg:col-span-4">
           <CardContent className="space-y-3 p-4">
             <p className="text-xs font-bold uppercase tracking-wide text-slate-600">Bảng câu hỏi</p>
@@ -486,7 +476,6 @@ export function ExamTakeClient({ attemptId }: { attemptId: string }) {
         </Card>
       </div>
 
-      {/* Confirm Submit Dialog */}
       <Dialog open={confirmOpen} onOpenChange={(v) => !submitting && setConfirmOpen(v)}>
         <DialogContent className="max-w-md">
           <DialogHeader>

@@ -116,7 +116,6 @@ export function SkillsClient({
   const [ref, setRef] = useState<SkillRef | null>(null);
   const [loadingRef, setLoadingRef] = useState(true);
 
-  // Matrix view mode: focus (by level) | table (all 5 levels)
   const [matrixMode, setMatrixMode] = useState<"focus" | "table">("focus");
   const [focusLevel, setFocusLevel] = useState<number>(user.currentLevel ?? 1);
 
@@ -126,7 +125,6 @@ export function SkillsClient({
     setActiveTab(initialTab === "promotion" ? "rounds" : initialTab);
   }, [initialTab]);
 
-  // Checklist
   const [selectedUserId, setSelectedUserId] = useState<string>(
     canSelectOther ? technicians[0]?.id ?? "" : user.id
   );
@@ -138,7 +136,6 @@ export function SkillsClient({
   const progressMapRef = useRef(progressMap);
   progressMapRef.current = progressMap;
 
-  // Rounds
   const [rounds, setRounds] = useState<RoundRow[]>([]);
   const [createOpen, setCreateOpen] = useState(false);
   const [creating, setCreating] = useState(false);
@@ -281,7 +278,7 @@ export function SkillsClient({
 
   if (loadingRef || !ref) {
     return (
-      <div className="flex min-h-[280px] items-center justify-center text-slate-500">
+      <div className="flex min-h-panel items-center justify-center text-slate-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Đang tải dữ liệu khung năng lực...
       </div>
     );
@@ -313,12 +310,12 @@ export function SkillsClient({
           </TabsList>
           <div className="flex flex-wrap items-center gap-2">
             {activeTab === "matrix" && (
-              <div className="inline-flex items-center rounded-xl border border-slate-200/80 bg-white p-0.5 text-xs shadow-[0_1px_2px_rgba(15,23,42,0.03)]">
+              <div className="inline-flex items-center rounded-xl border border-slate-200/80 bg-white p-0.5 text-xs shadow-card-soft">
                 <button
                   type="button"
                   onClick={() => setMatrixMode("focus")}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium transition-colors ${
-                    matrixMode === "focus" ? "bg-[#1E2B7B] text-white" : "text-slate-600 hover:text-slate-900"
+                    matrixMode === "focus" ? "bg-brand text-white" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <Layers className="h-3.5 w-3.5" />
@@ -328,7 +325,7 @@ export function SkillsClient({
                   type="button"
                   onClick={() => setMatrixMode("table")}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 font-medium transition-colors ${
-                    matrixMode === "table" ? "bg-[#1E2B7B] text-white" : "text-slate-600 hover:text-slate-900"
+                    matrixMode === "table" ? "bg-brand text-white" : "text-slate-600 hover:text-slate-900"
                   }`}
                 >
                   <Table2 className="h-3.5 w-3.5" />
@@ -345,7 +342,6 @@ export function SkillsClient({
           </div>
         </div>
 
-        {/* TAB 1: MATRIX */}
         <TabsContent value="matrix" className="space-y-3.5">
           {matrixMode === "focus" && (() => {
             const activeLv =
@@ -355,7 +351,6 @@ export function SkillsClient({
               : 0;
             return (
               <>
-                {/* 5-Level Selector Cards */}
                 <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
                   {ref.competencyLevels.map((lv) => {
                     const active = lv.level === activeLv?.level;
@@ -366,42 +361,41 @@ export function SkillsClient({
                         onClick={() => setFocusLevel(lv.level)}
                         className={`flex flex-col rounded-2xl border p-3.5 text-left transition-all ${
                           active
-                            ? "border-[#1E2B7B] bg-gradient-to-b from-[#EEF4F8] to-white ring-1 ring-[#1E2B7B]/20 shadow-[0_6px_18px_-10px_rgba(30, 43, 123,0.3)]"
+                            ? "border-brand bg-gradient-to-b from-brand-soft-alt to-white ring-1 ring-brand/20 shadow-[0_6px_18px_-10px_rgba(30, 43, 123,0.3)]"
                             : "border-slate-200/80 bg-white hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-sm"
                         }`}
                       >
                         <div className="flex items-center justify-between gap-2">
                           <span
-                            className={`inline-flex rounded-lg px-2 py-0.5 text-[11px] font-semibold ${
+                            className={`inline-flex rounded-lg px-2 py-0.5 text-2xs font-semibold ${
                               active
-                                ? "bg-[#1E2B7B] text-white"
+                                ? "bg-brand text-white"
                                 : "bg-slate-100 text-slate-700"
                             }`}
                           >
                             Bậc {lv.level}
                           </span>
-                          <span className="text-[11px] tabular-nums text-slate-400">
+                          <span className="text-2xs tabular-nums text-slate-400">
                             {ref.skills.filter((s) => s.level === lv.level).length} KN
                           </span>
                         </div>
-                        <p className={`mt-2 text-[13px] font-semibold leading-snug ${active ? "text-[#1E2B7B]" : "text-slate-900"}`}>
+                        <p className={`mt-2 text-body-sm font-semibold leading-snug ${active ? "text-brand" : "text-slate-900"}`}>
                           {lv.title}
                         </p>
-                        <p className="mt-0.5 text-[11.5px] text-slate-500">{lv.experienceRange}</p>
+                        <p className="mt-0.5 text-badge text-slate-500">{lv.experienceRange}</p>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Focused Level Detail Card */}
                 {activeLv && (
                   <Card>
                     <CardHeader className="flex flex-col gap-2 border-b border-slate-100 py-3.5 sm:flex-row sm:items-center sm:justify-between">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="inline-flex rounded-lg bg-[#1E2B7B] px-2.5 py-1 text-xs font-semibold text-white">
+                        <span className="inline-flex rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white">
                           Bậc {activeLv.level}
                         </span>
-                        <CardTitle className="text-[15px]">{activeLv.title}</CardTitle>
+                        <CardTitle className="text-subhead">{activeLv.title}</CardTitle>
                         <Badge variant="secondary" className="text-xs font-normal">
                           {activeLv.experienceRange}
                         </Badge>
@@ -441,7 +435,7 @@ export function SkillsClient({
                             className="grid gap-3 px-5 py-4 transition-colors hover:bg-slate-50/60 md:grid-cols-12 md:items-start"
                           >
                             <div className="flex items-start gap-3 md:col-span-4">
-                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EEF4F8] text-xs font-bold tabular-nums text-[#1E2B7B]">
+                              <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-soft-alt text-xs font-bold tabular-nums text-brand">
                                 {row.order}
                               </span>
                               <p className="text-sm font-semibold leading-snug text-slate-900">
@@ -452,9 +446,9 @@ export function SkillsClient({
                               {clauses.map((clause, i) => (
                                 <li
                                   key={i}
-                                  className="flex items-start gap-2.5 text-[13.5px] leading-relaxed text-slate-700"
+                                  className="flex items-start gap-2.5 text-body leading-relaxed text-slate-700"
                                 >
-                                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1E2B7B]/60" />
+                                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand/60" />
                                   <span>{clause}.</span>
                                 </li>
                               ))}
@@ -476,18 +470,18 @@ export function SkillsClient({
                   <TableHeader>
                     <TableRow className="divide-x divide-slate-100">
                       <TableHead className="sticky left-0 z-10 w-12 bg-slate-50 text-center">STT</TableHead>
-                      <TableHead className="sticky left-12 z-10 min-w-[180px] bg-slate-50 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.08)]">
+                      <TableHead className="sticky left-12 z-10 min-w-col-md bg-slate-50 shadow-sticky-col">
                         Tiêu chí
                       </TableHead>
                       {ref.competencyLevels.map((lv) => (
-                        <TableHead key={lv.level} className="min-w-[240px] py-3">
+                        <TableHead key={lv.level} className="min-w-col-xl py-3">
                           <div className="flex items-center gap-1.5">
-                            <span className="inline-flex rounded-md bg-[#EEF4F8] px-1.5 py-0.5 text-[11px] font-semibold text-[#1E2B7B]">
+                            <span className="inline-flex rounded-md bg-brand-soft-alt px-1.5 py-0.5 text-2xs font-semibold text-brand">
                               Bậc {lv.level}
                             </span>
                             <span className="text-xs font-semibold text-slate-900">{lv.title}</span>
                           </div>
-                          <p className="mt-0.5 text-[11px] font-normal text-slate-500">{lv.experienceRange}</p>
+                          <p className="mt-0.5 text-2xs font-normal text-slate-500">{lv.experienceRange}</p>
                         </TableHead>
                       ))}
                     </TableRow>
@@ -498,7 +492,7 @@ export function SkillsClient({
                         <TableCell className="sticky left-0 z-10 bg-white align-top pt-3.5 text-center text-xs tabular-nums text-slate-500">
                           {row.order}
                         </TableCell>
-                        <TableCell className="sticky left-12 z-10 bg-white align-top pt-3.5 text-[13px] font-semibold text-slate-900 shadow-[2px_0_4px_-2px_rgba(15,23,42,0.08)]">
+                        <TableCell className="sticky left-12 z-10 bg-white align-top pt-3.5 text-body-sm font-semibold text-slate-900 shadow-sticky-col">
                           {row.criterion}
                         </TableCell>
                         {ref.competencyLevels.map((lv) => {
@@ -507,7 +501,7 @@ export function SkillsClient({
                             <TableCell key={lv.level} className="align-top py-3.5">
                               <ul className="space-y-1.5">
                                 {clauses.map((c, i) => (
-                                  <li key={i} className="flex items-start gap-2 text-[12.5px] leading-relaxed text-slate-700">
+                                  <li key={i} className="flex items-start gap-2 text-caption leading-relaxed text-slate-700">
                                     <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-400" />
                                     <span>{c}.</span>
                                   </li>
@@ -525,7 +519,6 @@ export function SkillsClient({
           )}
         </TabsContent>
 
-        {/* TAB 2: CHECKLIST 51 SKILLS */}
         <TabsContent value="checklist" className="space-y-4">
           {canSelectOther && technicians.length === 0 ? (
             <Card>
@@ -591,7 +584,6 @@ export function SkillsClient({
             />
           </div>
 
-          {/* 5 level progress selector cards */}
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
             {levelStats.map((st) => (
               <button
@@ -662,7 +654,7 @@ export function SkillsClient({
                           {(
                             [
                               { v: "NOT_MET", label: "Chưa đạt", cls: "bg-red-600 text-white" },
-                              { v: "IN_PROGRESS", label: "Đang rèn", cls: "bg-[#1E2B7B] text-white" },
+                              { v: "IN_PROGRESS", label: "Đang rèn", cls: "bg-brand text-white" },
                               { v: "ACHIEVED", label: "Đã đạt", cls: "bg-emerald-600 text-white" },
                             ] as const
                           ).map((opt) => (
@@ -697,7 +689,6 @@ export function SkillsClient({
           )}
         </TabsContent>
 
-        {/* TAB 3: PRACTICAL ROUNDS & PROMOTION */}
         <TabsContent value="rounds" className="space-y-4">
           <div className="grid gap-3 md:grid-cols-5">
             {ref.rubricMeta.level_conversion_bands.map((b, i) => (
@@ -784,7 +775,6 @@ export function SkillsClient({
         </TabsContent>
       </Tabs>
 
-      {/* Create Round Modal */}
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="max-w-md">
           <DialogHeader>

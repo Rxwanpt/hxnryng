@@ -31,9 +31,7 @@ export function suggestExamTitleFromFilename(filename: string): string {
   return base.charAt(0).toUpperCase() + base.slice(1);
 }
 
-// ============================================================================
 // ZIP / DOCX XML EXTRACTION (zero external dependencies)
-// ============================================================================
 
 function extractZipEntry(buf: Buffer, targetName: string): Buffer | null {
   // Locate End of Central Directory (EOCD) signature 0x06054b50 from end
@@ -185,10 +183,6 @@ function extractDocxContent(buf: Buffer): { lines: RichLine[]; tableRows: string
 
   return { lines, tableRows };
 }
-
-// ============================================================================
-// FLEXIBLE TEXT / DOCX EXAM PARSER
-// ============================================================================
 
 function normalizeAnswerKey(raw: string): AnswerKey | null {
   const m = raw.toUpperCase().match(/\b([ABCD])\b/) ?? raw.toUpperCase().match(/^[^A-Z]*([ABCD])/);
@@ -447,10 +441,6 @@ export function parseRichLinesToQuestions(rawLines: RichLine[]): {
   return { questions, warnings };
 }
 
-// ============================================================================
-// FLEXIBLE TABLE / EXCEL / CSV PARSER
-// ============================================================================
-
 function cellToString(val: unknown): string {
   if (val === null || val === undefined) return "";
   if (typeof val === "object") {
@@ -593,10 +583,6 @@ export function parseMatrixRowsToQuestions(rows: string[][]): {
 
   return { questions, warnings };
 }
-
-// ============================================================================
-// MAIN ENTRY POINT
-// ============================================================================
 
 export async function parseExamFile(filename: string, arrayBuffer: ArrayBuffer): Promise<ParsedExamFileResult> {
   const lower = filename.toLowerCase();

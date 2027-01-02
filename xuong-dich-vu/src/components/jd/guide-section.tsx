@@ -35,7 +35,7 @@ export function GuideSection({
                 </span>
                 <Icon className="h-4 w-4 text-slate-400 group-hover:text-primary" />
               </div>
-              <p className="text-[13px] font-semibold text-slate-900">{c.title}</p>
+              <p className="text-body-sm font-semibold text-slate-900">{c.title}</p>
               <p className="mt-0.5 text-xs text-slate-500">{c.desc}</p>
             </Link>
           );
@@ -113,7 +113,7 @@ export function GuideSection({
         </Card>
       </div>
 
-      <details className="rounded-lg border bg-white px-4 py-3 text-[13px]">
+      <details className="rounded-lg border bg-white px-4 py-3 text-body-sm">
         <summary className="flex cursor-pointer list-none items-center justify-between font-medium text-slate-800">
           <span>Quy ước KPI gốc &amp; khuyến nghị</span>
           <ChevronDown className="h-4 w-4 text-slate-400" />

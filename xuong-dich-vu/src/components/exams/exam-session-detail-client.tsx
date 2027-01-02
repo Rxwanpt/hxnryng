@@ -138,7 +138,7 @@ export function ExamSessionDetailClient({
 
   if (loading || !session) {
     return (
-      <div className="flex min-h-[260px] items-center justify-center text-slate-500">
+      <div className="flex min-h-panel-sm items-center justify-center text-slate-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" /> Đang tải...
       </div>
     );
@@ -288,7 +288,7 @@ export function ExamSessionDetailClient({
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="h-6 shrink-0 px-2 text-[11px]"
+                      className="h-6 shrink-0 px-2 text-2xs"
                       onClick={() => void handleStartExam(u.id)}
                     >
                       <Play className="h-3 w-3" /> Vào thi

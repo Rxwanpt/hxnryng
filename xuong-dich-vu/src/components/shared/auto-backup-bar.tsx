@@ -85,7 +85,6 @@ export function AutoBackupBar() {
       const cached = localStorage.getItem(SNAPSHOT_META_KEY);
       if (cached) setLastSavedAt(cached);
     } catch {
-      // ignore storage restrictions
     }
   }, []);
 
@@ -95,7 +94,6 @@ export function AutoBackupBar() {
     try {
       localStorage.setItem(SNAPSHOT_META_KEY, iso);
     } catch {
-      // ignore
     }
   }, []);
 
@@ -120,7 +118,6 @@ export function AutoBackupBar() {
           }
         }
       } catch {
-        // silent background check
       } finally {
         inFlightRef.current = false;
         setSyncing(false);
@@ -143,7 +140,6 @@ export function AutoBackupBar() {
     }
   }, [persistLastSaved]);
 
-  // Initial baseline check + periodic 3-minute auto-backup + save on tab hide/leave
   useEffect(() => {
     void triggerAutoBackup("Tự động sao lưu");
 
@@ -193,7 +189,6 @@ export function AutoBackupBar() {
     };
   }, [triggerAutoBackup, loadSnapshots, persistLastSaved, open]);
 
-  // Silent debounced auto-backup check when switching pages (captures edits cleanly)
   useEffect(() => {
     if (!mountedRef.current) {
       mountedRef.current = true;
@@ -303,7 +298,7 @@ export function AutoBackupBar() {
         type="button"
         onClick={handleOpenModal}
         title="Tự động sao lưu & Khôi phục 7 ngày"
-        className="inline-flex h-8 items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3 text-xs font-medium text-slate-700 shadow-[0_1px_2px_rgba(15,23,42,0.03)] transition-all hover:border-[#C7D1F0] hover:bg-[#F3F8FB] hover:text-[#1E2B7B]"
+        className="inline-flex h-8 items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3 text-xs font-medium text-slate-700 shadow-card-soft transition-all hover:border-brand-border hover:bg-surface-row-hover hover:text-brand"
       >
         {syncing ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin text-primary" />
@@ -412,11 +407,11 @@ export function AutoBackupBar() {
                               <span className="text-xs font-semibold text-slate-900">
                                 {s.note || meta.label}
                               </span>
-                              <Badge variant={meta.variant} className="text-[10px]">
+                              <Badge variant={meta.variant} className="text-3xs">
                                 {meta.label}
                               </Badge>
                             </div>
-                            <p className="mt-0.5 text-[11px] text-slate-500 tabular-nums">
+                            <p className="mt-0.5 text-2xs text-slate-500 tabular-nums">
                               {formatDateTime(s.createdAt)} · {summarizeSnapshotCounts(s.recordCountsJson)}
                             </p>
                           </div>

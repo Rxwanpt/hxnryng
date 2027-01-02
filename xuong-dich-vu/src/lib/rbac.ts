@@ -27,8 +27,8 @@ export const ROLE_LABELS: Record<RbacRole, string> = {
 };
 
 export const ROLE_BADGE_CLASSES: Record<RbacRole, string> = {
-  ADMIN: "bg-[#1E2B7B] text-white border-[#1E2B7B]",
-  DIRECTOR: "bg-[#EEF4F8] text-[#1E2B7B] border-[#C7D1F0]",
+  ADMIN: "bg-brand text-white border-brand",
+  DIRECTOR: "bg-brand-soft-alt text-brand border-brand-border",
   HR_ACCOUNTING: "bg-emerald-50/90 text-emerald-800 border-emerald-200/80",
   FOREMAN: "bg-slate-100 text-slate-800 border-slate-300/80",
   STAFF: "bg-zinc-50 text-zinc-700 border-zinc-200",

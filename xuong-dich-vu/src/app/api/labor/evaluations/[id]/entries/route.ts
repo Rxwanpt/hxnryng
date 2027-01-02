@@ -99,7 +99,6 @@ export async function PUT(request: Request, context: { params: Promise<{ id: str
         };
       }
 
-      // CHECKLIST_REPEATABLE
       const sub = options.find((o) => o.code === e.subItemCode);
       if (!sub) throw new ApiError(`Lỗi con không hợp lệ cho mục ${reg.order}.`, 400);
       if (!evaluation.allowRepeatSnapshot) {

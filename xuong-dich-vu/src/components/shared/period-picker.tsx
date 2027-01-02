@@ -29,7 +29,7 @@ export function PeriodPicker({
     <div className={compact ? "flex items-center gap-1" : "flex flex-wrap items-center gap-2"}>
       <Select value={String(month)} onValueChange={(v) => onChange(year, Number(v))}>
         <SelectTrigger
-          className={compact ? "h-8 w-[68px] bg-white px-2 text-xs font-medium sm:w-[96px] sm:px-2.5" : "w-[116px] bg-white"}
+          className={compact ? "h-8 w-sidebar-collapsed bg-white px-2 text-xs font-medium sm:w-[96px] sm:px-2.5" : "w-[116px] bg-white"}
           aria-label="Chọn tháng"
         >
           <SelectValue />
@@ -65,7 +65,7 @@ export function PeriodPicker({
           </Badge>
         ) : (
           <span
-            className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-600 md:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-2xs font-medium text-slate-600 md:inline-flex"
             title="Kỳ đang mở"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />

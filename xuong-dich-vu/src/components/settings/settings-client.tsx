@@ -146,7 +146,7 @@ export function SettingsClient({
             <AlertTriangle className="h-3.5 w-3.5" />
             Cảnh báo
             {unresolvedCount > 0 && (
-              <span className="ml-1 rounded-full bg-amber-100 px-1.5 text-[11px] font-semibold text-amber-800 ring-1 ring-inset ring-amber-200/80">{unresolvedCount}</span>
+              <span className="ml-1 rounded-full bg-amber-100 px-1.5 text-2xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200/80">{unresolvedCount}</span>
             )}
           </TabsTrigger>
           <TabsTrigger value="periods">
@@ -168,7 +168,6 @@ export function SettingsClient({
         <TabsContent value="company">
           <form onSubmit={handleSaveSettings} className="space-y-3">
             <div className="grid gap-4 lg:grid-cols-3">
-              {/* KPI Config */}
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle>KPI</CardTitle>
@@ -270,7 +269,6 @@ export function SettingsClient({
                 </CardContent>
               </Card>
 
-              {/* Labor Config */}
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle>Bình xét lao động</CardTitle>
@@ -302,7 +300,6 @@ export function SettingsClient({
                 </CardContent>
               </Card>
 
-              {/* Bonus Config */}
               <Card>
                 <CardHeader className="pb-2">
                   <CardTitle>Thưởng doanh số</CardTitle>

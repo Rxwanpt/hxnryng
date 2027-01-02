@@ -159,7 +159,6 @@ export function LaborClient({
   const [singleModalOpen, setSingleModalOpen] = useState(false);
   const [singleUserId, setSingleUserId] = useState<string>(employees[0]?.id ?? "");
 
-  // Public board & 12-month matrix
   const [board, setBoard] = useState<BoardRow[]>([]);
   const [matrixYear, setMatrixYear] = useState(year);
   const [matrix, setMatrix] = useState<MatrixRow[]>([]);
@@ -491,7 +490,6 @@ export function LaborClient({
       );
     }
 
-    // CHECKLIST_REPEATABLE
     const subItems = item.optionsJson ?? [];
     const allowRepeat = activeEval?.allowRepeatSnapshot ?? true;
     const subtotal = itemEntries.reduce((s, x) => s + x.e.deductionPoints, 0);
@@ -788,7 +786,6 @@ export function LaborClient({
                 </Alert>
               )}
 
-              {/* 4-step workflow bar */}
               {(() => {
                 const steps = [
                   { key: "SELF_SUBMITTED", label: "1. Tự chấm" },
@@ -823,7 +820,6 @@ export function LaborClient({
                 );
               })()}
 
-              {/* Sticky Score Header */}
               <div className="sticky top-14 z-10 grid gap-3 bg-background/95 py-1 backdrop-blur-sm sm:grid-cols-2">
                 <Card className="border-sky-200 bg-sky-50/80">
                   <CardContent className="flex items-center justify-between p-3.5">
@@ -866,7 +862,6 @@ export function LaborClient({
                 </button>
               </div>
 
-              {/* 11 Items Side-by-Side */}
               <div className="space-y-3">
                 {regItems
                   .filter((item) => {
@@ -924,7 +919,6 @@ export function LaborClient({
           )}
         </TabsContent>
 
-        {/* PUBLIC BOARD */}
         <TabsContent value="board">
           <Card>
             <CardHeader className="pb-2">
@@ -970,7 +964,6 @@ export function LaborClient({
           </Card>
         </TabsContent>
 
-        {/* 12-MONTH MATRIX */}
         <TabsContent value="matrix" className="space-y-3">
           <div className="flex items-center justify-between gap-2">
             <Select value={String(matrixYear)} onValueChange={(v) => setMatrixYear(Number(v))}>
@@ -1006,7 +999,7 @@ export function LaborClient({
                 <TableHeader>
                   <TableRow>
                     <TableHead className="sticky left-0 z-10 w-12 bg-slate-50 text-center">STT</TableHead>
-                    <TableHead className="sticky left-12 z-10 min-w-[160px] bg-slate-50">Họ và tên</TableHead>
+                    <TableHead className="sticky left-12 z-10 min-w-col-sm bg-slate-50">Họ và tên</TableHead>
                     {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                       <TableHead key={m} className="text-center text-xs">
                         T{m}
@@ -1024,7 +1017,7 @@ export function LaborClient({
                       </TableCell>
                       <TableCell className="sticky left-12 z-10 bg-white">
                         <p className="text-xs font-semibold text-slate-900">{row.fullName}</p>
-                        {row.positionTitle && <p className="text-[11px] text-slate-500">{row.positionTitle}</p>}
+                        {row.positionTitle && <p className="text-2xs text-slate-500">{row.positionTitle}</p>}
                       </TableCell>
                       {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => {
                         const cell = row.months[m];

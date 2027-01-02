@@ -169,7 +169,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
 
   if (loading && !data) {
     return (
-      <div className="flex min-h-[260px] items-center justify-center text-sm text-slate-500">
+      <div className="flex min-h-panel-sm items-center justify-center text-sm text-slate-500">
         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
         Đang tải tổng quan...
       </div>
@@ -213,32 +213,31 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
               )}
 
             {data.summary.totalEmployees === 0 && (user.role === "ADMIN" || user.role === "DIRECTOR" || user.role === "HR_ACCOUNTING") && (
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[#C7D1F0]/85 bg-gradient-to-r from-[#EEF4F8] via-[#F6FAFC] to-white px-4 py-3 text-xs text-slate-700 shadow-[0_1px_2px_rgba(30, 43, 123,0.06)]">
-                <span className="inline-flex items-center rounded-full bg-[#1E2B7B] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-brand-border/85 bg-gradient-to-r from-brand-soft-alt via-[#F6FAFC] to-white px-4 py-3 text-xs text-slate-700 shadow-[0_1px_2px_rgba(30, 43, 123,0.06)]">
+                <span className="inline-flex items-center rounded-full bg-brand px-2.5 py-0.5 text-2xs font-semibold text-white">
                   Bắt đầu nhanh
                 </span>
-                <Link href="/employees" className="font-medium text-slate-800 transition-colors hover:text-[#1E2B7B]">
+                <Link href="/employees" className="font-medium text-slate-800 transition-colors hover:text-brand">
                   1. Thêm nhân sự
                 </Link>
                 <span className="text-slate-300">→</span>
-                <Link href="/kpi" className="font-medium text-slate-800 transition-colors hover:text-[#1E2B7B]">
+                <Link href="/kpi" className="font-medium text-slate-800 transition-colors hover:text-brand">
                   2. Tạo KPI tháng
                 </Link>
                 <span className="text-slate-300">→</span>
-                <Link href="/labor" className="font-medium text-slate-800 transition-colors hover:text-[#1E2B7B]">
+                <Link href="/labor" className="font-medium text-slate-800 transition-colors hover:text-brand">
                   3. Bình xét &amp; thi tay nghề
                 </Link>
               </div>
             )}
 
-            {/* 4 KPI Summary Cards */}
             <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
               <Link href="/employees" className="group block">
                 <Card className="h-full transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-slate-300/90 group-hover:shadow-[0_10px_28px_-12px_rgba(15,23,42,0.14)]">
                   <CardContent className="flex items-start justify-between p-5">
                     <div>
                       <p className="text-xs font-medium text-slate-500">Nhân sự</p>
-                      <p className="mt-2 text-[26px] font-bold leading-none tracking-tight tabular-nums text-slate-900">
+                      <p className="mt-2 text-kpi-lg font-bold leading-none tracking-tight tabular-nums text-slate-900">
                         {data.summary.totalEmployees}
                       </p>
                       <p className="mt-2 text-xs text-slate-500">{data.summary.totalTechnicians} kỹ thuật viên</p>
@@ -255,7 +254,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                   <CardContent className="flex items-start justify-between p-5">
                     <div>
                       <p className="text-xs font-medium text-slate-500">KPI Đạt / Vượt</p>
-                      <p className="mt-2 text-[26px] font-bold leading-none tracking-tight tabular-nums text-emerald-700">
+                      <p className="mt-2 text-kpi-lg font-bold leading-none tracking-tight tabular-nums text-emerald-700">
                         {data.summary.kpiPassOrExceed}
                       </p>
                       <p className="mt-2 text-xs text-slate-500">Ngưỡng ≥ 95%</p>
@@ -273,7 +272,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                     <div>
                       <p className="text-xs font-medium text-slate-500">KPI Cần cải thiện</p>
                       <p
-                        className={`mt-2 text-[26px] font-bold leading-none tracking-tight tabular-nums ${
+                        className={`mt-2 text-kpi-lg font-bold leading-none tracking-tight tabular-nums ${
                           needsImprove > 0 ? "text-rose-700" : "text-slate-900"
                         }`}
                       >
@@ -295,14 +294,14 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                   <CardContent className="flex items-start justify-between p-5">
                     <div>
                       <p className="text-xs font-medium text-slate-500">Đợt thi đang mở</p>
-                      <p className="mt-2 text-[26px] font-bold leading-none tracking-tight tabular-nums text-[#1E2B7B]">
+                      <p className="mt-2 text-kpi-lg font-bold leading-none tracking-tight tabular-nums text-brand">
                         {data.summary.openExamSessions}
                       </p>
                       <p className="mt-2 text-xs text-slate-500">
                         {data.eligibleForPromotion.length} KTV đủ xét bậc
                       </p>
                     </div>
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EEF4F8] text-[#1E2B7B] ring-1 ring-inset ring-[#C7D1F0]/85 transition-colors group-hover:bg-[#1E2B7B] group-hover:text-white">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-soft-alt text-brand ring-1 ring-inset ring-brand-border/85 transition-colors group-hover:bg-brand group-hover:text-white">
                       <ClipboardCheck className="h-4 w-4" />
                     </span>
                   </CardContent>
@@ -310,7 +309,6 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
               </Link>
             </div>
 
-            {/* 2 KPI Charts — always visible */}
             <div className="grid gap-4 lg:grid-cols-2">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2">
@@ -403,7 +401,6 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
               </Card>
             </div>
 
-            {/* 3 Operational Cards — always visible */}
             <div className="grid gap-4 lg:grid-cols-3">
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2.5">
@@ -417,7 +414,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                     { key: "DRAFT", label: "Nháp", color: "bg-slate-400" },
                     { key: "SELF_SUBMITTED", label: "B1 · Đã tự chấm", color: "bg-[#9AB7C9]" },
                     { key: "MANAGER_REVIEWED", label: "B2 · Quản đốc duyệt", color: "bg-[#6B91AA]" },
-                    { key: "HR_APPROVED", label: "B3 · TCHC/GĐ duyệt", color: "bg-[#1E2B7B]" },
+                    { key: "HR_APPROVED", label: "B3 · TCHC/GĐ duyệt", color: "bg-brand" },
                     { key: "PUBLISHED", label: "B4 · Đã công bố", color: "bg-emerald-600" },
                   ].map((step) => {
                     const count = data.laborCounts[step.key as keyof typeof data.laborCounts] ?? 0;
@@ -453,7 +450,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                         <Link
                           key={item.sheetId}
                           href={`/kpi?sheetId=${item.sheetId}&year=${year}&month=${month}`}
-                          className="flex items-center justify-between gap-2 py-2 text-[13px] transition-colors hover:bg-slate-50"
+                          className="flex items-center justify-between gap-2 py-2 text-body-sm transition-colors hover:bg-slate-50"
                         >
                           <div className="flex min-w-0 items-center gap-2">
                             <span className="w-5 shrink-0 text-center text-xs tabular-nums text-slate-400">{idx + 1}.</span>
@@ -475,7 +472,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between gap-2 pb-2.5">
                   <CardTitle className="flex items-center gap-1.5">
-                    <Award className="h-3.5 w-3.5 text-[#1E2B7B]" />
+                    <Award className="h-3.5 w-3.5 text-brand" />
                     KTV đủ điều kiện nâng bậc
                   </CardTitle>
                   <Link href="/skills?tab=promotion" className="text-xs font-medium text-primary hover:underline">
@@ -491,7 +488,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                         <Link
                           key={k.userId}
                           href={`/employees/${k.userId}`}
-                          className="flex items-center justify-between gap-2 py-2 text-[13px] transition-colors hover:bg-slate-50"
+                          className="flex items-center justify-between gap-2 py-2 text-body-sm transition-colors hover:bg-slate-50"
                         >
                           <div className="flex min-w-0 items-center gap-2">
                             <span className="w-5 shrink-0 text-center text-xs tabular-nums text-slate-400">{idx + 1}.</span>
@@ -524,7 +521,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
           {data.unreadJd && (
             <Link
               href={`/jd?code=${data.unreadJd.code}`}
-              className="flex items-center justify-between gap-2 rounded-2xl border border-[#C7D1F0] bg-[#EEF4F8]/85 px-4 py-2.5 text-xs text-[#1E2B7B] hover:bg-[#E4EEF5]"
+              className="flex items-center justify-between gap-2 rounded-2xl border border-brand-border bg-brand-soft-alt/85 px-4 py-2.5 text-xs text-brand hover:bg-brand-soft-alt-hover"
             >
               <span className="flex items-center gap-2 font-medium">
                 <FileText className="h-3.5 w-3.5 shrink-0" />
@@ -538,7 +535,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="flex items-center gap-1.5">
-                  <TrendingUp className="h-4 w-4 text-[#1E2B7B]" /> KPI tháng gần nhất
+                  <TrendingUp className="h-4 w-4 text-brand" /> KPI tháng gần nhất
                 </CardTitle>
                 <Link href="/kpi" className="text-xs font-medium text-primary hover:underline">
                   Chi tiết
@@ -580,7 +577,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
             <Card>
               <CardHeader className="flex flex-row items-center justify-between pb-2">
                 <CardTitle className="flex items-center gap-1.5">
-                  <Scale className="h-4 w-4 text-[#1E2B7B]" /> Bình xét {formatPeriodLabel(year, month)}
+                  <Scale className="h-4 w-4 text-brand" /> Bình xét {formatPeriodLabel(year, month)}
                 </CardTitle>
                 <Link href="/labor" className="text-xs font-medium text-primary hover:underline">
                   Mở phiếu
@@ -611,7 +608,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="flex items-center gap-1.5">
-                    <Wrench className="h-4 w-4 text-[#1E2B7B]" /> Kỹ năng Bậc {data.skillProgress.targetLevel}
+                    <Wrench className="h-4 w-4 text-brand" /> Kỹ năng Bậc {data.skillProgress.targetLevel}
                   </CardTitle>
                   <Link href="/skills?tab=checklist" className="text-xs font-medium text-primary hover:underline">
                     Checklist
@@ -619,7 +616,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                 </CardHeader>
                 <CardContent className="space-y-2">
                   <div className="flex items-baseline justify-between">
-                    <span className="text-2xl font-bold tabular-nums text-[#1E2B7B]">{data.skillProgress.pct}%</span>
+                    <span className="text-2xl font-bold tabular-nums text-brand">{data.skillProgress.pct}%</span>
                     <span className="text-xs text-slate-500">
                       {data.skillProgress.achieved}/{data.skillProgress.total} kỹ năng đạt
                     </span>
@@ -633,7 +630,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
               <Card>
                 <CardHeader className="flex flex-row items-center justify-between pb-2">
                   <CardTitle className="flex items-center gap-1.5">
-                    <ClipboardCheck className="h-4 w-4 text-[#1E2B7B]" /> Đợt thi chờ làm
+                    <ClipboardCheck className="h-4 w-4 text-brand" /> Đợt thi chờ làm
                   </CardTitle>
                   <Link href="/exams" className="text-xs font-medium text-primary hover:underline">
                     Xem tất cả
@@ -647,7 +644,7 @@ export function DashboardClient({ user, forbidden }: { user: SessionUser; forbid
                       {data.pendingExams.map((ex) => (
                         <div key={ex.id} className="flex items-center justify-between gap-2 py-2 first:pt-0 last:pb-0">
                           <div className="min-w-0">
-                            <p className="truncate text-[13px] font-medium text-slate-900">{ex.title}</p>
+                            <p className="truncate text-body-sm font-medium text-slate-900">{ex.title}</p>
                             <p className="text-xs text-slate-500">
                               Bậc {ex.level} · {ex.questionCount} câu · {ex.durationMinutes}p
                             </p>

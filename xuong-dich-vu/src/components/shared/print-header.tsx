@@ -26,15 +26,15 @@ export function PrintHeader({
           <div>
             <p className="text-sm font-bold uppercase tracking-wide text-slate-900">{company.name}</p>
             <p className="text-xs font-semibold text-slate-700">{company.department}</p>
-            {company.address && <p className="text-[11px] text-slate-600">{company.address}</p>}
+            {company.address && <p className="text-2xs text-slate-600">{company.address}</p>}
             {(company.phone || company.website) && (
-              <p className="text-[11px] text-slate-600">
+              <p className="text-2xs text-slate-600">
                 {[company.phone ? `Điện thoại: ${company.phone}` : "", company.website ? `Website: ${company.website}` : ""].filter(Boolean).join(" | ")}
               </p>
             )}
           </div>
         </div>
-        <div className="text-right text-[11px] text-slate-600">
+        <div className="text-right text-2xs text-slate-600">
           <p className="font-semibold uppercase text-slate-800">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</p>
           <p className="font-medium">Độc lập – Tự do – Hạnh phúc</p>
           <p className="mt-1 italic" suppressHydrationWarning>Ngày in: {formatDate(new Date())}</p>
@@ -67,7 +67,7 @@ export function PrintSignatureBlock({
       {roles.map((r, i) => (
         <div key={i} className="flex flex-col items-center">
           <p className="text-xs font-bold uppercase text-slate-900">{r.title}</p>
-          <p className="text-[10px] italic text-slate-600">{r.subtitle ?? "(Ký, ghi rõ họ tên)"}</p>
+          <p className="text-3xs italic text-slate-600">{r.subtitle ?? "(Ký, ghi rõ họ tên)"}</p>
           <div className="h-20" />
           <div className="w-36 border-t border-dotted border-slate-400" />
         </div>

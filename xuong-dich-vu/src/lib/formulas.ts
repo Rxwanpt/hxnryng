@@ -2,10 +2,6 @@ import type { KpiDirection, BonusRevenueType, BonusSplitMode } from "@prisma/cli
 import type { KpiConfigJson, BonusConfigJson, PracticalRubricJson, LaborConfigJson, PracticalScoreEntry } from "./config-types";
 import { round2, roundVnd } from "./utils";
 
-// ============================================================================
-// 1. KPI FORMULAS (2-WAY + CAP + ZERO TARGET)
-// ============================================================================
-
 export interface KpiItemCalcResult {
   achievementPct: number | null;
   cappedScorePct: number | null;
@@ -65,7 +61,6 @@ export function calculateKpiItem(
       rawPct = 0;
     }
   } else {
-    // LOWER_IS_BETTER
     if (targetValue > 0) {
       if (actualValue <= 0) {
         rawPct = config.lower_is_better_zero_actual_mode === "CAP" ? cap : 100;
@@ -146,10 +141,6 @@ export function calculateKpiSheetSummary(
   };
 }
 
-// ============================================================================
-// 2. PRACTICAL RUBRIC CONVERSION
-// ============================================================================
-
 export function calculatePracticalGroupScores(
   evaluations: Array<{ scores: PracticalScoreEntry[] }>
 ): {
@@ -211,10 +202,6 @@ export function getSuggestedLevelBand(score: number | null, rubric: PracticalRub
   return bands[bands.length - 1] ?? null;
 }
 
-// ============================================================================
-// 3. LABOR EVALUATION (100-PT DEDUCTION)
-// ============================================================================
-
 export function getLaborRating(score: number, bands: LaborConfigJson["rating_bands"]): { code: string; label: string } {
   const sorted = [...bands].sort((a, b) => b.min_score - a.min_score);
   for (const b of sorted) {
@@ -234,10 +221,6 @@ export function calculateLaborStageScore(
   const rating = getLaborRating(finalScore, bands);
   return { totalDeduction, finalScore, ratingCode: rating.code, ratingLabel: rating.label };
 }
-
-// ============================================================================
-// 4. MONTHLY EXCESS-REVENUE BONUS
-// ============================================================================
 
 export interface BonusRuleInput {
   revenueType: BonusRevenueType;
@@ -313,7 +296,6 @@ function getKpiFactor(emp: BonusEmployeeInput, config: BonusConfigJson): number 
     const rate = config.labor_grade_rates[emp.laborGrade];
     return rate === undefined ? 1 : Math.min(1, Math.max(0, rate));
   }
-  // PROPORTIONAL_CAP_100
   if (emp.kpiScore === null || !Number.isFinite(emp.kpiScore)) return 1;
   return round2(Math.min(100, Math.max(0, emp.kpiScore))) / 100;
 }

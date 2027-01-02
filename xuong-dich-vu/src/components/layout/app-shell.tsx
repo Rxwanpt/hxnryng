@@ -64,7 +64,7 @@ function BrandMark({ size = "md" }: { size?: "sm" | "md" }) {
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-lg bg-[#1E2B7B] text-white shadow-[0_2px_6px_rgba(30,43,123,0.22)]",
+        "flex shrink-0 items-center justify-center rounded-lg bg-brand text-white shadow-brand-sm",
         size === "sm" ? "h-8 w-8" : "h-9 w-9"
       )}
     >
@@ -88,7 +88,7 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isOffline, setIsOffline] = useState(false);
-  const [hubUrl, setHubUrl] = useState("http://127.0.0.1:8100/");
+  const [hubUrl, setHubUrl] = useState("/");
   const [lockEnabled, setLockEnabled] = useState(false);
   const [pwModalOpen, setPwModalOpen] = useState(false);
   const [currentPassword, setCurrentPassword] = useState("");
@@ -100,7 +100,11 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
   const { year, month, locked, setLocked, setPeriod } = usePeriod();
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
+    if (
+      typeof window !== "undefined" &&
+      (window.location.hostname === "localhost" ||
+        window.location.hostname === "127.0.0.1")
+    ) {
       setHubUrl(`${window.location.protocol}//${window.location.hostname}:8100/`);
     }
     fetch("/api/suite-auth/me", { cache: "no-store" })
@@ -218,26 +222,26 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
                   href={item.href}
                   onClick={onNavigate}
                   className={cn(
-                    "group relative flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-[13.5px] transition-all duration-150",
+                    "group relative flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 text-body transition-all duration-150",
                     active
-                      ? "bg-gradient-to-r from-[#EEF1FA] to-[#F5F7FD] font-semibold text-[#1E2B7B] ring-1 ring-inset ring-[#C7D1F0]/85 shadow-[0_1px_2px_rgba(30,43,123,0.08)]"
+                      ? "bg-gradient-to-r from-brand-soft to-brand-soft-end font-semibold text-brand ring-1 ring-inset ring-brand-border/85 shadow-brand-nav"
                       : "font-medium text-slate-600 hover:bg-slate-100/75 hover:text-slate-900"
                   )}
                 >
                   {active && (
-                    <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[#1E2B7B]" />
+                    <span className="absolute left-0 top-1/2 h-5 w-indicator -translate-y-1/2 rounded-r-full bg-brand" />
                   )}
                   <span className="flex items-center gap-2.5 truncate">
                     <Icon
                       className={cn(
                         "h-4 w-4 shrink-0 transition-colors",
-                        active ? "text-[#1E2B7B]" : "text-slate-400 group-hover:text-slate-600"
+                        active ? "text-brand" : "text-slate-400 group-hover:text-slate-600"
                       )}
                     />
                     <span className="truncate">{item.label}</span>
                   </span>
                   {showWarnBadge && (
-                    <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold leading-none text-amber-800 ring-1 ring-inset ring-amber-200/80">
+                    <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-2xs font-semibold leading-none text-amber-800 ring-1 ring-inset ring-amber-200/80">
                       {openWarningsCount}
                     </span>
                   )}
@@ -251,14 +255,14 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
   );
 
   const renderBrandHeader = () => (
-    <div className="flex h-[58px] shrink-0 items-center gap-2.5 border-b border-[#E2E8F0] px-3.5">
+    <div className="flex h-header shrink-0 items-center gap-2.5 border-b border-line px-3.5">
       <Link href="/dashboard" className="flex min-w-0 items-center gap-2.5">
         <BrandMark size="md" />
         <div className="min-w-0">
-          <div className="truncate text-[14px] font-bold leading-tight tracking-tight text-[#0F172A]">
+          <div className="truncate text-sm font-bold leading-tight tracking-tight text-ink">
             Xưởng Dịch vụ
           </div>
-          <div className="mt-0.5 truncate text-[11px] font-medium leading-tight text-[#1E2B7B]">
+          <div className="mt-0.5 truncate text-2xs font-medium leading-tight text-brand">
             Tay nghề, KPI &amp; Thưởng
           </div>
         </div>
@@ -267,12 +271,12 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
   );
 
   const renderHubFooter = () => (
-    <div className="border-t border-[#E2E8F0] p-2.5">
+    <div className="border-t border-line p-2.5">
       <div className="flex items-center gap-1.5">
         <a
           href={hubUrl}
           title="Về Màn hình chính"
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-[#C7D1F0]/80 bg-[#EEF1FA]/70 px-2.5 py-2 text-[12.5px] font-semibold text-[#1E2B7B] transition-colors hover:bg-[#EEF1FA]"
+          className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-brand-border/80 bg-brand-soft/70 px-2.5 py-2 text-caption font-semibold text-brand transition-colors hover:bg-brand-soft"
         >
           <LayoutGrid className="h-4 w-4 shrink-0" />
           <span className="truncate">Màn hình chính</span>
@@ -283,7 +287,7 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
               type="button"
               onClick={openPwModal}
               title="Đổi mật khẩu truy cập Xưởng Dịch vụ"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-[#C7D1F0] hover:bg-[#EEF1FA] hover:text-[#1E2B7B]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink-subtle transition-colors hover:border-brand-border hover:bg-brand-soft hover:text-brand"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -304,7 +308,7 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
               type="button"
               onClick={handleSuiteLogout}
               title="Đăng xuất"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#64748B] transition-colors hover:border-[#FECACA] hover:bg-[#FEF2F2] hover:text-[#DC2626]"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-line bg-white text-ink-subtle transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600"
             >
               <LogOut className="h-4 w-4" />
             </button>
@@ -315,25 +319,23 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F5F7FB]">
-      {/* Desktop Sidebar */}
-      <aside className="no-print hidden w-[240px] shrink-0 flex-col border-r border-[#E2E8F0] bg-white lg:sticky lg:top-0 lg:flex lg:h-screen">
+    <div className="flex min-h-screen bg-surface">
+      <aside className="no-print hidden w-sidebar shrink-0 flex-col border-r border-line bg-white lg:sticky lg:top-0 lg:flex lg:h-screen">
         {renderBrandHeader()}
         {renderNavLinks()}
         {renderHubFooter()}
       </aside>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <div className="no-print fixed inset-0 z-50 flex lg:hidden">
-          <div className="fixed inset-0 bg-slate-950/35 backdrop-blur-[2px]" onClick={() => setMobileOpen(false)} />
-          <aside className="relative z-10 flex w-64 max-w-[82vw] flex-col border-r border-[#E2E8F0] bg-white shadow-2xl">
-            <div className="flex h-[58px] items-center justify-between border-b border-[#E2E8F0] px-3.5">
+          <div className="fixed inset-0 bg-slate-950/35 backdrop-blur-xs" onClick={() => setMobileOpen(false)} />
+          <aside className="relative z-10 flex w-64 max-w-[82vw] flex-col border-r border-line bg-white shadow-2xl">
+            <div className="flex h-header items-center justify-between border-b border-line px-3.5">
               <div className="flex min-w-0 items-center gap-2.5">
                 <BrandMark size="sm" />
                 <div className="min-w-0">
-                  <div className="truncate text-[13.5px] font-bold text-[#0F172A]">Xưởng Dịch vụ</div>
-                  <div className="truncate text-[11px] font-medium text-[#1E2B7B]">Tay nghề &amp; KPI</div>
+                  <div className="truncate text-body font-bold text-ink">Xưởng Dịch vụ</div>
+                  <div className="truncate text-2xs font-medium text-brand">Tay nghề &amp; KPI</div>
                 </div>
               </div>
               <button onClick={() => setMobileOpen(false)} className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700">
@@ -346,10 +348,8 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
         </div>
       )}
 
-      {/* Main Column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Top Header */}
-        <header className="no-print sticky top-0 z-30 flex h-[58px] items-center justify-between gap-2 border-b border-[#E2E8F0] bg-white px-4 sm:px-6">
+        <header className="no-print sticky top-0 z-30 flex h-header items-center justify-between gap-2 border-b border-line bg-white px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
@@ -387,11 +387,9 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
           </div>
         </header>
 
-        {/* Page Content */}
-        <main className="mx-auto w-full max-w-[1380px] flex-1 px-4 py-6 pb-24 lg:px-7 lg:py-6 lg:pb-10">{children}</main>
+        <main className="mx-auto w-full max-w-shell flex-1 px-4 py-6 pb-24 lg:px-7 lg:py-6 lg:pb-10">{children}</main>
 
-        {/* Mobile Bottom Nav */}
-        <nav className="no-print fixed bottom-0 left-0 right-0 z-30 flex h-[60px] items-center justify-around border-t border-slate-200/80 bg-white/90 px-1 backdrop-blur-xl lg:hidden">
+        <nav className="no-print fixed bottom-0 left-0 right-0 z-30 flex h-bottom-nav items-center justify-around border-t border-slate-200/80 bg-white/90 px-1 backdrop-blur-xl lg:hidden">
           {mobileBottomItems.map((item) => {
             const Icon = ICONS[item.icon] ?? LayoutDashboard;
             const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -400,11 +398,11 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-medium transition-colors",
-                  active ? "text-[#1E2B7B] font-semibold" : "text-slate-500"
+                  "flex flex-1 flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-2xs font-medium transition-colors",
+                  active ? "text-brand font-semibold" : "text-slate-500"
                 )}
               >
-                <span className={cn("flex h-6 w-10 items-center justify-center rounded-full transition-colors", active && "bg-[#EEF1FA]")}>
+                <span className={cn("flex h-6 w-10 items-center justify-center rounded-full transition-colors", active && "bg-brand-soft")}>
                   <Icon className="h-4 w-4" />
                 </span>
                 <span>{item.shortLabel ?? item.label}</span>
@@ -414,7 +412,7 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
-            className="flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-[11px] font-medium text-slate-500"
+            className="flex flex-1 flex-col items-center justify-center gap-0.5 py-1.5 text-2xs font-medium text-slate-500"
           >
             <span className="flex h-6 w-10 items-center justify-center rounded-full">
               <Menu className="h-4 w-4" />
@@ -424,29 +422,28 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
         </nav>
       </div>
 
-      {/* Change Password Modal */}
       {pwModalOpen && (
         <div
-          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-[2px]"
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-xs"
           onClick={() => !pwSaving && setPwModalOpen(false)}
         >
           <div
-            className="w-full max-w-[390px] rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-2xl"
+            className="w-full max-w-modal-sm rounded-2xl border border-line bg-white p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="mb-4 flex items-center justify-between gap-3">
               <div>
-                <h2 className="text-[16px] font-bold text-[#0F172A]">
+                <h2 className="text-base font-bold text-ink">
                   Đổi mật khẩu truy cập
                 </h2>
-                <p className="mt-0.5 text-[12px] text-[#64748B]">
+                <p className="mt-0.5 text-xs text-ink-subtle">
                   Chỉ áp dụng riêng cho phân hệ Xưởng Dịch vụ.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setPwModalOpen(false)}
-                className="rounded-lg p-1.5 text-[#64748B] hover:bg-[#F1F5F9] hover:text-[#0F172A]"
+                className="rounded-lg p-1.5 text-ink-subtle hover:bg-surface-muted hover:text-ink"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -454,7 +451,7 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
 
             <form onSubmit={handleChangePassword} className="space-y-3">
               <div>
-                <label className="mb-1 block text-[12px] font-semibold text-[#334155]">
+                <label className="mb-1 block text-xs font-semibold text-ink-secondary">
                   Mật khẩu hiện tại
                 </label>
                 <input
@@ -465,11 +462,11 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
                   autoFocus
                   autoComplete="current-password"
                   placeholder="Nhập mật khẩu hiện tại..."
-                  className="h-10 w-full rounded-lg border border-[#CBD5E1] px-3 text-[13.5px] text-[#0F172A] outline-none focus:border-[#1E2B7B] focus:ring-2 focus:ring-[#1E2B7B]/15"
+                  className="h-10 w-full rounded-lg border border-line-strong px-3 text-body text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[12px] font-semibold text-[#334155]">
+                <label className="mb-1 block text-xs font-semibold text-ink-secondary">
                   Mật khẩu mới
                 </label>
                 <input
@@ -480,11 +477,11 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
                   minLength={4}
                   autoComplete="new-password"
                   placeholder="Tối thiểu 4 ký tự..."
-                  className="h-10 w-full rounded-lg border border-[#CBD5E1] px-3 text-[13.5px] text-[#0F172A] outline-none focus:border-[#1E2B7B] focus:ring-2 focus:ring-[#1E2B7B]/15"
+                  className="h-10 w-full rounded-lg border border-line-strong px-3 text-body text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-[12px] font-semibold text-[#334155]">
+                <label className="mb-1 block text-xs font-semibold text-ink-secondary">
                   Nhập lại mật khẩu mới
                 </label>
                 <input
@@ -495,17 +492,17 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
                   minLength={4}
                   autoComplete="new-password"
                   placeholder="Nhập lại mật khẩu mới..."
-                  className="h-10 w-full rounded-lg border border-[#CBD5E1] px-3 text-[13.5px] text-[#0F172A] outline-none focus:border-[#1E2B7B] focus:ring-2 focus:ring-[#1E2B7B]/15"
+                  className="h-10 w-full rounded-lg border border-line-strong px-3 text-body text-ink outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
                 />
               </div>
 
               {pwError && (
-                <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2 text-[12.5px] font-semibold text-[#B91C1C]">
+                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-caption font-semibold text-red-700">
                   {pwError}
                 </div>
               )}
               {pwSuccess && (
-                <div className="rounded-lg border border-[#BBF7D0] bg-[#F0FDF4] px-3 py-2 text-[12.5px] font-semibold text-[#15803D]">
+                <div className="rounded-lg border border-green-200 bg-green-50 px-3 py-2 text-caption font-semibold text-green-700">
                   {pwSuccess}
                 </div>
               )}
@@ -515,14 +512,14 @@ function AppShellInner({ user, openWarningsCount, children }: AppShellProps) {
                   type="button"
                   onClick={() => setPwModalOpen(false)}
                   disabled={pwSaving}
-                  className="h-9 rounded-lg border border-[#E2E8F0] px-3.5 text-[13px] font-semibold text-[#475569] hover:bg-[#F8FAFC]"
+                  className="h-9 rounded-lg border border-line px-3.5 text-body-sm font-semibold text-ink-muted hover:bg-surface-subtle"
                 >
                   Hủy
                 </button>
                 <button
                   type="submit"
                   disabled={pwSaving}
-                  className="h-9 rounded-lg bg-[#1E2B7B] px-4 text-[13px] font-semibold text-white transition-colors hover:bg-[#16205E] disabled:opacity-60"
+                  className="h-9 rounded-lg bg-brand px-4 text-body-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-60"
                 >
                   {pwSaving ? "Đang lưu..." : "Lưu mật khẩu mới"}
                 </button>

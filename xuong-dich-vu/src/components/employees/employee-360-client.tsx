@@ -177,7 +177,7 @@ export function Employee360Client({
 
   if (loading) {
     return (
-      <div className="flex min-h-[300px] items-center justify-center text-slate-500">
+      <div className="flex min-h-panel-md items-center justify-center text-slate-500">
         <Loader2 className="mr-2 h-5 w-5 animate-spin" />
         Đang tải hồ sơ 360°...
       </div>
@@ -287,7 +287,6 @@ export function Employee360Client({
         </div>
       )}
 
-      {/* Header Profile Card */}
       <Card>
         <CardContent className="flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1.5">
@@ -340,12 +339,11 @@ export function Employee360Client({
         </CardContent>
       </Card>
 
-      {/* Charts */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Award className="h-4 w-4 text-[#1E2B7B]" />
+              <Award className="h-4 w-4 text-brand" />
               Radar năng lực thực hành (4 nhóm)
             </CardTitle>
             <CardDescription>
@@ -407,7 +405,6 @@ export function Employee360Client({
         </Card>
       </div>
 
-      {/* Skill progress bars */}
       {(employee.role === "TECHNICIAN" || employee.positionCode === "KTV") && (
         <Card>
           <CardHeader>
@@ -430,7 +427,6 @@ export function Employee360Client({
         </Card>
       )}
 
-      {/* Detail Tabs */}
       <Tabs defaultValue="exams">
         <TabsList>
           <TabsTrigger value="exams">
@@ -629,7 +625,6 @@ export function Employee360Client({
         </TabsContent>
       </Tabs>
 
-      {/* Edit Profile Dialog */}
       <Dialog open={editOpen} onOpenChange={setEditOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>

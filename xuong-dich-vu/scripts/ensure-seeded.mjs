@@ -52,10 +52,7 @@ function splitSqlStatements(sqlText) {
 }
 
 async function main() {
-  const t0 = Date.now();
   const cfg = resolveLibSqlConfig();
-  console.log(`[INIT] Connecting to ${cfg.isRemote ? "Turso Cloud" : cfg.url}...`);
-
   const client = createClient({
     url: cfg.url,
     ...(cfg.authToken ? { authToken: cfg.authToken } : {}),
@@ -70,27 +67,20 @@ async function main() {
       for (let i = 0; i < statements.length; i += batchSize) {
         await client.batch(statements.slice(i, i + batchSize), "write");
       }
-      console.log(`[INIT] Verified schema (${statements.length} DDL statements).`);
     }
 
     const res = await client.execute('SELECT COUNT(*) AS cnt FROM "CompanySetting"');
     const count = Number(res.rows[0]?.cnt ?? res.rows[0]?.[0] ?? 0);
-
     if (count > 0) {
-      console.log(`[INIT] Database ready (${Date.now() - t0}ms).`);
       return;
     }
 
     const fastSeedPath = path.resolve(process.cwd(), "prisma", "fast-seed.json");
     if (!fs.existsSync(fastSeedPath)) {
-      console.warn("[INIT] fast-seed.json not found, skipping initial seed.");
       return;
     }
 
-    console.log("[INIT] Empty database detected — applying fast-seed.json...");
     const tables = JSON.parse(fs.readFileSync(fastSeedPath, "utf8"));
-    let seededRows = 0;
-
     for (const entry of tables) {
       const colList = entry.cols.map((c) => `"${c}"`).join(", ");
       const placeholders = entry.cols.map(() => "?").join(", ");
@@ -103,18 +93,13 @@ async function main() {
           ...chunk.map((args) => ({ sql, args })),
         ];
         await client.batch(batch, "write");
-        seededRows += chunk.length;
       }
     }
-
-    console.log(
-      `[INIT] Fast seed completed: ${seededRows} rows in ${Date.now() - t0}ms.`
-    );
   } finally {
     client.close();
   }
 }
 
 main().catch((err) => {
-  console.error("[INIT WARNING] Non-fatal init error, proceeding to start server:", err);
+  process.stderr.write(`Seed check warning: ${err?.message || err}\n`);
 });

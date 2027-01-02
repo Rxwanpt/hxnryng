@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --background: 220 33% 97%;
+    --background: 220 43% 97.3%;
     --foreground: 222 47% 11%;
     --card: 0 0% 100%;
     --card-foreground: 222 47% 11%;
@@ -36,8 +36,8 @@
   }
 
   body {
-    @apply bg-background text-foreground;
     background-color: #F5F7FB;
+    color: #0F172A;
     font-size: 14px;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
@@ -45,7 +45,6 @@
   }
 }
 
-/* Subtle modern scrollbars */
 ::-webkit-scrollbar {
   width: 7px;
   height: 7px;
@@ -64,16 +63,10 @@
   background: rgba(100, 116, 139, 0.65);
 }
 
-.recharts-text {
-  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-}
-
-/* Utilities for dense automotive workshop tables */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Print styles for PDF reports */
 @media print {
   @page {
     size: A4 portrait;

@@ -14,7 +14,7 @@ export default function GlobalError({ error, reset }: { error: Error & { digest?
       <button
         type="button"
         onClick={reset}
-        className="rounded-xl bg-[#1E2B7B] px-4 py-2 text-sm font-medium text-white hover:bg-[#16205E]"
+        className="rounded-xl bg-brand px-4 py-2 text-sm font-medium text-white hover:bg-brand-hover"
       >
         Tải lại
       </button>

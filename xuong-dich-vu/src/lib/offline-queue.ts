@@ -30,7 +30,6 @@ function lsSave(key: string, value: unknown) {
       window.localStorage.setItem(key, JSON.stringify(value));
     }
   } catch {
-    // ignore storage quota errors
   }
 }
 
@@ -50,7 +49,6 @@ function lsRemove(key: string) {
       window.localStorage.removeItem(key);
     }
   } catch {
-    // ignore
   }
 }
 
@@ -87,7 +85,6 @@ export async function loadOfflineQueue<T>(key: string): Promise<T | null> {
       });
       if (val !== null) return val;
     } catch {
-      // fall through to localStorage
     } finally {
       db.close();
     }
@@ -107,7 +104,6 @@ export async function clearOfflineQueue(key: string): Promise<void> {
       tx.onerror = () => resolve();
     });
   } catch {
-    // ignore
   } finally {
     db.close();
   }

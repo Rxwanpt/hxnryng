@@ -10,7 +10,8 @@ export async function middleware(request: NextRequest) {
     pathname === "/api/health" ||
     pathname.startsWith("/_next/") ||
     pathname.startsWith("/images/") ||
-    pathname === "/favicon.ico"
+    pathname === "/favicon.ico" ||
+    pathname === "/favicon.svg"
   ) {
     return NextResponse.next();
   }
@@ -34,7 +35,8 @@ export async function middleware(request: NextRequest) {
         );
       }
       const loginUrl = new URL("/suite-login", request.url);
-      loginUrl.searchParams.set("next", pathname + search);
+      const targetNext = pathname === "/" ? "/dashboard" : pathname + search;
+      loginUrl.searchParams.set("next", targetNext);
       return NextResponse.redirect(loginUrl);
     }
   }
@@ -43,9 +45,13 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
 
-  return NextResponse.next();
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-suite-next", pathname + search);
+  return NextResponse.next({
+    request: { headers: requestHeaders },
+  });
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|favicon.svg).*)"],
 };

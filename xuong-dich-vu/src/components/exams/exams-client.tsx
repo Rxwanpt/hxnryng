@@ -145,14 +145,12 @@ export function ExamsClient({
   const [sessions, setSessions] = useState<ManagerSessionRow[] | TechSessionRow[]>([]);
   const [loadingSessions, setLoadingSessions] = useState(true);
 
-  // Question bank state
   const [questions, setQuestions] = useState<QuestionRow[]>([]);
   const [loadingQ, setLoadingQ] = useState(false);
   const [qSearch, setQSearch] = useState("");
   const [qLevel, setQLevel] = useState("ALL");
   const [qCategory, setQCategory] = useState("ALL");
 
-  // Question modal
   const [qModalOpen, setQModalOpen] = useState(false);
   const [editingQ, setEditingQ] = useState<QuestionRow | null>(null);
   const [savingQ, setSavingQ] = useState(false);
@@ -171,13 +169,11 @@ export function ExamsClient({
   });
   const [deleteQTarget, setDeleteQTarget] = useState<QuestionRow | null>(null);
 
-  // Import questions
   const [importOpen, setImportOpen] = useState(false);
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importing, setImporting] = useState(false);
   const [importRes, setImportRes] = useState<{ importedCount: number; errorCount: number; errors: Array<{ row: string; code: string; reason: string }> } | null>(null);
 
-  // Create session modal
   const [sModalOpen, setSModalOpen] = useState(false);
   const [fileExamOpen, setFileExamOpen] = useState(false);
   const [savingS, setSavingS] = useState(false);
@@ -199,7 +195,6 @@ export function ExamsClient({
     participantIds: [] as string[],
   });
 
-  // Start exam PIN modal (KTV)
   const [pinModalSession, setPinModalSession] = useState<TechSessionRow | null>(null);
   const [pinInput, setPinInput] = useState("");
   const [starting, setStarting] = useState(false);
@@ -446,7 +441,6 @@ export function ExamsClient({
 
   return (
     <div className="space-y-3">
-      {/* TECHNICIAN VIEW */}
       {!isMgrView && (
         <div className="space-y-4">
           {loadingSessions ? (
@@ -547,7 +541,6 @@ export function ExamsClient({
         </div>
       )}
 
-      {/* MANAGER VIEW */}
       {isMgrView && (
         <Tabs value={tab} onValueChange={setTab}>
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -685,7 +678,6 @@ export function ExamsClient({
           </TabsContent>
 
           <TabsContent value="bank" className="space-y-3">
-            {/* Compact inline level filter pills + flat search/filter toolbar */}
             <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
               {meta && (
                 <div className="inline-flex flex-wrap items-center gap-1 rounded-lg border bg-white p-1 text-xs">
@@ -722,7 +714,7 @@ export function ExamsClient({
               )}
 
               <div className="flex flex-1 flex-wrap items-center gap-2 lg:justify-end">
-                <div className="relative min-w-[180px] flex-1 lg:max-w-[240px]">
+                <div className="relative min-w-col-md flex-1 lg:max-w-[240px]">
                   <Search className="pointer-events-none absolute left-2.5 top-2.5 h-3.5 w-3.5 text-slate-400" />
                   <Input
                     placeholder="Tìm mã, nội dung..."
@@ -747,7 +739,6 @@ export function ExamsClient({
               </div>
             </div>
 
-            {/* Compact answer-distribution bias pill */}
             {!loadingQ &&
               qLevel !== "ALL" &&
               qCategory === "ALL" &&
@@ -770,7 +761,6 @@ export function ExamsClient({
                 );
               })()}
 
-            {/* Flat single-card question list */}
             <Card>
               <CardContent className="p-0">
                 {loadingQ ? (
@@ -794,7 +784,7 @@ export function ExamsClient({
                             <span>·</span>
                             <span>{q.category.name}</span>
                           </div>
-                          <p className="text-[13.5px] font-medium text-slate-900">{q.question}</p>
+                          <p className="text-body font-medium text-slate-900">{q.question}</p>
                           <div className="grid gap-x-4 gap-y-0.5 pt-0.5 text-xs sm:grid-cols-2">
                             {(["A", "B", "C", "D"] as const).map((k) => {
                               const text = q[`option${k}`];
@@ -843,7 +833,6 @@ export function ExamsClient({
         </Tabs>
       )}
 
-      {/* Create Session Modal */}
       <Dialog open={sModalOpen} onOpenChange={setSModalOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
@@ -1037,7 +1026,6 @@ export function ExamsClient({
         </DialogContent>
       </Dialog>
 
-      {/* Question CRUD Modal */}
       <Dialog open={qModalOpen} onOpenChange={setQModalOpen}>
         <DialogContent className="max-w-2xl">
           <DialogHeader>
@@ -1137,7 +1125,6 @@ export function ExamsClient({
         </DialogContent>
       </Dialog>
 
-      {/* Import Questions Modal */}
       <Dialog open={importOpen} onOpenChange={setImportOpen}>
         <DialogContent className="max-w-lg">
           <DialogHeader>
@@ -1165,7 +1152,7 @@ export function ExamsClient({
                 <p className="truncate text-xs font-medium text-slate-800">
                   {importFile ? importFile.name : "Bấm để chọn tệp câu hỏi từ máy"}
                 </p>
-                <p className="text-[11px] text-slate-500">Hỗ trợ tệp Excel mẫu (.xlsx)</p>
+                <p className="text-2xs text-slate-500">Hỗ trợ tệp Excel mẫu (.xlsx)</p>
               </div>
               <input
                 type="file"
@@ -1205,7 +1192,6 @@ export function ExamsClient({
         </DialogContent>
       </Dialog>
 
-      {/* PIN Modal */}
       <Dialog open={Boolean(pinModalSession)} onOpenChange={(v) => !v && setPinModalSession(null)}>
         <DialogContent className="max-w-sm">
           <DialogHeader>
